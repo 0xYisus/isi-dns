@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en" data-i18n-doc-title="welcomeDocTitle">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ISI DNS</title>
+    <link rel="stylesheet" href="welcome.css" />
+  </head>
+  <body>
+    <main class="wrap">
+      <p class="brand">ISI DNS</p>
+      <p class="tagline" data-i18n="tagline"></p>
+      <h1 data-i18n="welcomeTitle"></h1>
+      <p class="lede" data-i18n="welcomeLede"></p>
+
+      <ol class="cards">
+        <li class="card">
+          <span class="num">1</span>
+          <div>
+            <h2 data-i18n="welcomeStep1Title"></h2>
+            <p data-i18n="welcomeStep1Body"></p>
+          </div>
+        </li>
+        <li class="card">
+          <span class="num">2</span>
+          <div>
+            <h2 data-i18n="welcomeStep2Title"></h2>
+            <p data-i18n="welcomeStep2Body"></p>
+          </div>
+        </li>
+        <li class="card">
+          <span class="num">3</span>
+          <div>
+            <h2 data-i18n="welcomeStep3Title"></h2>
+            <p data-i18n="welcomeStep3Body"></p>
+          </div>
+        </li>
+      </ol>
+
+      <div class="actions">
+        <button type="button" id="btn-open-popup" class="primary" data-i18n="btnStartNow"></button>
+        <button type="button" id="btn-open-secure" class="secondary" data-i18n="btnOpenChromeSecure"></button>
+      </div>
+      <p class="status" id="status" hidden></p>
+
+      <section class="note">
+        <h2 data-i18n="welcomeMaskTitle"></h2>
+        <p data-i18n="welcomeMaskBody"></p>
+      </section>
+
+      <section class="note">
+        <h2 data-i18n="welcomePrivacyTitle"></h2>
+        <p data-i18n="welcomePrivacyBody"></p>
+        <p class="links">
+          <a href="https://isidns.p3n4.com/privacy/" target="_blank" rel="noopener" data-i18n="linkPrivacy"></a>
+          <span aria-hidden="true">·</span>
+          <a href="https://github.com/0xYisus/isi-dns" target="_blank" rel="noopener" data-i18n="linkSource"></a>
+        </p>
+      </section>
+    </main>
+    <script type="module" src="welcome.js"></script>
+  </body>
+</html>

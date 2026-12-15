@@ -1,0 +1,542 @@
+{
+  "extName": {
+    "message": "ISI DNS — Configura el DNS seguro"
+  },
+  "extShortName": {
+    "message": "ISI DNS"
+  },
+  "extDescription": {
+    "message": "Elige un DNS público seguro, configura el DNS seguro de Chrome y comprueba que funciona. Mask añade una capa extra ligera."
+  },
+  "actionTitle": {
+    "message": "ISI DNS — DNS seguro"
+  },
+  "tagline": {
+    "message": "Asistente de DNS seguro"
+  },
+  "btnHome": {
+    "message": "Inicio"
+  },
+  "titleHome": {
+    "message": "Inicio"
+  },
+  "titleQuiz": {
+    "message": "Test"
+  },
+  "titleRecommended": {
+    "message": "Recomendados"
+  },
+  "titleCatalog": {
+    "message": "Catálogo"
+  },
+  "titleSetup": {
+    "message": "Configurar"
+  },
+  "homeLede": {
+    "message": "Elige qué quieres proteger o responde 3 preguntas rápidas."
+  },
+  "examplesLabel": {
+    "message": "¿Qué quieres?"
+  },
+  "btnQuiz": {
+    "message": "Ayúdame a elegir (3 preguntas)"
+  },
+  "btnCatalog": {
+    "message": "Ver todos los proveedores DNS"
+  },
+  "btnBack": {
+    "message": "Atrás"
+  },
+  "btnNext": {
+    "message": "Siguiente"
+  },
+  "btnRecommend": {
+    "message": "Ver recomendación"
+  },
+  "recommendedLede": {
+    "message": "Lo que mejor encaja contigo:"
+  },
+  "btnFullCatalog": {
+    "message": "Catálogo completo"
+  },
+  "searchPlaceholder": {
+    "message": "Buscar proveedor…"
+  },
+  "pillSelected": {
+    "message": "Seleccionado"
+  },
+  "pillMaskOn": {
+    "message": "Mask activa"
+  },
+  "pillMatch": {
+    "message": "Encaja"
+  },
+  "btnUse": {
+    "message": "Usar"
+  },
+  "btnManage": {
+    "message": "Gestionar"
+  },
+  "btnOff": {
+    "message": "Desactivar"
+  },
+  "btnVerify": {
+    "message": "Verificar"
+  },
+  "qGoal": {
+    "message": "¿Qué te importa más?"
+  },
+  "qBlocking": {
+    "message": "¿Qué quieres bloquear?"
+  },
+  "qRegion": {
+    "message": "¿Dónde estás?"
+  },
+  "opt_security": {
+    "message": "Seguridad"
+  },
+  "opt_privacy": {
+    "message": "Privacidad"
+  },
+  "opt_speed": {
+    "message": "Velocidad"
+  },
+  "opt_filter": {
+    "message": "Filtro de contenido"
+  },
+  "opt_ads": {
+    "message": "Anuncios / rastreadores"
+  },
+  "opt_adult": {
+    "message": "Contenido adulto"
+  },
+  "opt_none": {
+    "message": "Nada"
+  },
+  "opt_eu": {
+    "message": "Europa"
+  },
+  "opt_canada": {
+    "message": "Canadá"
+  },
+  "opt_global": {
+    "message": "Otro lugar"
+  },
+  "uc_block_porn_title": {
+    "message": "Bloquear webs para adultos"
+  },
+  "uc_block_porn_example": {
+    "message": "DNS familiar para ordenadores compartidos (no es un control parental)"
+  },
+  "uc_avoid_malware_title": {
+    "message": "Evitar malware"
+  },
+  "uc_avoid_malware_example": {
+    "message": "DNS que rechaza dominios conocidos de malware y botnets"
+  },
+  "uc_avoid_phishing_title": {
+    "message": "Evitar phishing"
+  },
+  "uc_avoid_phishing_example": {
+    "message": "DNS con listas de amenazas contra webs falsas de bancos y logins"
+  },
+  "uc_block_ads_title": {
+    "message": "Bloquear dominios de anuncios"
+  },
+  "uc_block_ads_example": {
+    "message": "Corta servidores de anuncios y rastreo a nivel DNS (para anuncios dentro de la página, uBlock)"
+  },
+  "uc_privacy_title": {
+    "message": "Privacidad"
+  },
+  "uc_privacy_example": {
+    "message": "DNS cifrado de proveedores que guardan menos registros (primero UE)"
+  },
+  "uc_speed_title": {
+    "message": "Máxima velocidad"
+  },
+  "uc_speed_example": {
+    "message": "DNS rápido sin filtros para juegos y streaming"
+  },
+  "feat_ad_block": {
+    "message": "Bloqueo de anuncios"
+  },
+  "feat_ads": {
+    "message": "Anuncios"
+  },
+  "feat_adult_filter": {
+    "message": "Filtro adultos"
+  },
+  "feat_anycast": {
+    "message": "Anycast"
+  },
+  "feat_beta": {
+    "message": "Beta"
+  },
+  "feat_canada": {
+    "message": "Canadá"
+  },
+  "feat_dnssec": {
+    "message": "DNSSEC"
+  },
+  "feat_doh": {
+    "message": "DoH"
+  },
+  "feat_doq": {
+    "message": "DoQ"
+  },
+  "feat_dot": {
+    "message": "DoT"
+  },
+  "feat_eu_based": {
+    "message": "Con sede en la UE"
+  },
+  "feat_family": {
+    "message": "Familia"
+  },
+  "feat_global_nodes": {
+    "message": "Nodos globales"
+  },
+  "feat_malware": {
+    "message": "Malware"
+  },
+  "feat_malware_block": {
+    "message": "Bloqueo de malware"
+  },
+  "feat_no_logging": {
+    "message": "Sin registros"
+  },
+  "feat_threat_block": {
+    "message": "Bloqueo de amenazas"
+  },
+  "feat_trackers": {
+    "message": "Rastreadores"
+  },
+  "feat_unfiltered": {
+    "message": "Sin filtro"
+  },
+  "setupStep1": {
+    "message": "Pulsa «Configurar DNS seguro de Chrome»: la dirección se copia sola."
+  },
+  "setupStep2": {
+    "message": "En los ajustes de Chrome, en «Usar DNS seguro», elige un proveedor personalizado y pega."
+  },
+  "setupStep3": {
+    "message": "Vuelve aquí y pulsa «Verificar protección»."
+  },
+  "btnSetSecureDns": {
+    "message": "Configurar DNS seguro de Chrome"
+  },
+  "btnOsDnsSetup": {
+    "message": "Configurarlo en tu sistema"
+  },
+  "btnVerifyProtection": {
+    "message": "Verificar protección"
+  },
+  "labelIpv4": {
+    "message": "IPv4 principal"
+  },
+  "labelIpv4Secondary": {
+    "message": "IPv4 secundaria"
+  },
+  "btnCopyIp": {
+    "message": "Copiar IP"
+  },
+  "btnCopyDoh": {
+    "message": "Copiar DoH"
+  },
+  "btnOsDns": {
+    "message": "DNS del sistema"
+  },
+  "btnSecureDnsShort": {
+    "message": "Ajustes de Chrome"
+  },
+  "noDohListed": {
+    "message": "Sin dirección DoH pública"
+  },
+  "maskLabel": {
+    "message": "Mask (opcional)"
+  },
+  "maskHint": {
+    "message": "Una capa extra ligera: Mask consulta a este DNS los sitios que abres y tapa los que marca. Chrome te pedirá acceso a los sitios. Un sitio nuevo puede cargarse una vez antes de que Mask lo tape. No es un control parental."
+  },
+  "maskUnavailableUnfiltered": {
+    "message": "Este DNS no filtra nada, así que Mask no está disponible. El DNS seguro de Chrome sigue cifrando tus consultas."
+  },
+  "noDohHint": {
+    "message": "Este proveedor no tiene dirección DoH: configura sus IP en tu sistema o router."
+  },
+  "btnMaskOn": {
+    "message": "Activar Mask"
+  },
+  "copied": {
+    "message": "Copiado"
+  },
+  "done": {
+    "message": "Hecho"
+  },
+  "opening": {
+    "message": "Abriendo…"
+  },
+  "enabling": {
+    "message": "Activando…"
+  },
+  "verifying": {
+    "message": "Comprobando…"
+  },
+  "statusNoDohOpeningOs": {
+    "message": "Este proveedor no tiene DoH: abriendo los ajustes DNS del sistema…"
+  },
+  "statusDohCopied": {
+    "message": "Dirección copiada. En Chrome, elige un proveedor personalizado y pégala ($1). Después, verifica."
+  },
+  "btnCopiedSetInChrome": {
+    "message": "Copiado: pégalo en Chrome"
+  },
+  "statusMaskEnabling": {
+    "message": "Activando Mask…"
+  },
+  "statusMaskDenied": {
+    "message": "Se denegó el acceso a los sitios, así que Mask no puede tapar los sitios marcados. El DNS seguro de Chrome funciona igual."
+  },
+  "statusMaskFailed": {
+    "message": "No se pudo activar Mask."
+  },
+  "statusMaskOn": {
+    "message": "Mask está activa con $1. Para una protección completa, configura también el DNS seguro de Chrome."
+  },
+  "statusDohLatency": {
+    "message": "DoH respondió en $1 ms."
+  },
+  "statusCopiedIp": {
+    "message": "Copiado $1"
+  },
+  "statusCopiedDoh": {
+    "message": "Dirección DoH copiada"
+  },
+  "statusOpeningLocal": {
+    "message": "Abriendo los ajustes de red…"
+  },
+  "verifyProtectedTitle": {
+    "message": "✅ La protección funciona"
+  },
+  "verifyProtectedBody": {
+    "message": "Chrome no puede llegar a $2, un dominio de prueba inofensivo que $1 bloquea. El filtrado DNS está activo (por el DNS seguro de Chrome o por tu red)."
+  },
+  "verifyNotActiveTitle": {
+    "message": "❌ Todavía no está activo"
+  },
+  "verifyNotActiveBody": {
+    "message": "Chrome todavía llega a $2, un dominio de prueba que $1 bloquea. Abre el ajuste de DNS seguro de Chrome, elige un proveedor personalizado, pega la dirección y vuelve a verificar."
+  },
+  "verifyOfflineTitle": {
+    "message": "No se puede comprobar ahora"
+  },
+  "verifyOfflineBody": {
+    "message": "Chrome no pudo abrir una web normal. Revisa tu conexión y vuelve a intentarlo."
+  },
+  "verifyCannotTitle": {
+    "message": "Sin comprobación automática para este DNS"
+  },
+  "verifyCannotUnfiltered": {
+    "message": "$1 no bloquea nada, así que no hay nada que comprobar automáticamente."
+  },
+  "verifyCannotNoCanary": {
+    "message": "$1 no bloquea ninguno de nuestros dominios de prueba inofensivos, así que no se puede confirmar automáticamente."
+  },
+  "verifyOfficialTest": {
+    "message": "Compruébalo en la página de prueba de $1"
+  },
+  "verifyErrorTitle": {
+    "message": "La verificación falló"
+  },
+  "rateTitle": {
+    "message": "¡Genial, funciona!"
+  },
+  "rateBody": {
+    "message": "Si ISI DNS te ha ayudado, una valoración rápida ayuda a otros a encontrar una herramienta que respeta su privacidad. Solo lo pedimos una vez."
+  },
+  "btnRate": {
+    "message": "Valorar ISI DNS"
+  },
+  "btnNotNow": {
+    "message": "No, gracias"
+  },
+  "linkHowItWorks": {
+    "message": "Cómo funciona"
+  },
+  "linkPrivacy": {
+    "message": "Privacidad"
+  },
+  "linkSource": {
+    "message": "Código fuente"
+  },
+  "errUnknownServer": {
+    "message": "Proveedor DNS desconocido."
+  },
+  "errNoDoh": {
+    "message": "Este proveedor no tiene dirección DoH."
+  },
+  "errNoDohMask": {
+    "message": "Este proveedor no tiene dirección DoH pública, así que Mask no puede usarlo."
+  },
+  "errUnfilteredMask": {
+    "message": "Este DNS no filtra nada. Usa solo el DNS seguro de Chrome o elige un DNS con filtro para Mask."
+  },
+  "blockedDocTitle": {
+    "message": "Tapado por ISI DNS Mask"
+  },
+  "blockedTitle": {
+    "message": "Este sitio está tapado"
+  },
+  "blockedLede": {
+    "message": "Mask ha tapado este sitio porque tu DNS elegido ($1) lo marca, igual que ese DNS lo rechazaría en tu red."
+  },
+  "blockedUnknownHost": {
+    "message": "un dominio marcado"
+  },
+  "blockedYourDns": {
+    "message": "tu DNS"
+  },
+  "btnGoBack": {
+    "message": "Volver"
+  },
+  "blockedFootnote": {
+    "message": "Para quitar Mask, abre ISI DNS y elige Desactivar. Para una protección completa, configura el DNS seguro de Chrome o el DNS de tu router: Mask no es un control parental."
+  },
+  "localDocTitle": {
+    "message": "ISI DNS — Ajustes DNS del sistema"
+  },
+  "localTitle": {
+    "message": "Configura el DNS en tu sistema"
+  },
+  "localLede": {
+    "message": "ISI DNS abre tus $1 para que pegues las direcciones DNS. Así proteges todas las apps, no solo Chrome."
+  },
+  "osWin": {
+    "message": "ajustes de red de Windows"
+  },
+  "osMac": {
+    "message": "ajustes de red de macOS"
+  },
+  "osCros": {
+    "message": "ajustes de red de ChromeOS"
+  },
+  "osLinux": {
+    "message": "ajustes de red de Linux"
+  },
+  "osAndroid": {
+    "message": "ajustes de red de Android"
+  },
+  "osUnknown": {
+    "message": "ajustes de red del sistema"
+  },
+  "localProvider": {
+    "message": "Proveedor"
+  },
+  "localSelectedDns": {
+    "message": "DNS seleccionado"
+  },
+  "localPrimaryLabel": {
+    "message": "IPv4 principal (pégala en el DNS del sistema)"
+  },
+  "localDohLabel": {
+    "message": "Dirección DoH (DNS seguro de Chrome)"
+  },
+  "btnOpenLocal": {
+    "message": "Abrir ajustes de red"
+  },
+  "btnOpenChromeSecure": {
+    "message": "Abrir el DNS seguro de Chrome"
+  },
+  "localNoDeepLink": {
+    "message": "Tu sistema no se puede abrir directamente. Sigue los pasos de abajo y pega la IP."
+  },
+  "localCouldNotOpen": {
+    "message": "No se pudo abrir automáticamente. Pulsa «Abrir ajustes de red»."
+  },
+  "localIpReady": {
+    "message": "IP lista: $1. Abre los ajustes DNS de tu red y pégala."
+  },
+  "stepsWin1": {
+    "message": "Pulsa «Abrir ajustes de red» (Configuración → Red e Internet)."
+  },
+  "stepsWin2": {
+    "message": "Abre tu conexión → Asignación de servidor DNS → Editar → Manual."
+  },
+  "stepsWin3": {
+    "message": "Pega la IPv4 principal y la secundaria y guarda."
+  },
+  "stepsMac1": {
+    "message": "Pulsa «Abrir ajustes de red» (Ajustes del Sistema → Red)."
+  },
+  "stepsMac2": {
+    "message": "Selecciona tu conexión → Detalles → DNS."
+  },
+  "stepsMac3": {
+    "message": "Añade las IPv4 con + y pulsa OK."
+  },
+  "stepsCros1": {
+    "message": "Pulsa «Abrir ajustes de red»."
+  },
+  "stepsCros2": {
+    "message": "Abre tu red → Red → Servidores de nombres → Personalizados."
+  },
+  "stepsCros3": {
+    "message": "Pega las direcciones IPv4."
+  },
+  "stepsOther1": {
+    "message": "Abre los ajustes de red de tu sistema."
+  },
+  "stepsOther2": {
+    "message": "Edita IPv4 → DNS → desactiva automático → escribe las direcciones copiadas."
+  },
+  "stepsOther3": {
+    "message": "Configura también el DNS seguro de Chrome para cifrar las consultas en el navegador."
+  },
+  "welcomeDocTitle": {
+    "message": "Bienvenido a ISI DNS"
+  },
+  "welcomeTitle": {
+    "message": "Navega más seguro en tres pasos"
+  },
+  "welcomeLede": {
+    "message": "ISI DNS te ayuda a elegir un DNS público de confianza y configurarlo en Chrome. Sin cuenta y sin rastreo."
+  },
+  "welcomeStep1Title": {
+    "message": "Elige tu objetivo"
+  },
+  "welcomeStep1Body": {
+    "message": "Fija ISI DNS en la barra de herramientas y elige qué proteger: webs para adultos, malware, phishing, anuncios, privacidad o velocidad."
+  },
+  "welcomeStep2Title": {
+    "message": "Configura el DNS seguro de Chrome"
+  },
+  "welcomeStep2Body": {
+    "message": "ISI DNS copia la dirección del proveedor y abre los ajustes de Chrome. Elige un proveedor personalizado y pega. A partir de ahí, todo lo que Chrome pide pasa por ese DNS."
+  },
+  "welcomeStep3Title": {
+    "message": "Comprueba que funciona"
+  },
+  "welcomeStep3Body": {
+    "message": "Pulsa «Verificar protección». ISI DNS comprueba que Chrome de verdad no llega a un dominio de prueba inofensivo que tu DNS bloquea."
+  },
+  "btnStartNow": {
+    "message": "Empezar ahora"
+  },
+  "welcomePinHint": {
+    "message": "Pulsa el icono de la pieza de puzle en la barra de Chrome, fija ISI DNS y pulsa su icono."
+  },
+  "welcomeMaskTitle": {
+    "message": "Opcional: Mask"
+  },
+  "welcomeMaskBody": {
+    "message": "Mask es una capa extra ligera. Consulta a tu DNS los sitios que abres y tapa los marcados, bloqueando desde entonces sus scripts y marcos. Un sitio nuevo puede cargarse una vez antes de que Mask lo tape, así que la protección real sigue siendo el DNS seguro. Mask no es un control parental."
+  },
+  "welcomePrivacyTitle": {
+    "message": "Privacidad, sin letra pequeña"
+  },
+  "welcomePrivacyBody": {
+    "message": "Sin cuenta, sin analítica, nada se vende. Tus ajustes se quedan en tu dispositivo. Solo Mask y Verificar hablan con proveedores DNS, y el código es abierto para que cualquiera lo revise."
+  }
+}

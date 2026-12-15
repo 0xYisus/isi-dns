@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" data-i18n-doc-title="localDocTitle">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ISI DNS</title>
+    <link rel="stylesheet" href="../welcome/welcome.css" />
+  </head>
+  <body>
+    <main class="wrap">
+      <p class="brand">ISI DNS</p>
+      <p class="tagline" data-i18n="tagline"></p>
+      <h1 data-i18n="localTitle"></h1>
+      <p class="lede" id="lede"></p>
+
+      <section class="card">
+        <p class="pill" data-i18n="localProvider"></p>
+        <h2 id="name">—</h2>
+
+        <div class="field">
+          <span class="label" data-i18n="localPrimaryLabel"></span>
+          <div class="row">
+            <code id="ipv4">—</code>
+            <button type="button" id="btn-copy-ip" class="secondary" data-i18n="btnCopyIp"></button>
+          </div>
+        </div>
+        <div class="field">
+          <span class="label" data-i18n="labelIpv4Secondary"></span>
+          <div class="row"><code id="ipv4-2">—</code></div>
+        </div>
+        <div class="field">
+          <span class="label" data-i18n="localDohLabel"></span>
+          <div class="row"><code id="doh" class="breakall">—</code></div>
+        </div>
+
+        <div class="actions">
+          <a id="btn-open-local" class="button primary" href="#" data-i18n="btnOpenLocal"></a>
+          <button type="button" id="btn-open-chrome" class="secondary" data-i18n="btnOpenChromeSecure"></button>
+        </div>
+        <p id="status" class="status"></p>
+      </section>
+
+      <ol class="steps" id="steps"></ol>
+    </main>
+    <script type="module" src="open-local.js"></script>
+  </body>
+</html>

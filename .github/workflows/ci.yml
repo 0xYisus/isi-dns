@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Manifest, syntax, translations, no-telemetry
+        run: node scripts/check.mjs
+      - name: Build store zip
+        run: bash scripts/build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: webstore-zip
+          path: dist/*.zip

@@ -1,0 +1,544 @@
+{
+  "extName": {
+    "message": "ISI DNS — Secure DNS setup",
+    "description": "Extension name (max 75 chars)"
+  },
+  "extShortName": {
+    "message": "ISI DNS"
+  },
+  "extDescription": {
+    "message": "Pick a safe public DNS for your goal, set up Chrome Secure DNS and verify it works. Optional Mask adds a light layer.",
+    "description": "Store/manifest description (max 132 chars)"
+  },
+  "actionTitle": {
+    "message": "ISI DNS — Secure DNS setup"
+  },
+  "tagline": {
+    "message": "Secure DNS setup assistant"
+  },
+  "btnHome": {
+    "message": "Home"
+  },
+  "titleHome": {
+    "message": "Home"
+  },
+  "titleQuiz": {
+    "message": "Quiz"
+  },
+  "titleRecommended": {
+    "message": "Recommended"
+  },
+  "titleCatalog": {
+    "message": "Catalog"
+  },
+  "titleSetup": {
+    "message": "Set up"
+  },
+  "homeLede": {
+    "message": "Pick what you want to protect, or answer 3 quick questions."
+  },
+  "examplesLabel": {
+    "message": "What do you want?"
+  },
+  "btnQuiz": {
+    "message": "Help me choose (3 questions)"
+  },
+  "btnCatalog": {
+    "message": "See all DNS providers"
+  },
+  "btnBack": {
+    "message": "Back"
+  },
+  "btnNext": {
+    "message": "Next"
+  },
+  "btnRecommend": {
+    "message": "See my match"
+  },
+  "recommendedLede": {
+    "message": "Best matches for you:"
+  },
+  "btnFullCatalog": {
+    "message": "Full catalog"
+  },
+  "searchPlaceholder": {
+    "message": "Search providers…"
+  },
+  "pillSelected": {
+    "message": "Selected"
+  },
+  "pillMaskOn": {
+    "message": "Mask on"
+  },
+  "pillMatch": {
+    "message": "Match"
+  },
+  "btnUse": {
+    "message": "Use"
+  },
+  "btnManage": {
+    "message": "Manage"
+  },
+  "btnOff": {
+    "message": "Off"
+  },
+  "btnVerify": {
+    "message": "Verify"
+  },
+  "qGoal": {
+    "message": "What matters most?"
+  },
+  "qBlocking": {
+    "message": "What should be blocked?"
+  },
+  "qRegion": {
+    "message": "Where are you?"
+  },
+  "opt_security": {
+    "message": "Security"
+  },
+  "opt_privacy": {
+    "message": "Privacy"
+  },
+  "opt_speed": {
+    "message": "Speed"
+  },
+  "opt_filter": {
+    "message": "Content filter"
+  },
+  "opt_ads": {
+    "message": "Ads / trackers"
+  },
+  "opt_adult": {
+    "message": "Adult content"
+  },
+  "opt_none": {
+    "message": "Nothing"
+  },
+  "opt_eu": {
+    "message": "Europe"
+  },
+  "opt_canada": {
+    "message": "Canada"
+  },
+  "opt_global": {
+    "message": "Elsewhere"
+  },
+  "uc_block_porn_title": {
+    "message": "Block adult sites"
+  },
+  "uc_block_porn_example": {
+    "message": "Family-friendly DNS for shared computers (not a parental lock)"
+  },
+  "uc_avoid_malware_title": {
+    "message": "Avoid malware"
+  },
+  "uc_avoid_malware_example": {
+    "message": "DNS that refuses known malware and botnet domains"
+  },
+  "uc_avoid_phishing_title": {
+    "message": "Avoid phishing"
+  },
+  "uc_avoid_phishing_example": {
+    "message": "DNS with threat lists against fake bank and login pages"
+  },
+  "uc_block_ads_title": {
+    "message": "Block ad domains"
+  },
+  "uc_block_ads_example": {
+    "message": "Cuts ad and tracker hosts at DNS level (use uBlock for in-page ads)"
+  },
+  "uc_privacy_title": {
+    "message": "Privacy"
+  },
+  "uc_privacy_example": {
+    "message": "Encrypted DNS from providers that keep fewer logs (EU first)"
+  },
+  "uc_speed_title": {
+    "message": "Max speed"
+  },
+  "uc_speed_example": {
+    "message": "Fast unfiltered DNS for gaming and streaming"
+  },
+  "feat_ad_block": {
+    "message": "Ad block"
+  },
+  "feat_ads": {
+    "message": "Ads"
+  },
+  "feat_adult_filter": {
+    "message": "Adult filter"
+  },
+  "feat_anycast": {
+    "message": "Anycast"
+  },
+  "feat_beta": {
+    "message": "Beta"
+  },
+  "feat_canada": {
+    "message": "Canada"
+  },
+  "feat_dnssec": {
+    "message": "DNSSEC"
+  },
+  "feat_doh": {
+    "message": "DoH"
+  },
+  "feat_doq": {
+    "message": "DoQ"
+  },
+  "feat_dot": {
+    "message": "DoT"
+  },
+  "feat_eu_based": {
+    "message": "EU-based"
+  },
+  "feat_family": {
+    "message": "Family"
+  },
+  "feat_global_nodes": {
+    "message": "Global nodes"
+  },
+  "feat_malware": {
+    "message": "Malware"
+  },
+  "feat_malware_block": {
+    "message": "Malware block"
+  },
+  "feat_no_logging": {
+    "message": "No logging"
+  },
+  "feat_threat_block": {
+    "message": "Threat block"
+  },
+  "feat_trackers": {
+    "message": "Trackers"
+  },
+  "feat_unfiltered": {
+    "message": "Unfiltered"
+  },
+  "setupStep1": {
+    "message": "Click “Set Chrome Secure DNS” — the address is copied for you."
+  },
+  "setupStep2": {
+    "message": "In Chrome's settings, under Use secure DNS, choose a custom provider and paste."
+  },
+  "setupStep3": {
+    "message": "Come back and click “Verify protection”."
+  },
+  "btnSetSecureDns": {
+    "message": "Set Chrome Secure DNS"
+  },
+  "btnOsDnsSetup": {
+    "message": "Set it in your system"
+  },
+  "btnVerifyProtection": {
+    "message": "Verify protection"
+  },
+  "labelIpv4": {
+    "message": "Primary IPv4"
+  },
+  "labelIpv4Secondary": {
+    "message": "Secondary IPv4"
+  },
+  "btnCopyIp": {
+    "message": "Copy IP"
+  },
+  "btnCopyDoh": {
+    "message": "Copy DoH"
+  },
+  "btnOsDns": {
+    "message": "System DNS"
+  },
+  "btnSecureDnsShort": {
+    "message": "Chrome settings"
+  },
+  "noDohListed": {
+    "message": "No public DoH address"
+  },
+  "maskLabel": {
+    "message": "Mask (optional)"
+  },
+  "maskHint": {
+    "message": "A light extra layer: Mask checks the sites you open against this DNS and covers the ones it flags. Chrome will ask for site access. A new site can load once before Mask covers it. Not a parental lock."
+  },
+  "maskUnavailableUnfiltered": {
+    "message": "This DNS doesn't filter anything, so Mask isn't available. Chrome Secure DNS still encrypts your lookups."
+  },
+  "noDohHint": {
+    "message": "This provider has no DoH address: set its IPs in your system or router instead."
+  },
+  "btnMaskOn": {
+    "message": "Turn on Mask"
+  },
+  "copied": {
+    "message": "Copied"
+  },
+  "done": {
+    "message": "Done"
+  },
+  "opening": {
+    "message": "Opening…"
+  },
+  "enabling": {
+    "message": "Turning on…"
+  },
+  "verifying": {
+    "message": "Checking…"
+  },
+  "statusNoDohOpeningOs": {
+    "message": "No DoH for this provider — opening your system DNS settings…"
+  },
+  "statusDohCopied": {
+    "message": "Address copied. In Chrome, choose a custom provider and paste it ($1). Then verify."
+  },
+  "btnCopiedSetInChrome": {
+    "message": "Copied — paste it in Chrome"
+  },
+  "statusMaskEnabling": {
+    "message": "Turning on Mask…"
+  },
+  "statusMaskDenied": {
+    "message": "Site access was refused, so Mask can't cover flagged sites. Chrome Secure DNS still works without it."
+  },
+  "statusMaskFailed": {
+    "message": "Mask could not be turned on."
+  },
+  "statusMaskOn": {
+    "message": "Mask is on with $1. For full protection, also set Chrome Secure DNS."
+  },
+  "statusDohLatency": {
+    "message": "DoH answered in $1 ms."
+  },
+  "statusCopiedIp": {
+    "message": "Copied $1"
+  },
+  "statusCopiedDoh": {
+    "message": "DoH address copied"
+  },
+  "statusOpeningLocal": {
+    "message": "Opening your network settings…"
+  },
+  "verifyProtectedTitle": {
+    "message": "✅ Protection is working"
+  },
+  "verifyProtectedBody": {
+    "message": "Chrome can't reach $2, a harmless test domain that $1 blocks. DNS filtering is active (through Chrome Secure DNS or your network)."
+  },
+  "verifyNotActiveTitle": {
+    "message": "❌ Not active yet"
+  },
+  "verifyNotActiveBody": {
+    "message": "Chrome can still reach $2, a test domain that $1 blocks. Open Chrome's secure DNS setting, choose a custom provider, paste the address, then verify again."
+  },
+  "verifyOfflineTitle": {
+    "message": "Can't check right now"
+  },
+  "verifyOfflineBody": {
+    "message": "Chrome couldn't reach a normal website. Check your connection and try again."
+  },
+  "verifyCannotTitle": {
+    "message": "No automatic check for this DNS"
+  },
+  "verifyCannotUnfiltered": {
+    "message": "$1 doesn't block anything, so there is nothing to test automatically."
+  },
+  "verifyCannotNoCanary": {
+    "message": "$1 doesn't block any of our harmless test domains, so it can't be confirmed automatically."
+  },
+  "verifyOfficialTest": {
+    "message": "Check on $1's own test page"
+  },
+  "verifyErrorTitle": {
+    "message": "Verification failed"
+  },
+  "rateTitle": {
+    "message": "Glad it works!"
+  },
+  "rateBody": {
+    "message": "If ISI DNS helped, a quick rating helps others find a tool that respects their privacy. We'll only ask once."
+  },
+  "btnRate": {
+    "message": "Rate ISI DNS"
+  },
+  "btnNotNow": {
+    "message": "No thanks"
+  },
+  "linkHowItWorks": {
+    "message": "How it works"
+  },
+  "linkPrivacy": {
+    "message": "Privacy"
+  },
+  "linkSource": {
+    "message": "Source code"
+  },
+  "errUnknownServer": {
+    "message": "Unknown DNS provider."
+  },
+  "errNoDoh": {
+    "message": "This provider has no DoH address."
+  },
+  "errNoDohMask": {
+    "message": "This provider has no public DoH address, so Mask can't use it."
+  },
+  "errUnfilteredMask": {
+    "message": "This DNS doesn't filter anything. Use Chrome Secure DNS only, or pick a filtering DNS for Mask."
+  },
+  "blockedDocTitle": {
+    "message": "Covered by ISI DNS Mask"
+  },
+  "blockedTitle": {
+    "message": "This site is covered"
+  },
+  "blockedLede": {
+    "message": "Mask covered this site because your chosen DNS ($1) flags it — the same way that DNS would refuse it on your network."
+  },
+  "blockedUnknownHost": {
+    "message": "a flagged domain"
+  },
+  "blockedYourDns": {
+    "message": "your DNS"
+  },
+  "btnGoBack": {
+    "message": "Go back"
+  },
+  "blockedFootnote": {
+    "message": "To take Mask off, open ISI DNS and choose Off. For full protection set Chrome Secure DNS or your router's DNS — Mask is not a parental lock."
+  },
+  "localDocTitle": {
+    "message": "ISI DNS — System DNS settings"
+  },
+  "localTitle": {
+    "message": "Set DNS in your system"
+  },
+  "localLede": {
+    "message": "ISI DNS opens your $1 so you can paste the DNS addresses. This protects every app, not only Chrome."
+  },
+  "osWin": {
+    "message": "Windows network settings"
+  },
+  "osMac": {
+    "message": "macOS network settings"
+  },
+  "osCros": {
+    "message": "ChromeOS network settings"
+  },
+  "osLinux": {
+    "message": "Linux network settings"
+  },
+  "osAndroid": {
+    "message": "Android network settings"
+  },
+  "osUnknown": {
+    "message": "system network settings"
+  },
+  "localProvider": {
+    "message": "Provider"
+  },
+  "localSelectedDns": {
+    "message": "Selected DNS"
+  },
+  "localPrimaryLabel": {
+    "message": "Primary IPv4 (paste into your system DNS)"
+  },
+  "localDohLabel": {
+    "message": "DoH address (Chrome Secure DNS)"
+  },
+  "btnOpenLocal": {
+    "message": "Open network settings"
+  },
+  "btnOpenChromeSecure": {
+    "message": "Open Chrome secure DNS settings"
+  },
+  "localNoDeepLink": {
+    "message": "Your system can't be opened directly. Follow the steps below and paste the IP."
+  },
+  "localCouldNotOpen": {
+    "message": "Couldn't open it automatically. Click “Open network settings”."
+  },
+  "localIpReady": {
+    "message": "IP ready: $1. Open your network DNS settings and paste it."
+  },
+  "stepsWin1": {
+    "message": "Click “Open network settings” (Settings → Network & internet)."
+  },
+  "stepsWin2": {
+    "message": "Open your connection → DNS server assignment → Edit → Manual."
+  },
+  "stepsWin3": {
+    "message": "Paste the primary and secondary IPv4 and save."
+  },
+  "stepsMac1": {
+    "message": "Click “Open network settings” (System Settings → Network)."
+  },
+  "stepsMac2": {
+    "message": "Select your connection → Details → DNS."
+  },
+  "stepsMac3": {
+    "message": "Add the IPv4 addresses with + and click OK."
+  },
+  "stepsCros1": {
+    "message": "Click “Open network settings”."
+  },
+  "stepsCros2": {
+    "message": "Open your network → Network → Name servers → Custom."
+  },
+  "stepsCros3": {
+    "message": "Paste the IPv4 addresses."
+  },
+  "stepsOther1": {
+    "message": "Open your system's network settings."
+  },
+  "stepsOther2": {
+    "message": "Edit IPv4 → DNS → turn off automatic → enter the copied addresses."
+  },
+  "stepsOther3": {
+    "message": "Also set Chrome Secure DNS for encrypted lookups in the browser."
+  },
+  "welcomeDocTitle": {
+    "message": "Welcome to ISI DNS"
+  },
+  "welcomeTitle": {
+    "message": "Safer browsing in three steps"
+  },
+  "welcomeLede": {
+    "message": "ISI DNS helps you pick a trusted public DNS and set it up in Chrome. No account, no tracking."
+  },
+  "welcomeStep1Title": {
+    "message": "Pick your goal"
+  },
+  "welcomeStep1Body": {
+    "message": "Pin ISI DNS to the toolbar and choose what to protect: adult sites, malware, phishing, ads, privacy or speed."
+  },
+  "welcomeStep2Title": {
+    "message": "Set Chrome Secure DNS"
+  },
+  "welcomeStep2Body": {
+    "message": "ISI DNS copies the provider's address and opens Chrome's settings. Choose a custom provider and paste. Every request Chrome makes then goes through that DNS."
+  },
+  "welcomeStep3Title": {
+    "message": "Verify it works"
+  },
+  "welcomeStep3Body": {
+    "message": "Click “Verify protection”. ISI DNS checks that Chrome really can't reach a harmless test domain your DNS blocks."
+  },
+  "btnStartNow": {
+    "message": "Start now"
+  },
+  "welcomePinHint": {
+    "message": "Click the puzzle icon in Chrome's toolbar, pin ISI DNS, then click its icon."
+  },
+  "welcomeMaskTitle": {
+    "message": "Optional: Mask"
+  },
+  "welcomeMaskBody": {
+    "message": "Mask is a light extra layer. It checks the sites you open against your DNS and covers the flagged ones, blocking their scripts and frames from then on. A brand-new site can load once before Mask covers it, so Secure DNS remains the real protection. Mask is not a parental lock."
+  },
+  "welcomePrivacyTitle": {
+    "message": "Privacy, plainly"
+  },
+  "welcomePrivacyBody": {
+    "message": "No account, no analytics, nothing sold. Your settings stay on your device. Only Mask and Verify talk to DNS providers, and the code is open for anyone to check."
+  }
+}

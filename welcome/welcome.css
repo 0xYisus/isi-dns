@@ -1,0 +1,210 @@
+:root {
+  --bg: #05060a;
+  --panel: #0c1020;
+  --line: rgba(0, 229, 255, 0.18);
+  --text: #e8f4ff;
+  --muted: #8a9bb3;
+  --cyan: #00e5ff;
+  --violet: #8b5cff;
+  --mono: "IBM Plex Mono", "SF Mono", "Consolas", ui-monospace, monospace;
+  --sans: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--sans);
+  color: var(--text);
+  background:
+    linear-gradient(180deg, rgba(139, 92, 255, 0.1), transparent 40%),
+    linear-gradient(120deg, rgba(0, 229, 255, 0.07), transparent 45%),
+    var(--bg);
+}
+
+.wrap {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 48px 24px 72px;
+}
+
+.brand {
+  margin: 0;
+  color: var(--text);
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.tagline {
+  margin: 4px 0 28px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--cyan);
+}
+
+h1 {
+  margin: 0 0 10px;
+  font-size: 28px;
+  line-height: 1.2;
+}
+
+h2 {
+  margin: 0 0 6px;
+  font-size: 16px;
+}
+
+.lede,
+p {
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.lede {
+  font-size: 16px;
+  margin: 0 0 24px;
+}
+
+.cards {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 24px;
+  display: grid;
+  gap: 12px;
+}
+
+.card {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--cyan);
+  border-radius: 2px;
+  padding: 16px;
+}
+
+.card p {
+  margin: 0;
+}
+
+.num {
+  flex: 0 0 auto;
+  font-family: var(--mono);
+  font-weight: 700;
+  color: var(--cyan);
+  font-size: 18px;
+  width: 24px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 8px 0 12px;
+}
+
+button,
+.button {
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 10px 16px;
+  border-radius: 2px;
+  cursor: pointer;
+  border: 1px solid var(--line);
+  text-decoration: none;
+  display: inline-block;
+}
+
+.primary {
+  background: var(--cyan);
+  color: #031016;
+  border-color: var(--cyan);
+}
+
+.secondary {
+  background: transparent;
+  color: var(--text);
+}
+
+.secondary:hover {
+  border-color: var(--cyan);
+}
+
+.status {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--cyan);
+}
+
+.note {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.links a,
+a {
+  color: var(--cyan);
+}
+
+/* ---- shared with setup/open-local.html ---- */
+
+.pill {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border: 1px solid var(--line);
+  padding: 2px 6px;
+  margin: 0 0 8px;
+}
+
+.field {
+  margin: 12px 0;
+}
+
+.label {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+code {
+  font-family: var(--mono);
+  color: var(--cyan);
+  font-size: 13px;
+}
+
+code.breakall {
+  word-break: break-all;
+}
+
+section.card {
+  display: block;
+}
+
+.steps {
+  color: var(--muted);
+  line-height: 1.6;
+  padding-left: 20px;
+}
