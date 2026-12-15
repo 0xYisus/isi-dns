@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ISI DNS — Privacy Policy</title>
+    <meta
+      name="description"
+      content="Privacy policy for the ISI DNS Chrome extension (Secure DNS setup assistant)."
+    />
+    <link rel="canonical" href="https://isidns.p3n4.com/privacy/" />
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #05060a;
+        --text: #e8f4ff;
+        --muted: #8aa0b8;
+        --cyan: #00e5ff;
+        --line: rgba(0, 229, 255, 0.2);
+      }
+      body {
+        margin: 0;
+        font-family: "Segoe UI", system-ui, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.55;
+      }
+      main {
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 48px 20px 80px;
+      }
+      h1 {
+        font-size: 1.75rem;
+        letter-spacing: 0.04em;
+        margin: 0 0 8px;
+      }
+      .meta {
+        color: var(--cyan);
+        font-size: 0.85rem;
+        margin-bottom: 28px;
+      }
+      h2 {
+        font-size: 1.1rem;
+        margin: 28px 0 8px;
+      }
+      p,
+      li {
+        color: var(--muted);
+      }
+      a {
+        color: var(--cyan);
+      }
+      ul {
+        padding-left: 1.2rem;
+      }
+      hr {
+        border: 0;
+        border-top: 1px solid var(--line);
+        margin: 32px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>ISI DNS Privacy Policy</h1>
+      <p class="meta">Last updated: 15 December 2026 · Contact: jesus@p3n4.com</p>
+
+      <p>
+        ISI DNS (“the Extension”) is a Chrome extension that helps you choose a
+        public DNS provider, configure Chrome Secure DNS, and optionally run a
+        protection layer called Mask, using DNS-over-HTTPS (DoH). This policy explains what
+        data is involved.
+      </p>
+
+      <h2>1. Data we do not collect</h2>
+      <ul>
+        <li>No analytics, telemetry, advertising or affiliate code of any kind. The source code is public and an automated check blocks any undocumented network host: <a href="https://github.com/0xYisus/isi-dns">github.com/0xYisus/isi-dns</a>.</li>
+        <li>We do not sell personal data.</li>
+        <li>We do not create user accounts.</li>
+      </ul>
+
+      <h2>2. Data processed on your device</h2>
+      <p>The Extension stores locally in Chrome:</p>
+      <ul>
+        <li><code>chrome.storage.local</code> — selected DNS id, Mask on/off, quiz answers, timestamps (including the time of the last successful verification), and whether the one-time rating prompt was already shown</li>
+        <li><code>chrome.storage.session</code> — short-lived host allow/block cache for Mask</li>
+      </ul>
+      <p>This data stays on your device unless you sync Chrome with your Google account.</p>
+
+      <h2>3. Navigation checks (Mask)</h2>
+      <p>
+        When the optional Mask is turned on, the Extension reads the
+        hostname of pages you navigate to (via <code>chrome.webNavigation</code>)
+        and sends DNS-over-HTTPS queries for that hostname. That hostname is
+        web browsing activity shared with third-party resolvers.
+      </p>
+      <p>
+        <strong>Primary resolver:</strong> queries go to the public DoH endpoint
+        you selected (for example Quad9, OpenDNS FamilyShield, AdGuard,
+        CleanBrowsing). Their privacy policies apply.
+      </p>
+      <p>
+        <strong>Confirmation resolver (Cloudflare):</strong> if the selected
+        resolver returns NXDOMAIN or an empty answer, the Extension may send the
+        <em>same hostname</em> to Cloudflare DoH
+        (<code>https://cloudflare-dns.com/dns-query</code>) only to distinguish a
+        real filter block from a typo / nonexistent domain. Cloudflare’s privacy
+        policy applies to those confirmation queries. If you do not want
+        hostnames sent to Cloudflare, leave Mask off and use only
+        Chrome Secure DNS with your chosen provider.
+      </p>
+
+      <h2>4. Verify protection</h2>
+      <p>
+        When you click <strong>Verify protection</strong>, the Extension:
+      </p>
+      <ul>
+        <li>asks your selected DNS provider (and, for confirmation, Cloudflare DoH) about fixed, harmless test domains: <code>internetbadguys.com</code> (OpenDNS's demo site), <code>doubleclick.net</code>, <code>googlesyndication.com</code>;</li>
+        <li>lets Chrome request <code>https://www.wikipedia.org/favicon.ico</code> to check that you are online;</li>
+        <li>lets Chrome request the test domain without cookies or credentials, to see whether your DNS blocks it.</li>
+      </ul>
+      <p>
+        No information about you or your browsing is included in these requests.
+        The sites involved see an ordinary request from your IP address, as with
+        any website visit. Links to providers' own test pages open only when you
+        click them.
+      </p>
+
+      <h2>5. Permissions</h2>
+      <ul>
+        <li><strong>storage</strong> — save your selection, filter state, and session cache</li>
+        <li><strong>tabs</strong> — open settings / show blocked pages</li>
+        <li><strong>webNavigation</strong> — observe navigations while Mask is on</li>
+        <li><strong>declarativeNetRequest</strong> — redirect/block hosts confirmed as filtered</li>
+        <li><strong>host permissions (DoH)</strong> — contact listed DoH providers including Cloudflare for confirmations</li>
+        <li><strong>optional site access</strong> — if you turn on Mask, Chrome may ask for access to websites so blocked hosts can be redirected</li>
+      </ul>
+
+      <h2>6. Children’s privacy</h2>
+      <p>
+        Family / adult filters may be used on shared devices. The Extension is
+        not directed at children under 13. Parents should configure filters
+        themselves.
+      </p>
+
+      <h2>7. Changes</h2>
+      <p>
+        We may update this policy. The “Last updated” date above will change when
+        we do. Each change is also recorded in the public changelog.
+      </p>
+
+      <h2>8. Contact</h2>
+      <p>
+        Questions:
+        <a href="mailto:jesus@p3n4.com">jesus@p3n4.com</a> ·
+        <a href="https://isidns.p3n4.com/">isidns.p3n4.com</a>
+      </p>
+      <hr />
+      <p>
+        Developer: Jesús Peña García · Product: ISI DNS (Secure DNS setup assistant)
+      </p>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ISI DNS — Secure DNS setup for Chrome</title>
+<meta name="description" content="Pick a trusted public DNS for your goal, set up Chrome Secure DNS and verify it really works. Free, open source, no analytics." />
+<link rel="icon" href="icon.png" />
+<style>
+:root{--bg:#05060a;--panel:#0c1020;--line:rgba(0,229,255,.18);--text:#e8f4ff;--muted:#8a9bb3;--cyan:#00e5ff;--mono:"IBM Plex Mono","SF Mono",Consolas,monospace;--sans:"IBM Plex Sans","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;font-family:var(--sans);color:var(--text);background:linear-gradient(180deg,rgba(139,92,255,.1),transparent 40%),linear-gradient(120deg,rgba(0,229,255,.07),transparent 45%),var(--bg)}
+.wrap{max-width:960px;margin:0 auto;padding:48px 24px 80px}
+nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:56px}
+.brand{font-weight:700;font-size:22px;display:flex;gap:10px;align-items:center}.brand img{width:28px;height:28px}
+.lang a{color:var(--muted);text-decoration:none;font-family:var(--mono);font-size:13px;margin-left:12px}.lang a.on{color:var(--cyan)}
+h1{font-size:46px;line-height:1.08;letter-spacing:-.02em;margin:0 0 18px;max-width:720px}
+.lede{font-size:19px;color:var(--muted);line-height:1.55;max-width:640px;margin:0 0 28px}
+.cta{display:inline-block;background:var(--cyan);color:#031016;font-weight:700;padding:12px 20px;border-radius:2px;text-decoration:none}
+.ghost{display:inline-block;margin-left:12px;color:var(--text);border:1px solid var(--line);padding:11px 18px;border-radius:2px;text-decoration:none}
+.shot{margin:48px 0;border:1px solid var(--line);width:100%;height:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:8px 0 40px}
+.card{background:var(--panel);border:1px solid var(--line);border-left:2px solid var(--cyan);padding:18px;border-radius:2px}
+.card b{display:block;margin-bottom:6px}.card p{margin:0;color:var(--muted);line-height:1.5;font-size:15px}
+h2{font-size:22px;margin:40px 0 12px}p{line-height:1.6}.muted{color:var(--muted)}
+footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}footer a{color:var(--cyan)}
+[data-l]{display:none}[data-l].show{display:block}span[data-l].show{display:inline}
+</style>
+</head>
+<body>
+<main class="wrap">
+<nav><div class="brand"><img src="icon.png" alt="" />ISI DNS</div>
+<div class="lang"><a href="#en" data-set="en">EN</a><a href="#es" data-set="es">ES</a><a href="#fr" data-set="fr">FR</a></div></nav>
+
+<section data-l="en">
+<h1>Safer browsing in Chrome. Set it up, then prove it works.</h1>
+<p class="lede">ISI DNS helps you pick a trusted public DNS — for adult-content filtering, malware, phishing, ads, privacy or speed — set it up in Chrome Secure DNS, and verify with one click that it's really active.</p>
+<a class="cta" href="https://chromewebstore.google.com/search/ISI%20DNS">Add to Chrome — free</a><a class="ghost" href="https://github.com/0xYisus/isi-dns">Source code</a>
+<div class="grid" style="margin-top:40px">
+<div class="card"><b>1 · Pick your goal</b><p>Presets or 3 quick questions. Only well-known resolvers: Quad9, CleanBrowsing, AdGuard, OpenDNS, Control D, DNS4EU…</p></div>
+<div class="card"><b>2 · Set Chrome Secure DNS</b><p>ISI DNS copies the address and opens the right setting. You paste. Done.</p></div>
+<div class="card"><b>3 · Verify</b><p>One click checks that Chrome can't reach a harmless test domain your DNS blocks. ✅ or ❌.</p></div>
+</div>
+<h2>Privacy, plainly</h2>
+<p class="muted">No account, no analytics, nothing sold. Settings stay in Chrome. The optional Mask layer sends the names of sites you open to the DNS you chose; Verify sends only fixed test domains. MIT-licensed and open source. <a href="privacy/" style="color:var(--cyan)">Read the privacy policy</a>.</p>
+</section>
+
+<section data-l="es">
+<h1>Navega más seguro en Chrome. Configúralo y comprueba que funciona.</h1>
+<p class="lede">ISI DNS te ayuda a elegir un DNS público de confianza (filtro de adultos, malware, phishing, anuncios, privacidad o velocidad), configurarlo en el DNS seguro de Chrome y verificar con un clic que está activo de verdad.</p>
+<a class="cta" href="https://chromewebstore.google.com/search/ISI%20DNS">Añadir a Chrome: gratis</a><a class="ghost" href="https://github.com/0xYisus/isi-dns">Código fuente</a>
+<div class="grid" style="margin-top:40px">
+<div class="card"><b>1 · Elige tu objetivo</b><p>Presets o 3 preguntas rápidas. Solo resolvers conocidos: Quad9, CleanBrowsing, AdGuard, OpenDNS, Control D, DNS4EU…</p></div>
+<div class="card"><b>2 · Configura el DNS seguro</b><p>ISI DNS copia la dirección y abre el ajuste correcto. Tú pegas. Listo.</p></div>
+<div class="card"><b>3 · Verifica</b><p>Un clic comprueba que Chrome no llega a un dominio de prueba inofensivo que tu DNS bloquea. ✅ o ❌.</p></div>
+</div>
+<h2>Privacidad, sin letra pequeña</h2>
+<p class="muted">Sin cuenta, sin analítica, nada se vende. Tus ajustes se quedan en Chrome. La capa opcional Mask envía los nombres de los sitios que abres al DNS que elegiste; Verificar solo envía dominios de prueba fijos. Código abierto con licencia MIT. <a href="privacy/" style="color:var(--cyan)">Política de privacidad</a> (en inglés).</p>
+</section>
+
+<section data-l="fr">
+<h1>Naviguez plus sûrement dans Chrome. Configurez, puis vérifiez.</h1>
+<p class="lede">ISI DNS vous aide à choisir un DNS public de confiance (filtrage adultes, malwares, phishing, pubs, confidentialité ou vitesse), à le configurer dans le DNS sécurisé de Chrome et à vérifier en un clic qu'il est vraiment actif.</p>
+<a class="cta" href="https://chromewebstore.google.com/search/ISI%20DNS">Ajouter à Chrome : gratuit</a><a class="ghost" href="https://github.com/0xYisus/isi-dns">Code source</a>
+<div class="grid" style="margin-top:40px">
+<div class="card"><b>1 · Choisissez votre objectif</b><p>Préréglages ou 3 questions rapides. Uniquement des résolveurs connus : Quad9, CleanBrowsing, AdGuard, OpenDNS, Control D, DNS4EU…</p></div>
+<div class="card"><b>2 · Configurez le DNS sécurisé</b><p>ISI DNS copie l'adresse et ouvre le bon réglage. Vous collez. C'est fait.</p></div>
+<div class="card"><b>3 · Vérifiez</b><p>Un clic vérifie que Chrome ne joint pas un domaine de test inoffensif bloqué par votre DNS. ✅ ou ❌.</p></div>
+</div>
+<h2>La confidentialité, sans détour</h2>
+<p class="muted">Pas de compte, pas d'analytique, rien n'est vendu. Vos réglages restent dans Chrome. La couche facultative Mask envoie les noms des sites ouverts au DNS choisi ; Vérifier n'envoie que des domaines de test fixes. Open source sous licence MIT. <a href="privacy/" style="color:var(--cyan)">Politique de confidentialité</a> (en anglais).</p>
+</section>
+
+<img class="shot" src="verify.jpg" alt="ISI DNS verifying that Chrome Secure DNS is active" />
+
+<footer>ISI DNS · by Jesús Peña García · <a href="privacy/">Privacy</a> · <a href="https://github.com/0xYisus/isi-dns">GitHub</a> · <a href="mailto:jesus@p3n4.com">jesus@p3n4.com</a></footer>
+</main>
+<script>
+(function(){
+  var langs=["en","es","fr"];
+  function pick(){var h=location.hash.slice(1);if(langs.indexOf(h)>=0)return h;var n=(navigator.language||"en").slice(0,2);return langs.indexOf(n)>=0?n:"en";}
+  function show(l){document.documentElement.lang=l;document.querySelectorAll("[data-l]").forEach(function(e){e.classList.toggle("show",e.getAttribute("data-l")===l)});document.querySelectorAll("[data-set]").forEach(function(a){a.classList.toggle("on",a.getAttribute("data-set")===l)});}
+  window.addEventListener("hashchange",function(){show(pick())});show(pick());
+})();
+</script>
+</body>
+</html>
