@@ -3,50 +3,57 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>ISI DNS — Secure DNS (DoH), DNS changer &amp; check</title>
-<meta name="description" content="Anyone can set up DNS. Only ISI DNS proves it works. Pick malware, phishing or trackers, set Chrome Secure DNS, then verify it with a real test." />
+<title>ISI DNS: Secure DNS (DoH), DNS changer and check</title>
+<meta name="description" content="Anyone can set up DNS. Only ISI DNS proves it works. Pick what to block, set Chrome Secure DNS, then verify it." />
 <link rel="icon" href="icon.png" />
 <link rel="canonical" href="https://isidns.p3n4.com/" />
 <style>
-:root{--bg:#05060a;--panel:#0c1020;--line:rgba(0,229,255,.18);--text:#e8f4ff;--muted:#8a9bb3;--cyan:#00e5ff;--mono:"IBM Plex Mono","SF Mono",Consolas,monospace;--sans:"IBM Plex Sans","Segoe UI",system-ui,sans-serif}
-*{box-sizing:border-box}body{margin:0;font-family:var(--sans);color:var(--text);background:linear-gradient(180deg,rgba(139,92,255,.1),transparent 40%),linear-gradient(120deg,rgba(0,229,255,.07),transparent 45%),var(--bg)}
-.wrap{max-width:960px;margin:0 auto;padding:48px 24px 80px}
-nav{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:48px;flex-wrap:wrap}
-.brand{font-weight:700;font-size:22px;display:flex;gap:10px;align-items:center}.brand img{width:28px;height:28px}
-.nav-side{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-.ver{font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--cyan);border:1px solid var(--line);padding:4px 8px}
-.lang a{color:var(--muted);text-decoration:none;font-family:var(--mono);font-size:13px;margin-left:12px}.lang a.on{color:var(--cyan)}
-h1{font-size:46px;line-height:1.08;letter-spacing:-.02em;margin:0 0 18px;max-width:760px}
-.lede{font-size:19px;color:var(--muted);line-height:1.55;max-width:680px;margin:0 0 22px}
-.note{color:var(--muted);font-size:14px;max-width:680px;margin:14px 0 0;line-height:1.5}
-.actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.cta{display:inline-block;background:var(--cyan);color:#031016;font-weight:700;padding:12px 20px;border-radius:2px;text-decoration:none}
-.ghost{display:inline-block;color:var(--text);border:1px solid var(--line);padding:11px 18px;border-radius:2px;text-decoration:none}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:36px 0 8px}
-.card{background:var(--panel);border:1px solid var(--line);border-left:2px solid var(--cyan);padding:18px;border-radius:2px}
-.card b{display:block;margin-bottom:6px}.card p,.card li{margin:0;color:var(--muted);line-height:1.5;font-size:15px}
-.card ul{margin:8px 0 0;padding-left:1.1rem}
-h2{font-size:22px;margin:40px 0 12px}
-p{line-height:1.6}.muted{color:var(--muted)}
-.gallery{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 8px}
-.gallery figure{margin:0}
-.gallery img,.demo video,.gif img{width:100%;height:auto;border:1px solid var(--line);display:block;background:#05060a}
-.gallery figcaption,.demo figcaption{color:var(--muted);font-size:13px;margin-top:6px}
-.gallery figure:first-child{grid-column:1 / -1}
-.demo{margin:28px 0}
-.gif{margin:8px 0 0}
-.gif summary{cursor:pointer;color:var(--cyan);font-size:14px}
-footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}footer a{color:var(--cyan)}
-[data-l]{display:none}[data-l].show{display:block}span[data-l].show,a[data-l].show{display:inline}
-@media (max-width:700px){
-  .wrap{padding:28px 16px 64px}
-  h1{font-size:32px}
-  .lede{font-size:17px}
-  nav{margin-bottom:28px}
-  .actions{flex-direction:column;align-items:stretch}
-  .cta,.ghost{text-align:center}
-  .gallery{grid-template-columns:1fr}
-  .gallery figure:first-child{grid-column:auto}
+:root{--bg:#05060a;--panel:#0c1020;--line:rgba(0,229,255,.22);--text:#e8f4ff;--muted:#8a9bb3;--cyan:#00e5ff;--green:#22c55e;--sans:"Segoe UI",system-ui,sans-serif;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;font-family:var(--sans);color:var(--text);background:radial-gradient(1200px 500px at 80% -10%,rgba(0,229,255,.08),transparent 50%),var(--bg)}
+.wrap{max-width:1040px;margin:0 auto;padding:20px 16px 64px}
+nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:28px}
+.brand{font-weight:700;font-size:18px;display:flex;gap:8px;align-items:center;letter-spacing:.04em}.brand img{width:26px;height:26px}
+.nav-side{display:flex;align-items:center;gap:12px}
+.ver{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--cyan)}
+.lang a{color:var(--muted);text-decoration:none;font-family:var(--mono);font-size:13px;margin-left:10px}.lang a.on{color:var(--cyan)}
+h1{font-size:34px;line-height:1.05;letter-spacing:-.03em;margin:0 0 12px}
+.lede{font-size:17px;color:var(--muted);line-height:1.45;margin:0 0 18px}
+.note{color:var(--muted);font-size:13px;margin:12px 0 0;line-height:1.45}
+.cta{display:inline-block;background:var(--cyan);color:#031016;font-weight:700;padding:14px 22px;border-radius:2px;text-decoration:none;font-size:16px}
+.ghost{display:inline-block;color:var(--text);border:1px solid var(--line);padding:13px 16px;border-radius:2px;text-decoration:none}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.hero{display:grid;gap:22px;margin-bottom:36px}
+.hero-media{margin:0}
+.hero-media video,.shot,.steps img,.gallery img{width:100%;height:auto;display:block;border:1px solid var(--line);background:#05060a}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan);margin:0 0 8px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.steps li{margin:0}
+.steps li:last-child{padding:8px;border:1px solid rgba(34,197,94,.7);background:rgba(34,197,94,.06)}
+.steps b{display:block;margin:8px 0 2px;font-size:16px}
+.steps span{color:var(--muted);font-size:14px;line-height:1.4}
+.proof{margin:36px 0;padding:18px 16px 16px;border:1px solid rgba(34,197,94,.55);background:rgba(34,197,94,.08);border-radius:2px}
+.proof .ok{margin:0 0 8px;color:var(--green);font-size:28px;font-weight:700;letter-spacing:-.02em}
+.proof p{margin:10px 0 0;color:var(--muted);line-height:1.45}
+h2{font-size:20px;margin:36px 0 12px}
+.gallery{display:grid;gap:12px}
+.gallery figcaption,.hero-media figcaption{color:var(--muted);font-size:13px;margin-top:6px}
+.who{margin-top:8px;padding-top:8px}
+.who p{color:var(--muted);line-height:1.5;margin:0 0 10px}
+.who a{color:var(--cyan)}
+.center{margin-top:28px}
+ul.plain{margin:0;padding-left:1.1rem;color:var(--muted);line-height:1.5}
+ul.plain li{margin:6px 0}
+footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}footer a{color:var(--cyan)}
+[data-l]{display:none}[data-l].show{display:block}span[data-l].show{display:inline}
+.gif{margin-top:8px}.gif summary{cursor:pointer;color:var(--cyan);font-size:13px}
+@media (min-width:860px){
+  .wrap{padding:36px 28px 80px}
+  h1{font-size:52px}
+  .hero{grid-template-columns:1fr 1.15fr;align-items:center;gap:36px}
+  .steps{grid-template-columns:repeat(3,1fr);gap:16px}
+  .gallery{grid-template-columns:1fr 1fr}
+  .proof{padding:28px}
+  .proof .ok{font-size:40px}
 }
 </style>
 </head>
@@ -60,146 +67,148 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:v
   </div>
 </nav>
 
+<div class="hero">
+  <div data-l="en">
+    <p class="kicker">Chrome extension</p>
+    <h1>Anyone can set up DNS. Only ISI DNS proves it works.</h1>
+    <p class="lede">Pick malware, phishing or trackers. Paste a secure DNS into Chrome. Then make the browser prove it.</p>
+    <div class="actions">
+      <a class="cta" href="https://chromewebstore.google.com/detail/hkloheonapkkmnnfoofjfgeclapiglei">Add to Chrome</a>
+      <a class="ghost" href="https://github.com/0xYisus/isi-dns">Source</a>
+    </div>
+    <p class="note">Version 1.6.1 is in this repo. The Chrome Web Store may still show the previous one while review finishes.</p>
+  </div>
+  <div data-l="es">
+    <p class="kicker">Extensión de Chrome</p>
+    <h1>Configurar el DNS lo hace cualquiera. Comprobar que funciona, solo ISI DNS.</h1>
+    <p class="lede">Elige malware, phishing o rastreadores. Pega un DNS seguro en Chrome. Luego obliga al navegador a demostrarlo.</p>
+    <div class="actions">
+      <a class="cta" href="https://chromewebstore.google.com/detail/hkloheonapkkmnnfoofjfgeclapiglei">Añadir a Chrome</a>
+      <a class="ghost" href="https://github.com/0xYisus/isi-dns">Código</a>
+    </div>
+    <p class="note">La 1.6.1 está en este repo. La Chrome Web Store puede seguir mostrando la anterior mientras dura la revisión.</p>
+  </div>
+  <div data-l="fr">
+    <p class="kicker">Extension Chrome</p>
+    <h1>Régler un DNS, tout le monde peut. Prouver qu'il marche, seul ISI DNS.</h1>
+    <p class="lede">Choisissez malwares, hameçonnage ou traqueurs. Collez un DNS sécurisé dans Chrome. Puis exigez la preuve.</p>
+    <div class="actions">
+      <a class="cta" href="https://chromewebstore.google.com/detail/hkloheonapkkmnnfoofjfgeclapiglei">Ajouter à Chrome</a>
+      <a class="ghost" href="https://github.com/0xYisus/isi-dns">Code</a>
+    </div>
+    <p class="note">La 1.6.1 est dans ce dépôt. Le Chrome Web Store peut encore afficher la précédente pendant l'examen.</p>
+  </div>
+  <figure class="hero-media">
+    <video autoplay muted loop playsinline preload="metadata" poster="media/screenshot-3-en.png">
+      <source src="media/configure-verify.mp4" type="video/mp4" />
+    </video>
+    <figcaption>
+      <span data-l="en">Quad9, then a real check. About 12 seconds.</span>
+      <span data-l="es">Quad9, y una comprobación real. Unos 12 segundos.</span>
+      <span data-l="fr">Quad9, puis un vrai contrôle. Environ 12 secondes.</span>
+    </figcaption>
+    <details class="gif">
+      <summary>GIF</summary>
+      <img src="media/configure-verify.gif" alt="Configure Quad9, then verify protection" />
+    </details>
+  </figure>
+</div>
+
 <section data-l="en">
-<h1>Anyone can set up DNS. Only ISI DNS proves it works.</h1>
-<p class="lede">Pick what to avoid — malware, phishing or trackers — set Chrome Secure DNS in about 30 seconds, then verify it with a real test. No VPN, no account, no analytics. Open source.</p>
-<div class="actions">
-  <a class="cta" href="https://chromewebstore.google.com/detail/hkloheonapkkmnnfoofjfgeclapiglei">Add to Chrome</a>
-  <a class="ghost" href="https://github.com/0xYisus/isi-dns">Source code</a>
+<ol class="steps">
+<li><img src="media/screenshot-1-en.png" alt="Home: block malware, no VPN" /><b>1. Pick</b><span>Malware, phishing, trackers. Or three questions.</span></li>
+<li><img src="media/screenshot-2-en.png" alt="Set up Chrome Secure DNS" /><b>2. Set up</b><span>Copies the address. Opens Chrome's setting. You paste.</span></li>
+<li><img src="media/screenshot-3-en.png" alt="Verify says protection is working" /><b>3. Verify</b><span>One click. Chrome has to fail a harmless test.</span></li>
+</ol>
+<div class="proof">
+<p class="ok">Protection is working</p>
+<p>Chrome could not open malware.wicar.org. Quad9 blocks that name. A normal site still loaded, so this was not a dead network. If the only test is plain HTTP and HTTP itself is blocked, the result is: Can't check on this network.</p>
 </div>
-<p class="note">Version 1.6.1 is the current release in this repository. The Chrome Web Store may still show the previous version while 1.6.1 is in review.</p>
-<div class="grid">
-<div class="card"><b>1 · Pick what to avoid</b><p>Malware and phishing come first, then ad and tracker domains. Presets, or three questions. Public resolvers only: Quad9, DNS4EU, CleanBrowsing, AdGuard, OpenDNS, Control D and others.</p></div>
-<div class="card"><b>2 · Set Chrome Secure DNS</b><p>ISI DNS copies the provider’s DoH address and opens Chrome’s security settings. You choose a custom provider and paste. That is the protection.</p></div>
-<div class="card"><b>3 · Verify</b><p>One click asks that DNS which harmless HTTPS test name it blocks, checks that a normal site still loads, then checks that Chrome cannot reach the test name.</p></div>
-</div>
-<h2>What the check actually does</h2>
-<div class="grid">
-<div class="card"><b>HTTPS test, then a control</b><p>The preferred test is HTTPS, such as <code>malware.wicar.org</code> for Quad9. A normal site is fetched first, so a dead network is not reported as protection.</p></div>
-<div class="card"><b>Can’t check on this network</b><p>If a provider’s only working test is plain HTTP, and plain HTTP itself fails, the result is “Can’t check on this network” — not “Protection is working”.</p></div>
-<div class="card"><b>Green badge</b><p>After a successful verify the toolbar icon turns green and the badge says OK. Opening ISI DNS, and starting the browser, runs the check again and clears the badge if that DNS is no longer active.</p></div>
-<div class="card"><b>Mask, only if you turn it on</b><p>Mask asks your chosen DNS about sites you open and blocks the ones it flags. Chrome asks for site-address permission only when you turn Mask on. Leave it off and that permission is not requested.</p></div>
-</div>
-<h2>The extension</h2>
+<p class="center"><a class="cta" href="https://chromewebstore.google.com/detail/hkloheonapkkmnnfoofjfgeclapiglei">Add to Chrome</a></p>
+<h2>The rest of it</h2>
 <div class="gallery">
-<figure><img src="media/screenshot-1-en.png" alt="ISI DNS home: block malware in 30 seconds, no VPN" /><figcaption>Pick a goal. Malware and phishing come first.</figcaption></figure>
-<figure><img src="media/screenshot-2-en.png" alt="Set up Chrome Secure DNS for Quad9" /><figcaption>Copy the secure DNS address and open Chrome’s setting.</figcaption></figure>
-<figure><img src="media/screenshot-3-en.png" alt="Verify reports that Quad9 protection is working" /><figcaption>A real verify: Chrome cannot reach the HTTPS test name Quad9 blocks.</figcaption></figure>
-<figure><img src="media/screenshot-4-en.png" alt="Privacy: no account and no analytics" /><figcaption>No account. Nothing is sold. The code is MIT licensed.</figcaption></figure>
-<figure><img src="media/screenshot-5-en.png" alt="Catalog of public DNS providers" /><figcaption>A catalog of public resolvers, with where they operate.</figcaption></figure>
+<figure><img src="media/screenshot-4-en.png" alt="No account, no analytics, open source" /><figcaption>No account. No analytics. Nothing sold.</figcaption></figure>
+<figure><img src="media/screenshot-5-en.png" alt="Catalog of public DNS providers" /><figcaption>Public resolvers. You pick one. ISI DNS does not run the DNS.</figcaption></figure>
 </div>
-<h2>What’s new in 1.6.1</h2>
-<div class="card">
-<ul>
-<li>Verify prefers an HTTPS test name. Quad9 is checked with <code>malware.wicar.org</code>.</li>
-<li>A failed plain-HTTP request is “Can’t check on this network” when plain HTTP does not work, instead of a false “protected”.</li>
-<li>The OK badge follows a successful verify, and a later check turns it off if Chrome’s secure DNS changed.</li>
-<li>Mask’s optional permission is requested only when Mask is turned on, and the listeners stay registered after that grant and after a browser restart.</li>
+<h2>1.6.1</h2>
+<ul class="plain">
+<li>Verify prefers an HTTPS test. Quad9 uses malware.wicar.org.</li>
+<li>Plain HTTP that fails because the network blocks HTTP is not called protection.</li>
+<li>Green icon, badge OK, after a successful check. Open the popup again and it rechecks. Change Chrome's DNS and the badge goes away.</li>
+<li>Mask asks for site addresses only when you turn it on.</li>
 </ul>
+<h2>Who built this</h2>
+<div class="who">
+<p>I'm Jesús Peña García. Eleven years as an officer in Spain's intelligence service, the CNI. Later, Chief Security Officer. In that work you learn one thing: don't trust, verify. So this does not just set your DNS. It checks it.</p>
+<p><a href="https://jesus.p3n4.com">jesus.p3n4.com</a> · <a href="https://jesus.p3n4.com">The Spy Method</a></p>
 </div>
-<h2>Privacy, plainly</h2>
-<p class="muted">No account, no analytics, nothing sold. Settings stay in Chrome. Verify sends only fixed test hostnames. Mask, while it is on, sends the names of sites you open to the DNS you chose. <a href="privacy/" style="color:var(--cyan)">Read the privacy policy</a>.</p>
+<p class="note"><a href="privacy/">Privacy policy</a>. Settings stay in Chrome. Verify sends only fixed test names. Mask, while it is on, sends hostnames to the DNS you chose.</p>
 </section>
 
 <section data-l="es">
-<h1>Cualquiera configura un DNS. Solo ISI DNS demuestra que funciona.</h1>
-<p class="lede">Elige qué evitar — malware, phishing o rastreadores —, configura el DNS seguro de Chrome en unos 30 segundos y compruébalo con una prueba real. Sin VPN, sin cuenta, sin analítica. Código abierto.</p>
-<div class="actions">
-  <a class="cta" href="https://chromewebstore.google.com/detail/hkloheonapkkmnnfoofjfgeclapiglei">Añadir a Chrome</a>
-  <a class="ghost" href="https://github.com/0xYisus/isi-dns">Código fuente</a>
+<ol class="steps">
+<li><img src="media/screenshot-1-es.png" alt="Inicio: bloquear malware, sin VPN" /><b>1. Elige</b><span>Malware, phishing, rastreadores. O tres preguntas.</span></li>
+<li><img src="media/screenshot-2-es.png" alt="Configurar el DNS seguro de Chrome" /><b>2. Configura</b><span>Copia la dirección. Abre el ajuste de Chrome. Tú pegas.</span></li>
+<li><img src="media/screenshot-3-es.png" alt="La comprobación dice que la protección funciona" /><b>3. Comprueba</b><span>Un clic. Chrome tiene que fallar una prueba inofensiva.</span></li>
+</ol>
+<div class="proof">
+<p class="ok">La protección funciona</p>
+<p>Chrome no pudo abrir malware.wicar.org. Quad9 bloquea ese nombre. Un sitio normal sí cargó, así que no era la red caída. Si la única prueba es HTTP sin cifrar y ese HTTP está bloqueado, el resultado es: No se puede comprobar en esta red.</p>
 </div>
-<p class="note">La versión 1.6.1 es la actual en este repositorio. La Chrome Web Store puede seguir mostrando la versión anterior mientras 1.6.1 está en revisión.</p>
-<div class="grid">
-<div class="card"><b>1 · Elige qué evitar</b><p>Primero malware y phishing, luego dominios de anuncios y rastreadores. Ajustes listos o tres preguntas. Solo resolvers públicos: Quad9, DNS4EU, CleanBrowsing, AdGuard, OpenDNS, Control D y otros.</p></div>
-<div class="card"><b>2 · Configura el DNS seguro</b><p>ISI DNS copia la dirección DoH y abre los ajustes de seguridad de Chrome. Tú eliges un proveedor personalizado y pegas. Esa es la protección.</p></div>
-<div class="card"><b>3 · Comprueba</b><p>Un clic pregunta a ese DNS qué nombre de prueba HTTPS bloquea, mira que un sitio normal siga cargando y comprueba que Chrome no llega al nombre de prueba.</p></div>
-</div>
-<h2>Qué hace de verdad la comprobación</h2>
-<div class="grid">
-<div class="card"><b>Prueba HTTPS y un control</b><p>La prueba preferida es HTTPS, como <code>malware.wicar.org</code> para Quad9. Antes se pide un sitio normal, así que una red caída no se presenta como protección.</p></div>
-<div class="card"><b>No se puede comprobar en esta red</b><p>Si la única prueba útil del proveedor es HTTP sin cifrar y ese HTTP falla, el resultado es «No se puede comprobar en esta red», no «La protección funciona».</p></div>
-<div class="card"><b>Insignia verde</b><p>Tras una comprobación correcta el icono se pone verde y la insignia dice OK. Al abrir ISI DNS, y al arrancar el navegador, se repite la prueba y la insignia se apaga si ese DNS ya no está activo.</p></div>
-<div class="card"><b>Mask, solo si lo activas</b><p>Mask pregunta a tu DNS por los sitios que abres y bloquea los que marca. Chrome pide permiso para ver direcciones solo cuando activas Mask. Si lo dejas apagado, no se pide.</p></div>
-</div>
-<h2>La extensión</h2>
+<p class="center"><a class="cta" href="https://chromewebstore.google.com/detail/hkloheonapkkmnnfoofjfgeclapiglei">Añadir a Chrome</a></p>
+<h2>El resto</h2>
 <div class="gallery">
-<figure><img src="media/screenshot-1-es.png" alt="Inicio de ISI DNS: bloquear malware en 30 segundos, sin VPN" /><figcaption>Elige un objetivo. Primero malware y phishing.</figcaption></figure>
-<figure><img src="media/screenshot-2-es.png" alt="Configurar el DNS seguro de Chrome para Quad9" /><figcaption>Copia la dirección y abre el ajuste de Chrome.</figcaption></figure>
-<figure><img src="media/screenshot-3-es.png" alt="La comprobación dice que la protección de Quad9 funciona" /><figcaption>Una comprobación real: Chrome no llega al nombre HTTPS que Quad9 bloquea.</figcaption></figure>
-<figure><img src="media/screenshot-4-es.png" alt="Privacidad: sin cuenta y sin analítica" /><figcaption>Sin cuenta. Nada se vende. Licencia MIT.</figcaption></figure>
-<figure><img src="media/screenshot-5-es.png" alt="Catálogo de DNS públicos" /><figcaption>Un catálogo de resolvers públicos y dónde operan.</figcaption></figure>
+<figure><img src="media/screenshot-4-es.png" alt="Sin cuenta, sin analítica, código abierto" /><figcaption>Sin cuenta. Sin analítica. Nada se vende.</figcaption></figure>
+<figure><img src="media/screenshot-5-es.png" alt="Catálogo de DNS públicos" /><figcaption>Resolvers públicos. Tú eliges. ISI DNS no opera el DNS.</figcaption></figure>
 </div>
-<h2>Novedades de la 1.6.1</h2>
-<div class="card">
-<ul>
-<li>La comprobación prefiere un nombre de prueba HTTPS. Quad9 se prueba con <code>malware.wicar.org</code>.</li>
-<li>Un fallo de HTTP sin cifrar es «No se puede comprobar en esta red» cuando el HTTP no funciona, en lugar de un «protegido» falso.</li>
-<li>La insignia OK sigue a una comprobación correcta, y una prueba posterior la apaga si cambió el DNS seguro de Chrome.</li>
-<li>El permiso opcional de Mask se pide solo al activarlo, y los listeners siguen registrados tras ese permiso y tras reiniciar el navegador.</li>
+<h2>1.6.1</h2>
+<ul class="plain">
+<li>La comprobación prefiere una prueba HTTPS. Quad9 usa malware.wicar.org.</li>
+<li>Si el HTTP sin cifrar falla porque la red lo bloquea, eso no se llama protección.</li>
+<li>Icono verde e insignia OK tras una comprobación buena. Al abrir de nuevo, se repite. Si cambias el DNS de Chrome, la insignia se apaga.</li>
+<li>Mask pide ver las direcciones de los sitios solo cuando lo activas.</li>
 </ul>
+<h2>Por qué lo hice</h2>
+<div class="who">
+<p>Soy Jesús Peña García. Once años como oficial en el servicio de inteligencia de España, el CNI. Después, director de seguridad. Ahí se aprende una cosa: no fiarse, comprobar. Por eso esto no se limita a poner el DNS. Lo comprueba.</p>
+<p><a href="https://jesus.p3n4.com">jesus.p3n4.com</a> · <a href="https://jesus.p3n4.com">The Spy Method</a></p>
 </div>
-<h2>Privacidad, sin letra pequeña</h2>
-<p class="muted">Sin cuenta, sin analítica, nada se vende. Los ajustes se quedan en Chrome. Comprobar solo envía nombres de prueba fijos. Mask, mientras está activo, envía los nombres de los sitios que abres al DNS que elegiste. <a href="privacy/" style="color:var(--cyan)">Política de privacidad</a> (en inglés).</p>
+<p class="note"><a href="privacy/">Política de privacidad</a> (en inglés). Los ajustes se quedan en Chrome. Comprobar solo envía nombres de prueba fijos. Mask, mientras está activo, envía los nombres de host al DNS que elegiste.</p>
 </section>
 
 <section data-l="fr">
-<h1>Tout le monde peut régler un DNS. Seul ISI DNS prouve qu’il marche.</h1>
-<p class="lede">Choisissez quoi éviter — malwares, hameçonnage ou traqueurs —, réglez le DNS sécurisé de Chrome en une trentaine de secondes, puis vérifiez avec un vrai test. Sans VPN, sans compte, sans analytique. Open source.</p>
-<div class="actions">
-  <a class="cta" href="https://chromewebstore.google.com/detail/hkloheonapkkmnnfoofjfgeclapiglei">Ajouter à Chrome</a>
-  <a class="ghost" href="https://github.com/0xYisus/isi-dns">Code source</a>
+<ol class="steps">
+<li><img src="media/screenshot-1-fr.png" alt="Accueil: bloquer les malwares, sans VPN" /><b>1. Choisir</b><span>Malwares, hameçonnage, traqueurs. Ou trois questions.</span></li>
+<li><img src="media/screenshot-2-fr.png" alt="Configurer le DNS sécurisé de Chrome" /><b>2. Régler</b><span>Copie l'adresse. Ouvre le réglage de Chrome. Vous collez.</span></li>
+<li><img src="media/screenshot-3-fr.png" alt="La vérification indique que la protection fonctionne" /><b>3. Vérifier</b><span>Un clic. Chrome doit rater un test inoffensif.</span></li>
+</ol>
+<div class="proof">
+<p class="ok">La protection fonctionne</p>
+<p>Chrome n'a pas pu ouvrir malware.wicar.org. Quad9 bloque ce nom. Un site normal a chargé, donc le réseau n'était pas mort. Si le seul test est du HTTP en clair et que ce HTTP est bloqué, le résultat est: Impossible de vérifier sur ce réseau.</p>
 </div>
-<p class="note">La version 1.6.1 est la version actuelle de ce dépôt. Le Chrome Web Store peut encore afficher la version précédente pendant l’examen de la 1.6.1.</p>
-<div class="grid">
-<div class="card"><b>1 · Choisissez quoi éviter</b><p>D’abord malwares et hameçonnage, puis les domaines de pub et de traçage. Préréglages ou trois questions. Uniquement des résolveurs publics : Quad9, DNS4EU, CleanBrowsing, AdGuard, OpenDNS, Control D et d’autres.</p></div>
-<div class="card"><b>2 · Réglez le DNS sécurisé</b><p>ISI DNS copie l’adresse DoH et ouvre les paramètres de sécurité de Chrome. Vous choisissez un fournisseur personnalisé et vous collez. C’est ça, la protection.</p></div>
-<div class="card"><b>3 · Vérifiez</b><p>Un clic demande à ce DNS quel nom de test HTTPS il bloque, vérifie qu’un site normal charge encore, puis vérifie que Chrome ne joint pas le nom de test.</p></div>
-</div>
-<h2>Ce que le contrôle fait vraiment</h2>
-<div class="grid">
-<div class="card"><b>Test HTTPS, puis un contrôle</b><p>Le test privilégié est en HTTPS, par exemple <code>malware.wicar.org</code> pour Quad9. Un site normal est demandé d’abord : un réseau coupé n’est pas présenté comme une protection.</p></div>
-<div class="card"><b>Impossible de vérifier sur ce réseau</b><p>Si le seul test utile du fournisseur est du HTTP en clair et que ce HTTP échoue, le résultat est « Impossible de vérifier sur ce réseau », pas « La protection fonctionne ».</p></div>
-<div class="card"><b>Badge vert</b><p>Après une vérification réussie, l’icône devient verte et le badge affiche OK. Ouvrir ISI DNS, et démarrer le navigateur, relance le contrôle et retire le badge si ce DNS n’est plus actif.</p></div>
-<div class="card"><b>Mask, seulement si vous l’activez</b><p>Mask interroge votre DNS sur les sites ouverts et bloque ceux qu’il signale. Chrome demande l’accès aux adresses seulement quand vous activez Mask. Sinon, cette autorisation n’est pas demandée.</p></div>
-</div>
-<h2>L’extension</h2>
+<p class="center"><a class="cta" href="https://chromewebstore.google.com/detail/hkloheonapkkmnnfoofjfgeclapiglei">Ajouter à Chrome</a></p>
+<h2>Le reste</h2>
 <div class="gallery">
-<figure><img src="media/screenshot-1-fr.png" alt="Accueil d’ISI DNS : bloquer les malwares en 30 secondes, sans VPN" /><figcaption>Choisissez un objectif. D’abord malwares et hameçonnage.</figcaption></figure>
-<figure><img src="media/screenshot-2-fr.png" alt="Configurer le DNS sécurisé de Chrome pour Quad9" /><figcaption>Copiez l’adresse et ouvrez le réglage de Chrome.</figcaption></figure>
-<figure><img src="media/screenshot-3-fr.png" alt="La vérification indique que la protection Quad9 fonctionne" /><figcaption>Une vraie vérification : Chrome ne joint pas le nom HTTPS que Quad9 bloque.</figcaption></figure>
-<figure><img src="media/screenshot-4-fr.png" alt="Confidentialité : pas de compte, pas d’analytique" /><figcaption>Pas de compte. Rien n’est vendu. Licence MIT.</figcaption></figure>
-<figure><img src="media/screenshot-5-fr.png" alt="Catalogue de DNS publics" /><figcaption>Un catalogue de résolveurs publics et leur juridiction.</figcaption></figure>
+<figure><img src="media/screenshot-4-fr.png" alt="Pas de compte, pas d'analytique, open source" /><figcaption>Pas de compte. Pas d'analytique. Rien n'est vendu.</figcaption></figure>
+<figure><img src="media/screenshot-5-fr.png" alt="Catalogue de DNS publics" /><figcaption>Des résolveurs publics. Vous choisissez. ISI DNS n'opère pas le DNS.</figcaption></figure>
 </div>
-<h2>Nouveautés de la 1.6.1</h2>
-<div class="card">
-<ul>
-<li>La vérification privilégie un nom de test HTTPS. Quad9 est testé avec <code>malware.wicar.org</code>.</li>
-<li>Un échec en HTTP clair devient « Impossible de vérifier sur ce réseau » quand le HTTP ne fonctionne pas, au lieu d’un faux « protégé ».</li>
-<li>Le badge OK suit une vérification réussie, et un contrôle ultérieur l’enlève si le DNS sécurisé de Chrome a changé.</li>
-<li>L’autorisation facultative de Mask n’est demandée qu’à l’activation, et les écouteurs restent enregistrés après cet accord et après un redémarrage.</li>
+<h2>1.6.1</h2>
+<ul class="plain">
+<li>La vérification privilégie un test HTTPS. Quad9 utilise malware.wicar.org.</li>
+<li>Un HTTP en clair qui échoue parce que le réseau le bloque n'est pas appelé protection.</li>
+<li>Icône verte, badge OK, après un contrôle réussi. Rouvrez la fenêtre: le contrôle recommence. Changez le DNS de Chrome et le badge s'éteint.</li>
+<li>Mask demande les adresses des sites seulement quand vous l'activez.</li>
 </ul>
+<h2>Pourquoi je l'ai fait</h2>
+<div class="who">
+<p>Je suis Jesús Peña García. Onze ans comme officier au service de renseignement de l'Espagne, le CNI. Ensuite, directeur de la sécurité. Dans ce métier on apprend une chose: ne pas faire confiance, vérifier. Donc ceci ne se contente pas de régler le DNS. Il le contrôle.</p>
+<p><a href="https://jesus.p3n4.com">jesus.p3n4.com</a> · <a href="https://jesus.p3n4.com">The Spy Method</a></p>
 </div>
-<h2>La confidentialité, sans détour</h2>
-<p class="muted">Pas de compte, pas d’analytique, rien n’est vendu. Les réglages restent dans Chrome. Vérifier n’envoie que des noms de test fixes. Mask, tant qu’il est actif, envoie les noms des sites ouverts au DNS choisi. <a href="privacy/" style="color:var(--cyan)">Politique de confidentialité</a> (en anglais).</p>
+<p class="note"><a href="privacy/">Politique de confidentialité</a> (en anglais). Les réglages restent dans Chrome. Vérifier n'envoie que des noms de test fixes. Mask, tant qu'il est actif, envoie les noms d'hôte au DNS choisi.</p>
 </section>
 
-<figure class="demo">
-  <video controls playsinline preload="metadata" poster="media/screenshot-3-en.png">
-    <source src="media/configure-verify.mp4" type="video/mp4" />
-  </video>
-  <figcaption>
-    <span data-l="en">Configure Quad9, then a real verify: protection is working.</span>
-    <span data-l="es">Configura Quad9 y una comprobación real: la protección funciona.</span>
-    <span data-l="fr">Configurez Quad9, puis une vraie vérification : la protection fonctionne.</span>
-  </figcaption>
-  <details class="gif">
-    <summary>GIF</summary>
-    <img src="media/configure-verify.gif" alt="Configure Quad9, then verify protection" />
-  </details>
-</figure>
-
 <footer>
-ISI DNS · by Jesús Peña García · v1.6.1 ·
+ISI DNS · Jesús Peña García · v1.6.1 ·
 <a href="privacy/">Privacy</a> ·
 <a href="https://github.com/0xYisus/isi-dns">GitHub</a> ·
 <a href="mailto:jesus@p3n4.com">Support</a>
