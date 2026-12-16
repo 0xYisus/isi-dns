@@ -218,5 +218,7 @@ export async function disableBrowserFilter() {
     "sessionAnswers",
     "activatedAt",
     "setupDone",
+    "lastVerifiedAt",
+    "lastVerifiedId",
   ]);
 }

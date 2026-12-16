@@ -299,18 +299,6 @@ export const QUESTIONS = [
  */
 export const USE_CASES = [
   {
-    id: "block-porn",
-    titleKey: "uc_block_porn_title",
-    exampleKey: "uc_block_porn_example",
-    answers: { goal: "filter", blocking: "adult", region: "global" },
-    preferIds: [
-      "opendns-family",
-      "cleanbrowsing-adult",
-      "adguard-family",
-      "cleanbrowsing-family",
-    ],
-  },
-  {
     id: "avoid-malware",
     titleKey: "uc_avoid_malware_title",
     exampleKey: "uc_avoid_malware_example",
@@ -336,7 +324,7 @@ export const USE_CASES = [
     titleKey: "uc_privacy_title",
     exampleKey: "uc_privacy_example",
     answers: { goal: "privacy", blocking: "none", region: "eu" },
-    preferIds: ["freifunk", "cloudflare", "dnssb", "he"],
+    preferIds: ["freifunk", "cznic", "dnswatch", "njalla"],
   },
   {
     id: "speed",
@@ -344,6 +332,18 @@ export const USE_CASES = [
     exampleKey: "uc_speed_example",
     answers: { goal: "speed", blocking: "none", region: "global" },
     preferIds: ["cloudflare", "google", "gcore", "quad101"],
+  },
+  {
+    id: "block-porn",
+    titleKey: "uc_block_porn_title",
+    exampleKey: "uc_block_porn_example",
+    answers: { goal: "filter", blocking: "adult", region: "global" },
+    preferIds: [
+      "opendns-family",
+      "cleanbrowsing-adult",
+      "adguard-family",
+      "cleanbrowsing-family",
+    ],
   },
 ];
 

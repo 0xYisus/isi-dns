@@ -118,6 +118,8 @@ const SINKHOLES = new Set([
   "94.140.15.34",
   "94.140.15.35",
   "94.140.15.36",
+  // DNS4EU protective block page (documented blackhole, Scaleway)
+  "51.15.69.11",
 ]);
 
 /** Unfiltered reference resolver — used to distinguish typos from blocks. */

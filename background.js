@@ -10,6 +10,7 @@ import {
 import { addBlockRuleForHost, clearBlockRules } from "./filter/rules.js";
 import { resolveWithConfirmation } from "./filter/doh.js";
 import { verifyProtection } from "./filter/verify.js";
+import { installMaskNavigation } from "./filter/mask-listeners.js";
 
 const STORAGE_KEYS = {
   activeId: "activeDnsId",
@@ -28,15 +29,28 @@ function iconPaths(tone) {
   };
 }
 
-async function refreshBadge() {
-  const state = await getFilterState();
-  const active = Boolean(state.enabled && state.server);
+const DEFAULT_ICON = {
+  16: "icons/icon16.png",
+  32: "icons/icon32.png",
+  48: "icons/icon48.png",
+};
 
-  await chrome.action.setIcon({ path: iconPaths(active ? "on" : "off") });
-  await chrome.action.setBadgeBackgroundColor({
-    color: active ? "#22C55E" : "#EF4444",
-  });
-  await chrome.action.setBadgeText({ text: active ? "ON" : "OFF" });
+/** Badge tracks the latest successful Verify, including one done before "Set". */
+async function refreshBadge() {
+  const data = await chrome.storage.local.get(["lastVerifiedId", "lastVerifiedAt"]);
+  const verified = Boolean(data.lastVerifiedId && data.lastVerifiedAt);
+  if (verified) {
+    await chrome.action.setIcon({ path: iconPaths("on") });
+    await chrome.action.setBadgeBackgroundColor({ color: "#16A34A" });
+    await chrome.action.setBadgeText({ text: "OK" });
+    const title = chrome.i18n.getMessage("badgeVerifiedTitle");
+    if (title) await chrome.action.setTitle({ title });
+    return;
+  }
+  await chrome.action.setIcon({ path: DEFAULT_ICON });
+  await chrome.action.setBadgeText({ text: "" });
+  const title = chrome.i18n.getMessage("actionTitle");
+  if (title) await chrome.action.setTitle({ title });
 }
 
 function localSettingsUrl(os) {
@@ -69,9 +83,8 @@ async function openLocalNetworkSettings(serverId) {
   const bridge = chrome.runtime.getURL(
     `setup/open-local.html?id=${encodeURIComponent(serverId || "")}&os=${encodeURIComponent(os)}`
   );
+  // One tab only. The bridge page opens the OS settings link itself.
   await openTab(bridge);
-  if (deep && deep.startsWith("chrome://")) await openTab(deep);
-  await openTab("chrome://settings/security");
   return { os, deep };
 }
 
@@ -94,8 +107,12 @@ const pendingChecks = new Set();
  * - Known blocked host: redirect immediately on beforeNavigate (cache/session).
  * - Unknown host: let navigation proceed (preserves POST); onCommitted runs DoH
  *   and, if blocked, adds a dNR rule + redirects the tab.
+ *
+ * webNavigation is an optional permission (Mask only). Register synchronously
+ * when it is already granted so Chrome keeps waking the worker; otherwise
+ * attach from permissions.onAdded after the user turns Mask on.
  */
-chrome.webNavigation.onBeforeNavigate.addListener(async (details) => {
+async function onBeforeNavigate(details) {
   if (details.frameId !== 0) return;
   if (!/^https?:/i.test(details.url)) return;
   if (isExtensionPage(details.url)) return;
@@ -122,9 +139,9 @@ chrome.webNavigation.onBeforeNavigate.addListener(async (details) => {
     }
   }
   // allow / miss → do nothing here (no interstitial)
-});
+}
 
-chrome.webNavigation.onCommitted.addListener(async (details) => {
+async function onCommitted(details) {
   if (details.frameId !== 0) return;
   if (!/^https?:/i.test(details.url)) return;
   if (isExtensionPage(details.url)) return;
@@ -182,6 +199,62 @@ chrome.webNavigation.onCommitted.addListener(async (details) => {
   } finally {
     pendingChecks.delete(key);
   }
+}
+
+// Top-level: no await before this. See filter/mask-listeners.js.
+installMaskNavigation(chrome, {
+  onBeforeNavigate,
+  onCommitted,
+  onPermissionRemoved() {
+    chrome.storage.local.set({ filterEnabled: false }).catch(() => {});
+    clearBlockRules();
+    clearFilterCache();
+    refreshBadge();
+  },
+});
+
+let reverifyInFlight = null;
+
+/** Re-run the last successful check. Offline or "can't tell" leaves the badge. */
+export async function silentReverify() {
+  if (reverifyInFlight) return reverifyInFlight;
+  reverifyInFlight = (async () => {
+    const { lastVerifiedId } = await chrome.storage.local.get("lastVerifiedId");
+    if (!lastVerifiedId) return { status: "none" };
+    const server = getServerById(lastVerifiedId);
+    if (!server) {
+      await chrome.storage.local.remove(["lastVerifiedAt", "lastVerifiedId"]);
+      return { status: "cleared" };
+    }
+    const result = await verifyProtection(server);
+    await applyVerifyResult(server.id, result);
+    return result;
+  })();
+  try {
+    return await reverifyInFlight;
+  } finally {
+    reverifyInFlight = null;
+  }
+}
+
+async function applyVerifyResult(serverId, result) {
+  if (result.status === "protected") {
+    await chrome.storage.local.set({
+      lastVerifiedAt: Date.now(),
+      lastVerifiedId: serverId,
+    });
+    return;
+  }
+  if (result.status === "not-active" || (result.status === "cannot-auto" && result.reason !== "http-blocked")) {
+    const cur = await chrome.storage.local.get("lastVerifiedId");
+    if (cur.lastVerifiedId === serverId) {
+      await chrome.storage.local.remove(["lastVerifiedAt", "lastVerifiedId"]);
+    }
+  }
+}
+
+chrome.runtime.onStartup.addListener(() => {
+  silentReverify();
 });
 
 chrome.runtime.onInstalled.addListener((details) => {
@@ -201,6 +274,7 @@ chrome.storage.onChanged.addListener((changes, area) => {
     clearBlockRules();
     refreshBadge();
   }
+  if (changes.lastVerifiedId || changes.lastVerifiedAt) refreshBadge();
 });
 
 chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
@@ -211,6 +285,7 @@ chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
         sendResponse({ ok: false, error: chrome.i18n.getMessage("errUnknownServer") });
         return;
       }
+      const prev = await chrome.storage.local.get("lastVerifiedId");
       await chrome.storage.local.set({
         [STORAGE_KEYS.activeId]: server.id,
         [STORAGE_KEYS.answers]: message.answers || null,
@@ -218,6 +293,9 @@ chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
         [STORAGE_KEYS.setupDone]: false,
         [STORAGE_KEYS.filterEnabled]: false,
       });
+      if (prev.lastVerifiedId !== server.id) {
+        await chrome.storage.local.remove(["lastVerifiedAt", "lastVerifiedId"]);
+      }
       await clearFilterCache();
       await clearBlockRules();
       await refreshBadge();
@@ -297,10 +375,20 @@ chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
       try {
         const server = getServerById(message.serverId);
         const result = await verifyProtection(server);
-        if (result.status === "protected") {
-          await chrome.storage.local.set({ lastVerifiedAt: Date.now() });
-        }
+        if (server) await applyVerifyResult(server.id, result);
         sendResponse({ ok: true, ...result });
+      } catch (err) {
+        sendResponse({ ok: false, error: String(err?.message || err) });
+      }
+    })();
+    return true;
+  }
+
+  if (message?.type === "SILENT_REVERIFY") {
+    (async () => {
+      try {
+        const result = await silentReverify();
+        sendResponse({ ok: true, ...(result || {}) });
       } catch (err) {
         sendResponse({ ok: false, error: String(err?.message || err) });
       }

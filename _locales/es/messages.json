@@ -1,15 +1,15 @@
 {
   "extName": {
-    "message": "ISI DNS — Configura el DNS seguro"
+    "message": "ISI DNS — DNS seguro (DoH): configúralo y compruébalo"
   },
   "extShortName": {
     "message": "ISI DNS"
   },
   "extDescription": {
-    "message": "Elige un DNS público seguro, configura el DNS seguro de Chrome y comprueba que funciona. Mask añade una capa extra ligera."
+    "message": "DNS seguro con DoH: elige Quad9, bloquea malware y phishing o gana privacidad. Cambia el DNS y comprueba que funciona."
   },
   "actionTitle": {
-    "message": "ISI DNS — DNS seguro"
+    "message": "ISI DNS — DNS seguro (DoH): configúralo y compruébalo"
   },
   "tagline": {
     "message": "Asistente de DNS seguro"
@@ -258,7 +258,7 @@
     "message": "Mask (opcional)"
   },
   "maskHint": {
-    "message": "Una capa extra ligera: Mask consulta a este DNS los sitios que abres y tapa los que marca. Chrome te pedirá acceso a los sitios. Un sitio nuevo puede cargarse una vez antes de que Mask lo tape. No es un control parental."
+    "message": "Una capa extra ligera: Mask consulta a este DNS los sitios que abres y tapa los que marca. Chrome pide acceso solo al activarla. Un sitio nuevo puede cargarse una vez antes de que Mask lo tape. No es un control parental."
   },
   "maskUnavailableUnfiltered": {
     "message": "Este DNS no filtra nada, así que Mask no está disponible. El DNS seguro de Chrome sigue cifrando tus consultas."
@@ -297,7 +297,7 @@
     "message": "Activando Mask…"
   },
   "statusMaskDenied": {
-    "message": "Se denegó el acceso a los sitios, así que Mask no puede tapar los sitios marcados. El DNS seguro de Chrome funciona igual."
+    "message": "Se denegó el permiso, así que Mask sigue apagada. El DNS seguro de Chrome funciona igual."
   },
   "statusMaskFailed": {
     "message": "No se pudo activar Mask."
@@ -507,7 +507,7 @@
     "message": "Elige tu objetivo"
   },
   "welcomeStep1Body": {
-    "message": "Fija ISI DNS en la barra de herramientas y elige qué proteger: webs para adultos, malware, phishing, anuncios, privacidad o velocidad."
+    "message": "Fija ISI DNS en la barra de herramientas y elige qué proteger: malware, phishing, anuncios, privacidad, velocidad o webs para adultos."
   },
   "welcomeStep2Title": {
     "message": "Configura el DNS seguro de Chrome"
@@ -538,5 +538,32 @@
   },
   "welcomePrivacyBody": {
     "message": "Sin cuenta, sin analítica, nada se vende. Tus ajustes se quedan en tu dispositivo. Solo Mask y Verificar hablan con proveedores DNS, y el código es abierto para que cualquiera lo revise."
+  },
+  "setupLead": {
+    "message": "Configura el DNS seguro de Chrome y comprueba que está activo de verdad."
+  },
+  "advancedOptions": {
+    "message": "Opciones avanzadas"
+  },
+  "pillVerified": {
+    "message": "Verificado"
+  },
+  "pillMaskVerified": {
+    "message": "Mask activa · verificado"
+  },
+  "btnOffHint": {
+    "message": "Apaga Mask y quita la selección aquí. El DNS seguro de Chrome se queda como lo pusiste: cámbialo en los ajustes de Chrome."
+  },
+  "verifyCannotNoDoh": {
+    "message": "$1 no tiene dirección DoH, así que no se puede probar desde Chrome. Pon sus IP en el sistema y, si el proveedor publica una prueba, úsala."
+  },
+  "badgeVerifiedTitle": {
+    "message": "ISI DNS — protección verificada"
+  },
+  "verifyInconclusiveTitle": {
+    "message": "No se puede comprobar en esta red"
+  },
+  "verifyInconclusiveHttp": {
+    "message": "Aquí el HTTP sin cifrar está bloqueado, y la prueba de $1 usa HTTP. Eso no es protección. Prueba en otra red o abre la página de prueba del proveedor."
   }
 }
