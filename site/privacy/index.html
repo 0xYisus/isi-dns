@@ -64,7 +64,7 @@
   <body>
     <main>
       <h1>ISI DNS Privacy Policy</h1>
-      <p class="meta">Last updated: 15 December 2026 · Contact: jesus@p3n4.com</p>
+      <p class="meta">Last updated: 16 December 2026 · Contact: jesus@p3n4.com</p>
 
       <p>
         ISI DNS (“the Extension”) is a Chrome extension that helps you choose a
@@ -116,7 +116,7 @@
         When you click <strong>Verify protection</strong>, the Extension:
       </p>
       <ul>
-        <li>asks your selected DNS provider (and, for confirmation, Cloudflare DoH) about fixed, harmless test domains: <code>internetbadguys.com</code> (OpenDNS's demo site), <code>doubleclick.net</code>, <code>googlesyndication.com</code>;</li>
+        <li>asks your selected DNS provider (and, for confirmation, Cloudflare DoH) about fixed, harmless test domains chosen for that provider: <code>isitblocked.org</code> (Quad9's test name), <code>internetbadguys.com</code> (OpenDNS's demo site), <code>malware.wicar.org</code> (a malware-test host), <code>secure.eicar.org</code>, <code>www.eicar.org</code>, <code>doubleclick.net</code>, <code>pagead2.googlesyndication.com</code>, <code>googlesyndication.com</code>;</li>
         <li>lets Chrome request <code>https://www.wikipedia.org/favicon.ico</code> to check that you are online;</li>
         <li>lets Chrome request the test domain without cookies or credentials, to see whether your DNS blocks it.</li>
       </ul>
@@ -130,11 +130,9 @@
       <h2>5. Permissions</h2>
       <ul>
         <li><strong>storage</strong> — save your selection, filter state, and session cache</li>
-        <li><strong>tabs</strong> — open settings / show blocked pages</li>
-        <li><strong>webNavigation</strong> — observe navigations while Mask is on</li>
-        <li><strong>declarativeNetRequest</strong> — redirect/block hosts confirmed as filtered</li>
-        <li><strong>host permissions (DoH)</strong> — contact listed DoH providers including Cloudflare for confirmations</li>
-        <li><strong>optional site access</strong> — if you turn on Mask, Chrome may ask for access to websites so blocked hosts can be redirected</li>
+        <li><strong>host permissions (DoH)</strong> — contact the listed DoH providers, including Cloudflare for confirmations. Together with storage, this is all that is requested at install.</li>
+        <li><strong>declarativeNetRequest</strong> — while Mask is on, add rules that redirect or block hosts your DNS flags. Chrome may describe this as blocking page content. It does nothing until Mask is on, and every rule is removed when Mask is turned off.</li>
+        <li><strong>optional, only if you turn Mask on:</strong> <code>tabs</code> and <code>webNavigation</code> (see the hostname of pages you open) and access to websites so the block rules can apply. Chrome asks for them when you turn Mask on. Leave Mask off and your browsing history is not read.</li>
       </ul>
 
       <h2>6. Children’s privacy</h2>

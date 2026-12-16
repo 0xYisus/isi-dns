@@ -1,13 +1,13 @@
 {
   "extName": {
-    "message": "ISI DNS — Secure DNS setup",
+    "message": "ISI DNS — Secure DNS (DoH), DNS changer & check",
     "description": "Extension name (max 75 chars)"
   },
   "extShortName": {
     "message": "ISI DNS"
   },
   "extDescription": {
-    "message": "Pick a safe public DNS for your goal, set up Chrome Secure DNS and verify it works. Optional Mask adds a light layer.",
+    "message": "Secure DNS over HTTPS (DoH): pick Quad9 or another DNS changer for malware and phishing blocking or privacy, then verify it.",
     "description": "Store/manifest description (max 132 chars)"
   },
   "actionTitle": {
@@ -260,7 +260,7 @@
     "message": "Mask (optional)"
   },
   "maskHint": {
-    "message": "A light extra layer: Mask checks the sites you open against this DNS and covers the ones it flags. Chrome will ask for site access. A new site can load once before Mask covers it. Not a parental lock."
+    "message": "A light extra layer: Mask checks the sites you open against this DNS and covers the ones it flags. Chrome asks for access only when you turn it on. A new site can load once before Mask covers it. Not a parental lock."
   },
   "maskUnavailableUnfiltered": {
     "message": "This DNS doesn't filter anything, so Mask isn't available. Chrome Secure DNS still encrypts your lookups."
@@ -299,7 +299,7 @@
     "message": "Turning on Mask…"
   },
   "statusMaskDenied": {
-    "message": "Site access was refused, so Mask can't cover flagged sites. Chrome Secure DNS still works without it."
+    "message": "Permission was refused, so Mask stays off. Chrome Secure DNS still works without it."
   },
   "statusMaskFailed": {
     "message": "Mask could not be turned on."
@@ -509,7 +509,7 @@
     "message": "Pick your goal"
   },
   "welcomeStep1Body": {
-    "message": "Pin ISI DNS to the toolbar and choose what to protect: adult sites, malware, phishing, ads, privacy or speed."
+    "message": "Pin ISI DNS to the toolbar and choose what to protect: malware, phishing, ads, privacy, speed or adult sites."
   },
   "welcomeStep2Title": {
     "message": "Set Chrome Secure DNS"
@@ -540,5 +540,26 @@
   },
   "welcomePrivacyBody": {
     "message": "No account, no analytics, nothing sold. Your settings stay on your device. Only Mask and Verify talk to DNS providers, and the code is open for anyone to check."
+  },
+  "setupLead": {
+    "message": "Set Chrome Secure DNS, then verify it is really active."
+  },
+  "advancedOptions": {
+    "message": "Advanced options"
+  },
+  "pillVerified": {
+    "message": "Verified"
+  },
+  "pillMaskVerified": {
+    "message": "Mask on · verified"
+  },
+  "btnOffHint": {
+    "message": "Turns Mask off and clears the selection here. Chrome Secure DNS stays as you set it — change that in Chrome's settings."
+  },
+  "verifyCannotNoDoh": {
+    "message": "$1 has no DoH address, so it can't be tested from Chrome. Set its IPs in your system, then use the provider's own check if they publish one."
+  },
+  "badgeVerifiedTitle": {
+    "message": "ISI DNS — protection verified"
   }
 }

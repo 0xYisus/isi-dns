@@ -29,7 +29,7 @@
           <div class="row gap wrap">
             <button type="button" id="btn-home-verify" class="primary sm" data-i18n="btnVerify"></button>
             <button type="button" id="btn-manage" class="secondary sm" data-i18n="btnManage"></button>
-            <button type="button" id="btn-deactivate" class="danger sm" data-i18n="btnOff"></button>
+            <button type="button" id="btn-deactivate" class="danger sm" data-i18n="btnOff" data-i18n-title="btnOffHint"></button>
           </div>
           <div id="home-verify-result" class="verify-result" hidden></div>
         </div>
@@ -79,15 +79,20 @@
           <p id="setup-features" class="muted"></p>
         </div>
 
-        <ol class="steps-mini">
-          <li data-i18n="setupStep1"></li>
-          <li data-i18n="setupStep2"></li>
-          <li data-i18n="setupStep3"></li>
-        </ol>
+        <p class="setup-lead" data-i18n="setupLead"></p>
 
         <button type="button" id="btn-easy-setup" class="primary block" data-i18n="btnSetSecureDns"></button>
         <button type="button" id="btn-verify" class="secondary block" data-i18n="btnVerifyProtection"></button>
         <div id="verify-result" class="verify-result" hidden></div>
+        <p id="setup-status" class="probe" hidden></p>
+
+        <details class="advanced" id="setup-advanced">
+          <summary data-i18n="advancedOptions"></summary>
+          <ol class="steps-mini">
+            <li data-i18n="setupStep1"></li>
+            <li data-i18n="setupStep2"></li>
+            <li data-i18n="setupStep3"></li>
+          </ol>
 
         <div class="stack tight" id="setup-details">
           <div class="copy-row readonly">
@@ -122,7 +127,7 @@
           <p class="footnote" id="setup-hint"></p>
           <button type="button" id="btn-preview-filter" class="secondary block" data-i18n="btnMaskOn"></button>
         </div>
-        <p id="setup-status" class="probe" hidden></p>
+        </details>
       </section>
 
       <aside id="rate-card" class="rate-card" hidden>

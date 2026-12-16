@@ -25,7 +25,29 @@ for (const perm of manifest.permissions) {
     process.exit(1);
   }
 }
-console.log(`manifest ok: v${manifest.version}, permissions all used`);
+const optional = new Set(manifest.optional_permissions || []);
+for (const perm of ["tabs", "webNavigation"]) {
+  if ((manifest.permissions || []).includes(perm)) {
+    console.error(`${perm} must stay optional — it is only needed for Mask and warns at install`);
+    process.exit(1);
+  }
+  if (!optional.has(perm)) {
+    console.error(`${perm} is missing from optional_permissions`);
+    process.exit(1);
+  }
+}
+const optionalHosts = manifest.optional_host_permissions || [];
+for (const origin of ["http://*/*", "https://*/*"]) {
+  if (!optionalHosts.includes(origin)) {
+    console.error(`optional host permission ${origin} is missing (Mask)`);
+    process.exit(1);
+  }
+}
+if ((manifest.host_permissions || []).some((h) => h.includes("*://*"))) {
+  console.error("broad host access must be optional, not required at install");
+  process.exit(1);
+}
+console.log(`manifest ok: v${manifest.version}, required permissions all used, Mask permissions optional`);
 
 // 2. every JS file parses as an ES module
 (function walk(dir) {
@@ -41,3 +63,4 @@ console.log("syntax ok");
 // 3. translations complete, 4. no telemetry
 run("node scripts/i18n-keys.mjs --check");
 run("node scripts/check-no-telemetry.mjs");
+run("node scripts/check-canaries.mjs");

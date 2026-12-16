@@ -1,0 +1,196 @@
+// Proves Verify can find a harmless blocked name for every filtering DoH provider.
+// Uses HTTP/2 because Quad9, CIRA and DNS4EU reject HTTP/1.1 DoH (Chrome's fetch speaks HTTP/2).
+// Also checks the name still loads on an unfiltered network, so "protected" is not a false alarm.
+import { spawnSync } from "node:child_process";
+import http2 from "node:http2";
+import { DNS_SERVERS, getServerById } from "../data/servers.js";
+import { buildDnsQuery, classifyDnsAnswer, parseDnsResponse } from "../filter/doh.js";
+import { PROVIDER_CANARIES, canariesFor, canaryProbeUrl, verifyProtection } from "../filter/verify.js";
+
+const FILTERING_DOH = [
+  "quad9",
+  "opendns-family",
+  "adguard",
+  "adguard-family",
+  "controld",
+  "cleanbrowsing",
+  "cleanbrowsing-adult",
+  "cleanbrowsing-family",
+  "dns4eu",
+  "cira",
+  "dnsforge",
+];
+
+function fail(msg) {
+  console.error(msg);
+  process.exitCode = 1;
+}
+
+function dohQuery(dohUrl, hostname, timeoutMs = 12000) {
+  const u = new URL(dohUrl);
+  const body = Buffer.from(buildDnsQuery(hostname));
+  return new Promise((resolve, reject) => {
+    const client = http2.connect(u.origin);
+    let settled = false;
+    const done = (fn, value) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      client.close();
+      fn(value);
+    };
+    const timer = setTimeout(() => done(reject, new Error(`timeout ${hostname} @ ${u.host}`)), timeoutMs);
+    client.on("error", (err) => done(reject, err));
+    const req = client.request({
+      ":method": "POST",
+      ":path": `${u.pathname}${u.search}` || "/",
+      "content-type": "application/dns-message",
+      "content-length": String(body.length),
+      accept: "application/dns-message",
+    });
+    const chunks = [];
+    req.on("response", (headers) => {
+      req.status = headers[":status"];
+    });
+    req.on("data", (c) => chunks.push(c));
+    req.on("error", (err) => done(reject, err));
+    req.on("end", () => {
+      const buf = Buffer.concat(chunks);
+      done(resolve, {
+        status: req.status || 0,
+        parsed: parseDnsResponse(buf),
+      });
+    });
+    req.end(body);
+  });
+}
+
+async function dohQueryRetry(dohUrl, hostname) {
+  let last;
+  for (let i = 0; i < 2; i++) {
+    try {
+      const res = await dohQuery(dohUrl, hostname);
+      if (res.status === 200 && res.parsed?.ok) return res.parsed;
+      last = new Error(`HTTP ${res.status}`);
+    } catch (err) {
+      last = err;
+    }
+  }
+  throw last;
+}
+
+const cfCache = new Map();
+async function cloudflare(host) {
+  if (!cfCache.has(host)) {
+    cfCache.set(host, dohQueryRetry("https://cloudflare-dns.com/dns-query", host));
+  }
+  return cfCache.get(host);
+}
+
+/** Same decision as resolveWithConfirmation: sinkhole, or NXDOMAIN that Cloudflare can resolve. */
+async function providerBlocks(dohUrl, host) {
+  const primary = await dohQueryRetry(dohUrl, host);
+  const kind = classifyDnsAnswer(primary).kind;
+  if (kind === "sinkhole") return { blocked: true, kind };
+  if (kind === "allow") return { blocked: false, kind };
+  if (kind !== "nxdomain") return { blocked: false, kind };
+  const ref = classifyDnsAnswer(await cloudflare(host));
+  if (ref.kind === "allow" || ref.kind === "sinkhole") return { blocked: true, kind: "nxdomain-block" };
+  return { blocked: false, kind: "nonexistent" };
+}
+
+function probeLoads(url) {
+  const r = spawnSync(
+    "curl",
+    ["-sS", "-o", "/dev/null", "-w", "%{http_code}", "--max-time", "15", "-I", "-L", "--max-redirs", "4", url],
+    { encoding: "utf8" }
+  );
+  const code = Number((r.stdout || "").trim());
+  if (r.status !== 0 || !(code >= 200 && code < 500)) {
+    return { ok: false, detail: `curl ${r.status} http ${r.stdout.trim()} ${(r.stderr || "").trim()}` };
+  }
+  return { ok: true, code };
+}
+
+const deps = {
+  resolve: async () => {
+    throw new Error("resolver should not be queried");
+  },
+  reach: async () => true,
+  ruleHosts: async () => new Set(),
+};
+
+const alternate = await verifyProtection(getServerById("alternate"), deps);
+if (alternate.status !== "cannot-auto" || alternate.reason !== "no-doh") {
+  fail(`Alternate DNS should degrade (no DoH), got ${alternate.status}/${alternate.reason}`);
+}
+const cloudflareServer = await verifyProtection(getServerById("cloudflare"), deps);
+if (cloudflareServer.status !== "cannot-auto" || cloudflareServer.reason !== "unfiltered") {
+  fail(`Cloudflare should degrade (unfiltered), got ${cloudflareServer.status}/${cloudflareServer.reason}`);
+}
+
+const quad9 = getServerById("quad9");
+const logic = await verifyProtection(quad9, {
+  resolve: async (_doh, host) => ({ error: null, blocked: host === "isitblocked.org", kind: "nxdomain-block" }),
+  reach: async (url) => !url.includes("isitblocked.org"),
+  ruleHosts: async () => new Set(),
+});
+if (logic.status !== "protected" || logic.canary !== "isitblocked.org") {
+  fail(`Quad9 logic check failed: ${JSON.stringify(logic)}`);
+}
+const notActive = await verifyProtection(quad9, {
+  resolve: async (_doh, host) => ({ error: null, blocked: host === "isitblocked.org" }),
+  reach: async () => true,
+  ruleHosts: async () => new Set(),
+});
+if (notActive.status !== "not-active") {
+  fail(`expected not-active when Chrome can still reach the canary, got ${notActive.status}`);
+}
+
+const liveIds = DNS_SERVERS.filter((s) => s.filtering && s.doh).map((s) => s.id).sort();
+const expected = [...FILTERING_DOH].sort();
+if (liveIds.join(",") !== expected.join(",")) {
+  fail(`filtering DoH providers changed:\n  have ${liveIds.join(",")}\n  want ${expected.join(",")}`);
+}
+
+console.log("graceful degradation ok (no DoH, unfiltered, not-yet-active)");
+
+for (const id of FILTERING_DOH) {
+  const server = getServerById(id);
+  if (!PROVIDER_CANARIES[id]?.length) {
+    fail(`${id} has no provider-specific canary`);
+    continue;
+  }
+  const candidates = canariesFor(server);
+  let chosen = null;
+  let detail = null;
+  for (const host of candidates) {
+    try {
+      const result = await providerBlocks(server.doh, host);
+      if (result.blocked) {
+        chosen = host;
+        detail = result;
+        break;
+      }
+    } catch (err) {
+      console.error(`  ${id} query ${host} failed: ${err.message || err}`);
+    }
+  }
+  if (!chosen) {
+    fail(`${id}: no canary was blocked (${candidates.join(", ")})`);
+    continue;
+  }
+  const url = canaryProbeUrl(chosen);
+  const load = probeLoads(url);
+  if (!load.ok) {
+    fail(`${id}: ${chosen} is blocked at DNS but ${url} does not load unfiltered (${load.detail}) — Verify would false-report protected`);
+    continue;
+  }
+  console.log(`  ${id}: blocks ${chosen} (${detail.kind}), unfiltered ${url} → HTTP ${load.code}`);
+}
+
+if (process.exitCode) {
+  console.error("\ncanary check failed");
+  process.exit(process.exitCode);
+}
+console.log(`canaries ok: ${FILTERING_DOH.length} filtering providers`);

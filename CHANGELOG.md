@@ -2,6 +2,19 @@
 
 All notable changes to ISI DNS are listed here. Format based on [Keep a Changelog](https://keepachangelog.com/); versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.6.0] — 2026-12-16
+
+### Fixed
+- **Verify works for every filtering provider** (11): Quad9, DNS4EU Protective and CIRA Canadian Shield included. Each resolver is tested with a canary it actually blocks (Quad9's `isitblocked.org`, the WICAR malware-test host, OpenDNS's demo site, ad-network hosts, the EICAR test site). Providers with no DoH address, and unfiltered resolvers, still say so instead of pretending to check.
+- **Install no longer asks to read browsing history.** `tabs` and `webNavigation` are optional and requested only when Mask is turned on, together with site access. Mask keeps working after that grant. `declarativeNetRequest` stays in the manifest because Chrome does not allow it as an optional permission; it adds no rules until Mask is on.
+- **System DNS opens one tab** (the instructions page), not an extra Chrome security-settings tab.
+- Setup screen leads with Configure → Verify. Addresses, copy buttons and Mask sit under Advanced options. Malware and phishing come before the adult-content goal. The catalog footer no longer covers the cards.
+- Privacy goal recommends EU resolvers (Freifunk München, CZ.NIC), matching the "EU first" line.
+
+### Added
+- Toolbar icon turns green and the badge says **OK** after a successful Verify of the selected provider. It clears when you switch provider, turn the selection off, or a later check says protection is not active.
+- Store listing copy and assets for 1.6.0 under `store-assets/`.
+
 ## [1.5.0] — 2026-12-15
 
 ### Added

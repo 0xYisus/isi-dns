@@ -94,7 +94,11 @@ function showView(name) {
 }
 
 async function loadActive() {
-  const data = await chrome.storage.local.get(["activeDnsId", "filterEnabled"]);
+  const data = await chrome.storage.local.get([
+    "activeDnsId",
+    "filterEnabled",
+    "lastVerifiedId",
+  ]);
   state.activeId = data.activeDnsId || null;
   const server = state.activeId ? getServerById(state.activeId) : null;
   if (!server) {
@@ -102,7 +106,10 @@ async function loadActive() {
     return;
   }
   els.activeCard.hidden = false;
-  els.activePill.textContent = data.filterEnabled ? t("pillMaskOn") : t("pillSelected");
+  const verified = data.lastVerifiedId === server.id;
+  if (verified && data.filterEnabled) els.activePill.textContent = t("pillMaskVerified");
+  else if (verified) els.activePill.textContent = t("pillVerified");
+  else els.activePill.textContent = data.filterEnabled ? t("pillMaskOn") : t("pillSelected");
   els.activeName.textContent = server.name;
   els.activeIp.textContent = server.ipv4;
   els.btnHomeVerify.hidden = !server.doh;
@@ -380,9 +387,11 @@ function renderVerify(container, result, server) {
   } else {
     title.textContent = t("verifyCannotTitle");
     body.textContent =
-      result.reason === "unfiltered"
-        ? t("verifyCannotUnfiltered", [name])
-        : t("verifyCannotNoCanary", [name]);
+      result.reason === "no-doh"
+        ? t("verifyCannotNoDoh", [name])
+        : result.reason === "unfiltered"
+          ? t("verifyCannotUnfiltered", [name])
+          : t("verifyCannotNoCanary", [name]);
   }
   container.append(title, body);
 
@@ -412,6 +421,7 @@ async function runVerify(server, button, container) {
   button.disabled = false;
   button.classList.remove("busy");
   button.textContent = prev;
+  await loadActive();
   if (result?.ok && result.status === "protected") {
     await maybeAskForRating();
   }
@@ -441,7 +451,10 @@ async function runMask() {
   setStatus(t("statusMaskEnabling"));
 
   try {
-    const ok = await chrome.permissions.request({ origins: ["http://*/*", "https://*/*"] });
+    const ok = await chrome.permissions.request({
+      permissions: ["tabs", "webNavigation"],
+      origins: ["http://*/*", "https://*/*"],
+    });
     if (!ok) {
       setStatus(t("statusMaskDenied"), true);
       els.btnMask.classList.remove("busy");

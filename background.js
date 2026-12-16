@@ -28,15 +28,36 @@ function iconPaths(tone) {
   };
 }
 
-async function refreshBadge() {
-  const state = await getFilterState();
-  const active = Boolean(state.enabled && state.server);
+const DEFAULT_ICON = {
+  16: "icons/icon16.png",
+  32: "icons/icon32.png",
+  48: "icons/icon48.png",
+};
 
-  await chrome.action.setIcon({ path: iconPaths(active ? "on" : "off") });
-  await chrome.action.setBadgeBackgroundColor({
-    color: active ? "#22C55E" : "#EF4444",
-  });
-  await chrome.action.setBadgeText({ text: active ? "ON" : "OFF" });
+/** Badge tracks a successful Verify of the selected provider, not Mask. */
+async function refreshBadge() {
+  const data = await chrome.storage.local.get([
+    "activeDnsId",
+    "lastVerifiedId",
+    "lastVerifiedAt",
+  ]);
+  const verified = Boolean(
+    data.activeDnsId &&
+      data.lastVerifiedId === data.activeDnsId &&
+      data.lastVerifiedAt
+  );
+  if (verified) {
+    await chrome.action.setIcon({ path: iconPaths("on") });
+    await chrome.action.setBadgeBackgroundColor({ color: "#16A34A" });
+    await chrome.action.setBadgeText({ text: "OK" });
+    const title = chrome.i18n.getMessage("badgeVerifiedTitle");
+    if (title) await chrome.action.setTitle({ title });
+    return;
+  }
+  await chrome.action.setIcon({ path: DEFAULT_ICON });
+  await chrome.action.setBadgeText({ text: "" });
+  const title = chrome.i18n.getMessage("actionTitle");
+  if (title) await chrome.action.setTitle({ title });
 }
 
 function localSettingsUrl(os) {
@@ -69,9 +90,8 @@ async function openLocalNetworkSettings(serverId) {
   const bridge = chrome.runtime.getURL(
     `setup/open-local.html?id=${encodeURIComponent(serverId || "")}&os=${encodeURIComponent(os)}`
   );
+  // One tab only. The bridge page opens the OS settings link itself.
   await openTab(bridge);
-  if (deep && deep.startsWith("chrome://")) await openTab(deep);
-  await openTab("chrome://settings/security");
   return { os, deep };
 }
 
@@ -88,14 +108,19 @@ function blockedPageUrl(targetUrl, host, provider) {
 }
 
 const pendingChecks = new Set();
+let maskListenersAttached = false;
 
 /**
  * No check.html interstitial (that broke POST → GET).
  * - Known blocked host: redirect immediately on beforeNavigate (cache/session).
  * - Unknown host: let navigation proceed (preserves POST); onCommitted runs DoH
  *   and, if blocked, adds a dNR rule + redirects the tab.
+ *
+ * webNavigation is an optional permission (Mask only). Register synchronously
+ * when it is already granted so Chrome keeps waking the worker; otherwise
+ * attach from permissions.onAdded after the user turns Mask on.
  */
-chrome.webNavigation.onBeforeNavigate.addListener(async (details) => {
+async function onBeforeNavigate(details) {
   if (details.frameId !== 0) return;
   if (!/^https?:/i.test(details.url)) return;
   if (isExtensionPage(details.url)) return;
@@ -122,9 +147,9 @@ chrome.webNavigation.onBeforeNavigate.addListener(async (details) => {
     }
   }
   // allow / miss → do nothing here (no interstitial)
-});
+}
 
-chrome.webNavigation.onCommitted.addListener(async (details) => {
+async function onCommitted(details) {
   if (details.frameId !== 0) return;
   if (!/^https?:/i.test(details.url)) return;
   if (isExtensionPage(details.url)) return;
@@ -182,6 +207,56 @@ chrome.webNavigation.onCommitted.addListener(async (details) => {
   } finally {
     pendingChecks.delete(key);
   }
+}
+
+function attachMaskListeners() {
+  if (maskListenersAttached) return;
+  if (!chrome.webNavigation?.onBeforeNavigate) return;
+  try {
+    chrome.webNavigation.onBeforeNavigate.addListener(onBeforeNavigate);
+    chrome.webNavigation.onCommitted.addListener(onCommitted);
+    maskListenersAttached = true;
+  } catch (err) {
+    console.warn("Mask listeners not attached", err);
+  }
+}
+
+function detachMaskListeners() {
+  if (!maskListenersAttached) return;
+  try {
+    chrome.webNavigation.onBeforeNavigate.removeListener(onBeforeNavigate);
+    chrome.webNavigation.onCommitted.removeListener(onCommitted);
+  } catch {
+    /* permission already gone */
+  }
+  maskListenersAttached = false;
+}
+
+try {
+  attachMaskListeners();
+} catch {
+  /* Mask permission not granted yet */
+}
+
+chrome.permissions.contains({ permissions: ["webNavigation"] }, (granted) => {
+  if (chrome.runtime.lastError) return;
+  if (granted) attachMaskListeners();
+});
+
+chrome.permissions.onAdded.addListener((added) => {
+  if (added.permissions?.includes("webNavigation")) attachMaskListeners();
+});
+
+chrome.permissions.onRemoved.addListener((removed) => {
+  const lostNav = removed.permissions?.includes("webNavigation");
+  const lostDnr = removed.permissions?.includes("declarativeNetRequest");
+  const lostHosts = (removed.origins || []).some((o) => o.includes("*"));
+  if (!lostNav && !lostDnr && !lostHosts) return;
+  if (lostNav) detachMaskListeners();
+  chrome.storage.local.set({ filterEnabled: false }).catch(() => {});
+  clearBlockRules();
+  clearFilterCache();
+  refreshBadge();
 });
 
 chrome.runtime.onInstalled.addListener((details) => {
@@ -201,6 +276,7 @@ chrome.storage.onChanged.addListener((changes, area) => {
     clearBlockRules();
     refreshBadge();
   }
+  if (changes.lastVerifiedId || changes.lastVerifiedAt) refreshBadge();
 });
 
 chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
@@ -218,6 +294,7 @@ chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
         [STORAGE_KEYS.setupDone]: false,
         [STORAGE_KEYS.filterEnabled]: false,
       });
+      await chrome.storage.local.remove(["lastVerifiedAt", "lastVerifiedId"]);
       await clearFilterCache();
       await clearBlockRules();
       await refreshBadge();
@@ -298,7 +375,15 @@ chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
         const server = getServerById(message.serverId);
         const result = await verifyProtection(server);
         if (result.status === "protected") {
-          await chrome.storage.local.set({ lastVerifiedAt: Date.now() });
+          await chrome.storage.local.set({
+            lastVerifiedAt: Date.now(),
+            lastVerifiedId: server.id,
+          });
+        } else if (result.status === "not-active" || result.status === "cannot-auto") {
+          const cur = await chrome.storage.local.get("lastVerifiedId");
+          if (cur.lastVerifiedId === server.id) {
+            await chrome.storage.local.remove(["lastVerifiedAt", "lastVerifiedId"]);
+          }
         }
         sendResponse({ ok: true, ...result });
       } catch (err) {
