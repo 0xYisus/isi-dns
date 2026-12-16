@@ -26,7 +26,7 @@ function fail(msg) {
   process.exitCode = 1;
 }
 
-function dohQuery(dohUrl, hostname, timeoutMs = 12000) {
+function dohQuery(dohUrl, hostname, timeoutMs = 8000) {
   const u = new URL(dohUrl);
   const body = Buffer.from(buildDnsQuery(hostname));
   return new Promise((resolve, reject) => {
@@ -77,6 +77,35 @@ async function dohQueryRetry(dohUrl, hostname) {
     }
   }
   throw last;
+}
+
+function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+/**
+ * First blocked host in the list. Two timeouts in a row stop the walk:
+ * the endpoint is down, and querying every other name just burns the CI budget.
+ */
+async function firstBlocked(dohUrl, hosts, label) {
+  let answered = 0;
+  let consecutiveTimeouts = 0;
+  for (const host of hosts) {
+    try {
+      const result = await providerBlocks(dohUrl, host);
+      answered++;
+      consecutiveTimeouts = 0;
+      if (result.blocked) return { host, result, answered, unreachable: false };
+    } catch (err) {
+      const message = err?.message || String(err);
+      console.error(`  ${label} query ${host} failed: ${message}`);
+      if (/timeout/i.test(message)) {
+        consecutiveTimeouts++;
+        if (consecutiveTimeouts >= 2) return { host: null, result: null, answered, unreachable: true };
+      }
+    }
+  }
+  return { host: null, result: null, answered, unreachable: answered === 0 };
 }
 
 const cfCache = new Map();
@@ -179,29 +208,40 @@ if (liveIds.join(",") !== expected.join(",")) {
 
 console.log("graceful degradation ok (no DoH, unfiltered, not-yet-active)");
 
-for (const id of FILTERING_DOH) {
+if (process.env.SKIP_LIVE_CANARIES === "1") {
+  console.log("live canary probes skipped (SKIP_LIVE_CANARIES=1)");
+} else for (const id of FILTERING_DOH) {
   const server = getServerById(id);
-  if (!PROVIDER_CANARIES[id]?.length) {
+  const specific = PROVIDER_CANARIES[id] || [];
+  if (!specific.length) {
     fail(`${id} has no provider-specific canary`);
     continue;
   }
-  const candidates = canariesFor(server);
   let chosen = null;
   let detail = null;
-  for (const host of candidates) {
-    try {
-      const result = await providerBlocks(server.doh, host);
-      if (result.blocked) {
-        chosen = host;
-        detail = result;
-        break;
-      }
-    } catch (err) {
-      console.error(`  ${id} query ${host} failed: ${err.message || err}`);
+  let last = null;
+  for (let attempt = 1; attempt <= 4; attempt++) {
+    last = await firstBlocked(server.doh, specific, id);
+    if (!last.host && last.answered > 0 && !last.unreachable) {
+      const rest = canariesFor(server).filter((host) => !specific.includes(host));
+      const more = await firstBlocked(server.doh, rest, id);
+      if (more.host) last = more;
+      else if (more.answered > 0) last = { ...last, answered: last.answered + more.answered, unreachable: false };
+    }
+    if (last.host) {
+      chosen = last.host;
+      detail = last.result;
+      break;
+    }
+    if (!last.unreachable) break;
+    if (attempt < 4) {
+      console.error(`  ${id}: resolver unreachable, retrying (${attempt}/3)`);
+      await sleep(4000 * attempt);
     }
   }
   if (!chosen) {
-    fail(`${id}: no canary was blocked (${candidates.join(", ")})`);
+    const why = last?.unreachable ? "resolver unreachable after retries" : "no canary was blocked";
+    fail(`${id}: ${why} (${specific.join(", ")})`);
     continue;
   }
   const url = canaryProbeUrl(chosen);
