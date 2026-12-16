@@ -21,6 +21,7 @@ const DOCUMENTED = {
   "googlesyndication.com": "Verify: ad-network test domain",
   "pagead2.googlesyndication.com": "Verify: ad-network test domain",
   "www.wikipedia.org": "Verify: connectivity control",
+  "example.com": "Verify: neutral plain-HTTP control, used only when a canary has no HTTPS",
   "on.quad9.net": "Verify: provider's own test page (link only)",
   "welcome.opendns.com": "Verify: provider's own test page (link only)",
   "adguard.com": "Verify: provider's own test page (link only)",

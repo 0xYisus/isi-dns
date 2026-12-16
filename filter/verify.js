@@ -7,11 +7,15 @@
  *    malware-test host, ad-network hosts, …). A block must be a sinkhole or an
  *    NXDOMAIN that the unfiltered reference resolver confirms as a real name
  *    (same logic as Mask).
- * 2. Make sure Chrome can reach a normal site (control), so we never report
+ * 2. Make sure Chrome can reach a normal HTTPS site, so we never report
  *    "protected" just because the network is down.
- * 3. Let Chrome itself fetch the test domain (no-cors, no credentials). Chrome
- *    resolves it with whatever DNS it really uses. If the request fails, the
- *    name was blocked; if it succeeds, Chrome is not using a filtering DNS.
+ * 3. Prefer an HTTPS canary. If the only name this provider blocks is plain
+ *    HTTP, first fetch a neutral HTTP site. When plain HTTP itself fails,
+ *    the result is inconclusive — a blocked port is not protection.
+ * 4. Let Chrome itself fetch the test URL (no-cors, no credentials). Chrome
+ *    resolves it with whatever DNS it really uses. If the request fails and
+ *    the controls succeeded, the name was blocked. If it succeeds, Chrome is
+ *    not using a filtering DNS.
  *
  * Nothing about the user is sent: only fixed test hostnames.
  */
@@ -42,7 +46,9 @@ export const CANARY_HOSTS = SHARED_CANARIES;
  * Quad9's own test name (isitblocked.org) has no working TLS, so its probe is HTTP.
  */
 export const PROVIDER_CANARIES = {
-  quad9: ["isitblocked.org", "malware.wicar.org"],
+  // HTTPS malware-test host first. isitblocked.org is Quad9's own name but
+  // has no working TLS, so it is only a plain-HTTP fallback.
+  quad9: ["malware.wicar.org", "isitblocked.org"],
   "opendns-family": ["internetbadguys.com"],
   adguard: ["doubleclick.net", "malware.wicar.org"],
   "adguard-family": ["doubleclick.net", "malware.wicar.org"],
@@ -73,6 +79,8 @@ export function canariesFor(server) {
   for (const host of [...specific, ...SHARED_CANARIES]) {
     if (!out.includes(host)) out.push(host);
   }
+  // HTTPS probes first so a plain-HTTP name is used only when nothing else is blocked.
+  out.sort((a, b) => Number(probeUsesHttp(canaryProbeUrl(a))) - Number(probeUsesHttp(canaryProbeUrl(b))));
   return out;
 }
 
@@ -80,8 +88,19 @@ export function canaryProbeUrl(host) {
   return CANARY_PROBE_URLS[host] || `https://${host}/`;
 }
 
+export function probeUsesHttp(url) {
+  return typeof url === "string" && url.startsWith("http://");
+}
+
 /** A normal, highly available site used as a connectivity control. */
 export const CONTROL_URL = "https://www.wikipedia.org/favicon.ico";
+
+/**
+ * Neutral plain-HTTP site. Fetched only when the canary itself is HTTP.
+ * If this also fails, the network is blocking port 80 and we must not
+ * report the canary failure as protection.
+ */
+export const HTTP_CONTROL_URL = "http://example.com/";
 
 /** Providers' own "am I using you?" pages, where they exist. */
 export const OFFICIAL_TEST_URLS = {
@@ -132,7 +151,7 @@ async function maskRuleHosts() {
 /**
  * @param {object} server catalog entry
  * @param {object} [deps] injectable for tests
- * @returns {Promise<{status: "protected"|"not-active"|"offline"|"cannot-auto", canary?: string, officialTestUrl?: string|null}>}
+ * @returns {Promise<{status: "protected"|"not-active"|"offline"|"cannot-auto"|"inconclusive", canary?: string, reason?: string, officialTestUrl?: string|null}>}
  */
 export async function verifyProtection(server, deps = {}) {
   const resolve = deps.resolve || resolveWithConfirmation;
@@ -162,13 +181,19 @@ export async function verifyProtection(server, deps = {}) {
     return { status: "cannot-auto", reason: "no-canary", officialTestUrl };
   }
 
-  // 2. Control: Chrome must be online
+  // 2. Control: Chrome must be online over HTTPS.
   if (!(await reach(CONTROL_URL))) {
     return { status: "offline", officialTestUrl };
   }
 
-  // 3. Does Chrome itself still reach the blocked test domain?
-  const reached = await reach(canaryProbeUrl(canary));
+  // 3. A failed plain-HTTP fetch is protection only when plain HTTP works at all.
+  const probeUrl = canaryProbeUrl(canary);
+  if (probeUsesHttp(probeUrl) && !(await reach(HTTP_CONTROL_URL))) {
+    return { status: "inconclusive", reason: "http-blocked", canary, officialTestUrl };
+  }
+
+  // 4. Does Chrome itself still reach the blocked test URL?
+  const reached = await reach(probeUrl);
   return {
     status: reached ? "not-active" : "protected",
     canary,

@@ -64,3 +64,4 @@ console.log("syntax ok");
 run("node scripts/i18n-keys.mjs --check");
 run("node scripts/check-no-telemetry.mjs");
 run("node scripts/check-canaries.mjs");
+run("node scripts/check-mask-listeners.mjs");

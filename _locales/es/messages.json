@@ -9,7 +9,7 @@
     "message": "DNS seguro con DoH: elige Quad9, bloquea malware y phishing o gana privacidad. Cambia el DNS y comprueba que funciona."
   },
   "actionTitle": {
-    "message": "ISI DNS — DNS seguro"
+    "message": "ISI DNS — DNS seguro (DoH): configúralo y compruébalo"
   },
   "tagline": {
     "message": "Asistente de DNS seguro"
@@ -559,5 +559,11 @@
   },
   "badgeVerifiedTitle": {
     "message": "ISI DNS — protección verificada"
+  },
+  "verifyInconclusiveTitle": {
+    "message": "No se puede comprobar en esta red"
+  },
+  "verifyInconclusiveHttp": {
+    "message": "Aquí el HTTP sin cifrar está bloqueado, y la prueba de $1 usa HTTP. Eso no es protección. Prueba en otra red o abre la página de prueba del proveedor."
   }
 }

@@ -119,6 +119,7 @@
         <li>asks your selected DNS provider (and, for confirmation, Cloudflare DoH) about fixed, harmless test domains chosen for that provider: <code>isitblocked.org</code> (Quad9's test name), <code>internetbadguys.com</code> (OpenDNS's demo site), <code>malware.wicar.org</code> (a malware-test host), <code>secure.eicar.org</code>, <code>www.eicar.org</code>, <code>doubleclick.net</code>, <code>pagead2.googlesyndication.com</code>, <code>googlesyndication.com</code>;</li>
         <li>lets Chrome request <code>https://www.wikipedia.org/favicon.ico</code> to check that you are online;</li>
         <li>lets Chrome request the test domain without cookies or credentials, to see whether your DNS blocks it.</li>
+        <li>prefers an HTTPS test name. Quad9's own name <code>isitblocked.org</code> has no working TLS, so it is only a fallback and is requested over plain HTTP (<code>http://isitblocked.org/</code>). Before a failed HTTP request is treated as protection, ISI DNS also requests <code>http://example.com/</code>. If plain HTTP does not work on the network, the check says it cannot tell.</li>
       </ul>
       <p>
         No information about you or your browsing is included in these requests.

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-i18n-doc-title="extShortName">
+<html lang="en" data-i18n-doc-title="extName">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -10,7 +10,7 @@
     <div class="shell">
       <header class="top">
         <div>
-          <p class="brand">ISI DNS</p>
+          <p class="brand" data-i18n="extShortName">ISI DNS</p>
           <p class="tagline" data-i18n="tagline"></p>
           <h1 id="view-title"></h1>
         </div>
@@ -85,6 +85,14 @@
         <button type="button" id="btn-verify" class="secondary block" data-i18n="btnVerifyProtection"></button>
         <div id="verify-result" class="verify-result" hidden></div>
         <p id="setup-status" class="probe" hidden></p>
+        <aside id="rate-card" class="rate-card" hidden>
+          <p><strong data-i18n="rateTitle"></strong></p>
+          <p class="footnote" data-i18n="rateBody"></p>
+          <div class="row gap">
+            <button type="button" id="btn-rate" class="primary sm" data-i18n="btnRate"></button>
+            <button type="button" id="btn-rate-later" class="ghost sm" data-i18n="btnNotNow"></button>
+          </div>
+        </aside>
 
         <details class="advanced" id="setup-advanced">
           <summary data-i18n="advancedOptions"></summary>
@@ -129,15 +137,6 @@
         </div>
         </details>
       </section>
-
-      <aside id="rate-card" class="rate-card" hidden>
-        <p><strong data-i18n="rateTitle"></strong></p>
-        <p class="footnote" data-i18n="rateBody"></p>
-        <div class="row gap">
-          <button type="button" id="btn-rate" class="primary sm" data-i18n="btnRate"></button>
-          <button type="button" id="btn-rate-later" class="ghost sm" data-i18n="btnNotNow"></button>
-        </div>
-      </aside>
 
       <footer class="foot">
         <a href="#" id="link-welcome" data-i18n="linkHowItWorks"></a>

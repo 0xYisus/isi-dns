@@ -364,6 +364,7 @@ function renderVerify(container, result, server) {
     protected: "ok",
     "not-active": "bad",
     offline: "neutral",
+    inconclusive: "neutral",
     "cannot-auto": "neutral",
   }[result.status] || "neutral";
   container.className = `verify-result ${statusClass}`;
@@ -384,6 +385,9 @@ function renderVerify(container, result, server) {
   } else if (result.status === "offline") {
     title.textContent = t("verifyOfflineTitle");
     body.textContent = t("verifyOfflineBody");
+  } else if (result.status === "inconclusive") {
+    title.textContent = t("verifyInconclusiveTitle");
+    body.textContent = t("verifyInconclusiveHttp", [name]);
   } else {
     title.textContent = t("verifyCannotTitle");
     body.textContent =
@@ -418,6 +422,7 @@ async function runVerify(server, button, container) {
     result = { ok: false, error: String(err?.message || err) };
   }
   renderVerify(container, result || { ok: false }, server);
+  container.scrollIntoView({ block: "start" });
   button.disabled = false;
   button.classList.remove("busy");
   button.textContent = prev;
@@ -600,3 +605,4 @@ els.linkWelcome.addEventListener("click", (e) => {
 renderUseCases();
 showView("home");
 loadActive();
+chrome.runtime.sendMessage({ type: "SILENT_REVERIFY" }).then(() => loadActive()).catch(() => {});

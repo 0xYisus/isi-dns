@@ -2,6 +2,16 @@
 
 All notable changes to ISI DNS are listed here. Format based on [Keep a Changelog](https://keepachangelog.com/); versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.6.1] — 2026-12-16
+
+### Fixed
+- **Verify no longer treats a blocked plain-HTTP port as protection.** Quad9 is checked with the HTTPS name `malware.wicar.org`. `isitblocked.org` remains a plain-HTTP fallback; if plain HTTP itself fails (a neutral request to `example.com`), the result is "Can't check on this network" instead of "Protection is working".
+- **Mask listeners** are registered on the service worker's first turn when the optional permission is already granted, and again from `permissions.onAdded` and `runtime.onStartup`.
+- The home list scrolls above the footer, so the footer no longer covers "Max speed".
+- The rating card sits under the full Verify explanation.
+- The toolbar badge says OK after any successful Verify, not only after "Set Chrome Secure DNS". Opening the popup, and starting the browser, re-runs that check and clears the badge when protection is no longer active.
+- Toolbar and popup titles use the current extension name.
+
 ## [1.6.0] — 2026-12-16
 
 ### Fixed

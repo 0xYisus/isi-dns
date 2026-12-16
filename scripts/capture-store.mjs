@@ -17,7 +17,7 @@ const COPY = {
     privacy: "Privacy",
     use: "Use",
     shots: [
-      ["Choose a secure DNS for your goal", "Malware and phishing come first. Quad9, DNS4EU, CleanBrowsing and more."],
+      ["Block malware in 30 seconds — no VPN", "Pick Quad9, set Chrome Secure DNS, and verify it with one click."],
       ["Set up Chrome Secure DNS", "One click copies the DoH address and opens Chrome's settings."],
       ["Verify protection in one click", "ISI DNS checks that Chrome is really using your filtering DNS."],
       ["No account. No analytics. Open source.", "Nothing is sold. Settings stay on your device. The code is MIT licensed."],
@@ -30,7 +30,7 @@ const COPY = {
     privacy: "Privacidad",
     use: "Usar",
     shots: [
-      ["Elige el DNS seguro según tu objetivo", "Primero malware y phishing. Quad9, DNS4EU, CleanBrowsing y más."],
+      ["Bloquea el malware en 30 segundos — sin VPN", "Elige Quad9, configura el DNS seguro de Chrome y compruébalo en un clic."],
       ["Configura el DNS seguro de Chrome", "Un clic copia la dirección DoH y abre los ajustes de Chrome."],
       ["Comprueba la protección en un clic", "ISI DNS mira si Chrome usa de verdad tu DNS con filtro."],
       ["Sin cuenta. Sin analítica. Código abierto.", "Nada se vende. Los ajustes se quedan en tu dispositivo. Licencia MIT."],
@@ -43,7 +43,7 @@ const COPY = {
     privacy: "Confidentialité",
     use: "Utiliser",
     shots: [
-      ["Choisissez un DNS sécurisé selon votre but", "D'abord malware et phishing. Quad9, DNS4EU, CleanBrowsing…"],
+      ["Bloquez les malwares en 30 secondes — sans VPN", "Choisissez Quad9, configurez le DNS sécurisé de Chrome et vérifiez en un clic."],
       ["Configurez le DNS sécurisé de Chrome", "Un clic copie l'adresse DoH et ouvre les paramètres de Chrome."],
       ["Vérifiez la protection en un clic", "ISI DNS contrôle que Chrome utilise vraiment votre DNS filtrant."],
       ["Pas de compte. Pas d'analytique. Code ouvert.", "Rien n'est vendu. Les réglages restent sur l'appareil. Licence MIT."],
@@ -52,7 +52,7 @@ const COPY = {
   },
 };
 
-function chromeArgs(lang, mapCanary) {
+function chromeArgs(lang, useDoh) {
   const args = [
     "--no-sandbox",
     "--disable-dev-shm-usage",
@@ -64,19 +64,22 @@ function chromeArgs(lang, mapCanary) {
     "--window-size=900,900",
     "--window-position=0,0",
   ];
-  if (mapCanary) args.push("--host-resolver-rules=MAP isitblocked.org 127.0.0.1");
+  if (useDoh) {
+    args.push("--dns-over-https-mode=secure");
+    args.push("--dns-over-https-templates=https://dns.quad9.net/dns-query{?dns}");
+  }
   return args;
 }
 
-async function boot(lang, { mapCanary = false, videoDir = null, viewport = null } = {}) {
-  const userData = `/tmp/isi-cap-${lang}-${mapCanary ? "map" : "plain"}-${Date.now()}`;
+async function boot(lang, { useDoh = false, videoDir = null, viewport = null } = {}) {
+  const userData = `/tmp/isi-cap-${lang}-${useDoh ? "doh" : "plain"}-${Date.now()}`;
   rmSync(userData, { recursive: true, force: true });
   const opts = {
     executablePath: CHROME,
     headless: false,
     ignoreDefaultArgs: ["--disable-extensions"],
     locale: lang,
-    args: chromeArgs(lang, mapCanary),
+    args: chromeArgs(lang, useDoh),
     viewport: viewport || { width: 360, height: 600 },
     deviceScaleFactor: videoDir ? 1 : 2,
   };
@@ -154,7 +157,7 @@ mkdirSync("/tmp/isi-popup-shots", { recursive: true });
 const raw = {};
 for (const code of ["en", "es", "fr"]) {
   const copy = COPY[code];
-  const { context, page } = await boot(code, { mapCanary: true });
+  const { context, page } = await boot(code, { useDoh: true });
   const base = `/tmp/isi-popup-shots/${code}`;
   mkdirSync(base, { recursive: true });
 

@@ -1,8 +1,8 @@
-# Chrome Web Store listing — ISI DNS 1.6.0
+# Chrome Web Store listing — ISI DNS 1.6.1
 
 Paste these into the dashboard for each language (Store listing → Add language). The extension name and short description also live in `_locales/*/messages.json` (`extName`, `extDescription`), so the installed extension matches the listing.
 
-Assets in this folder were captured from the 1.6.0 build loaded in Chrome for Testing.
+Assets in this folder were captured from the 1.6.1 build loaded in Chrome for Testing.
 
 ---
 
@@ -122,7 +122,7 @@ Help users select a public DNS provider, configure Chrome Secure DNS for it and 
 
 | File | Size | Use |
 |---|---|---|
-| `screenshot-1-{en,es,fr}.png` | 1280×800 | Choose a DNS by goal (malware and phishing first) |
+| `screenshot-1-{en,es,fr}.png` | 1280×800 | Block malware in 30 seconds — no VPN |
 | `screenshot-2-{en,es,fr}.png` | 1280×800 | Configure Chrome Secure DNS |
 | `screenshot-3-{en,es,fr}.png` | 1280×800 | One-click Verify |
 | `screenshot-4-{en,es,fr}.png` | 1280×800 | Privacy: no account, no analytics, open source |
@@ -132,4 +132,4 @@ Help users select a public DNS provider, configure Chrome Secure DNS for it and 
 | `configure-verify.mp4` | ~12 s | Configure, then Verify (LinkedIn) |
 | `configure-verify.gif` | ~12 s | Same flow, GIF |
 
-Screenshots show the real popup from the 1.6.0 build. The Verify frame was taken with Chrome unable to resolve Quad9's test name `isitblocked.org`, which is the same outcome Verify reports when Secure DNS is on. An unfiltered profile reports "Not active yet" for the same providers.
+Screenshots show the real popup from the 1.6.1 build. The Verify frame is a successful check with Chrome Secure DNS set to Quad9: Chrome cannot reach `https://malware.wicar.org/`, the harmless malware-test name Quad9 blocks, while a normal site still loads.

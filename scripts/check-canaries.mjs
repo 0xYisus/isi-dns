@@ -147,6 +147,30 @@ if (notActive.status !== "not-active") {
   fail(`expected not-active when Chrome can still reach the canary, got ${notActive.status}`);
 }
 
+const preferHttps = await verifyProtection(quad9, {
+  resolve: async (_doh, host) => ({
+    error: null,
+    blocked: host === "malware.wicar.org" || host === "isitblocked.org",
+  }),
+  reach: async (url) => !String(url).includes("malware.wicar.org"),
+  ruleHosts: async () => new Set(),
+});
+if (preferHttps.status !== "protected" || preferHttps.canary !== "malware.wicar.org") {
+  fail(`Quad9 must prefer the HTTPS canary, got ${JSON.stringify(preferHttps)}`);
+}
+
+const httpBlocked = await verifyProtection(quad9, {
+  resolve: async (_doh, host) => ({ error: null, blocked: host === "isitblocked.org" }),
+  reach: async (url) => !String(url).startsWith("http://"),
+  ruleHosts: async () => new Set(),
+});
+if (httpBlocked.status === "protected") {
+  fail("plain-HTTP failure must not be reported as protection");
+}
+if (httpBlocked.status !== "inconclusive" || httpBlocked.reason !== "http-blocked") {
+  fail(`expected inconclusive/http-blocked, got ${JSON.stringify(httpBlocked)}`);
+}
+
 const liveIds = DNS_SERVERS.filter((s) => s.filtering && s.doh).map((s) => s.id).sort();
 const expected = [...FILTERING_DOH].sort();
 if (liveIds.join(",") !== expected.join(",")) {

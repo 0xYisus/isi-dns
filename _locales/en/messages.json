@@ -11,7 +11,7 @@
     "description": "Store/manifest description (max 132 chars)"
   },
   "actionTitle": {
-    "message": "ISI DNS — Secure DNS setup"
+    "message": "ISI DNS — Secure DNS (DoH), DNS changer & check"
   },
   "tagline": {
     "message": "Secure DNS setup assistant"
@@ -561,5 +561,11 @@
   },
   "badgeVerifiedTitle": {
     "message": "ISI DNS — protection verified"
+  },
+  "verifyInconclusiveTitle": {
+    "message": "Can't check on this network"
+  },
+  "verifyInconclusiveHttp": {
+    "message": "Plain HTTP is blocked here, and the test for $1 uses HTTP. That is not protection. Try another network, or open the provider's own test page."
   }
 }
