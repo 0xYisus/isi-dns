@@ -30,6 +30,7 @@ const DOCUMENTED = {
   "www.cira.ca": "Verify: CIRA Canadian Shield test instructions (link only)",
   "cleanbrowsing.org": "Verify: CleanBrowsing filter test instructions (link only)",
   "chromewebstore.google.com": "rating link (opened only when the user clicks)",
+  "microsoftedge.microsoft.com": "Edge Add-ons install link (opened only when the user clicks)",
   "isidns.p3n4.com": "privacy policy link",
   "jesus.p3n4.com": "author site, opened only when the user clicks the name on the homepage. The extension does not contact it.",
   "github.com": "source code link",
