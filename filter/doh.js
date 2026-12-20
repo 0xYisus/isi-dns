@@ -120,6 +120,10 @@ const SINKHOLES = new Set([
   "94.140.15.36",
   // DNS4EU protective block page (documented blackhole, Scaleway)
   "51.15.69.11",
+  // CIRA Canadian Shield Protected currently lands blocked names on these
+  // CloudFront addresses instead of NXDOMAIN. Legitimate answers use other IPs.
+  "75.2.110.227",
+  "99.83.178.7",
 ]);
 
 /** Unfiltered reference resolver — used to distinguish typos from blocks. */

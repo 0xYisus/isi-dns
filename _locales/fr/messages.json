@@ -565,5 +565,44 @@
   },
   "verifyInconclusiveHttp": {
     "message": "Ici le HTTP en clair est bloqué, et le test de $1 utilise HTTP. Ce n'est pas une protection. Essayez un autre réseau, ou la page de test du fournisseur."
+  },
+  "setupStep1Edge": {
+    "message": "Cliquez sur « Configurer le DNS sécurisé d'Edge ». L'adresse est copiée pour vous."
+  },
+  "setupStep2Edge": {
+    "message": "Dans les paramètres d'Edge, sous « Utiliser le DNS sécurisé », choisissez un fournisseur personnalisé et collez."
+  },
+  "btnSetSecureDnsEdge": {
+    "message": "Configurer le DNS sécurisé d'Edge"
+  },
+  "btnSecureDnsShortEdge": {
+    "message": "Paramètres Edge"
+  },
+  "setupLeadEdge": {
+    "message": "Configurez le DNS sécurisé d'Edge, puis vérifiez qu'il est vraiment actif."
+  },
+  "btnOpenChromeSecureEdge": {
+    "message": "Ouvrir le DNS sécurisé d'Edge"
+  },
+  "welcomeLedeEdge": {
+    "message": "ISI DNS vous aide à choisir un DNS public de confiance et à le régler dans Edge. Pas de compte, pas de suivi."
+  },
+  "welcomeStep2TitleEdge": {
+    "message": "Configurez le DNS sécurisé d'Edge"
+  },
+  "welcomeStep2BodyEdge": {
+    "message": "ISI DNS copie l'adresse du fournisseur et ouvre les paramètres d'Edge. Choisissez un fournisseur personnalisé et collez. Toutes les requêtes d'Edge passent ensuite par ce DNS."
+  },
+  "localDohLabelEdge": {
+    "message": "Adresse DoH (DNS sécurisé d'Edge)"
+  },
+  "btnOffHintEdge": {
+    "message": "Désactive Mask et retire la sélection ici. Le DNS sécurisé d'Edge reste tel que vous l'avez réglé. Modifiez-le dans les paramètres d'Edge."
+  },
+  "statusDohCopiedEdge": {
+    "message": "Adresse copiée. Dans Edge, choisissez un fournisseur personnalisé et collez-la ($1). Puis vérifiez."
+  },
+  "btnCopiedSetInChromeEdge": {
+    "message": "Copié. Collez-le dans Edge"
   }
 }

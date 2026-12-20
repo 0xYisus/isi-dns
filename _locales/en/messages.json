@@ -567,5 +567,44 @@
   },
   "verifyInconclusiveHttp": {
     "message": "Plain HTTP is blocked here, and the test for $1 uses HTTP. That is not protection. Try another network, or open the provider's own test page."
+  },
+  "setupStep1Edge": {
+    "message": "Click “Set Edge Secure DNS”. The address is copied for you."
+  },
+  "setupStep2Edge": {
+    "message": "In Edge's settings, under Use secure DNS, choose a custom provider and paste."
+  },
+  "btnSetSecureDnsEdge": {
+    "message": "Set Edge Secure DNS"
+  },
+  "btnSecureDnsShortEdge": {
+    "message": "Edge settings"
+  },
+  "setupLeadEdge": {
+    "message": "Set Edge Secure DNS, then verify it is really active."
+  },
+  "btnOpenChromeSecureEdge": {
+    "message": "Open Edge secure DNS settings"
+  },
+  "welcomeLedeEdge": {
+    "message": "ISI DNS helps you pick a trusted public DNS and set it up in Edge. No account, no tracking."
+  },
+  "welcomeStep2TitleEdge": {
+    "message": "Set Edge Secure DNS"
+  },
+  "welcomeStep2BodyEdge": {
+    "message": "ISI DNS copies the provider's address and opens Edge's settings. Choose a custom provider and paste. Every request Edge makes then goes through that DNS."
+  },
+  "localDohLabelEdge": {
+    "message": "DoH address (Edge Secure DNS)"
+  },
+  "btnOffHintEdge": {
+    "message": "Turns Mask off and clears the selection here. Edge Secure DNS stays as you set it. Change that in Edge's settings."
+  },
+  "statusDohCopiedEdge": {
+    "message": "Address copied. In Edge, choose a custom provider and paste it ($1). Then verify."
+  },
+  "btnCopiedSetInChromeEdge": {
+    "message": "Copied. Paste it in Edge"
   }
 }

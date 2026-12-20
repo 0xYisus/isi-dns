@@ -6,7 +6,7 @@ import {
   recommendForUseCase,
   getServerById,
 } from "../data/servers.js";
-import { t, applyI18n, featureLabel } from "../lib/i18n.js";
+import { t, tBrowser, applyI18n, featureLabel } from "../lib/i18n.js";
 
 applyI18n();
 
@@ -349,8 +349,8 @@ async function runSecureDnsSetup() {
   const template = server.chromeDohTemplate || server.doh;
   await copyText(template);
   await chrome.runtime.sendMessage({ type: "OPEN_CHROME_SECURITY" });
-  setStatus(t("statusDohCopied", [server.name]));
-  els.btnEasySetup.textContent = t("btnCopiedSetInChrome");
+  setStatus(tBrowser("statusDohCopied", [server.name]));
+  els.btnEasySetup.textContent = tBrowser("btnCopiedSetInChrome");
   els.btnEasySetup.classList.remove("busy");
   await loadActive();
 }

@@ -66,6 +66,17 @@ function localSettingsUrl(os) {
   }
 }
 
+/** Edge uses edge:// settings; Chrome and other Chromium browsers keep chrome://. */
+function isMicrosoftEdge() {
+  return typeof navigator !== "undefined" && String(navigator.userAgent || "").includes("Edg/");
+}
+
+function browserSecuritySettingsUrl() {
+  return isMicrosoftEdge()
+    ? "edge://settings/privacy/security"
+    : "chrome://settings/security";
+}
+
 async function openTab(url) {
   try {
     await chrome.tabs.create({ url });
@@ -323,7 +334,7 @@ chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
   }
 
   if (message?.type === "OPEN_CHROME_SECURITY") {
-    openTab("chrome://settings/security");
+    openTab(browserSecuritySettingsUrl());
     sendResponse({ ok: true });
     return false;
   }
@@ -352,7 +363,7 @@ chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
         sendResponse(result);
         return;
       }
-      await openTab("chrome://settings/security");
+      await openTab(browserSecuritySettingsUrl());
       sendResponse({
         ok: true,
         server: result.server,

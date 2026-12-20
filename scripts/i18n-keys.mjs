@@ -18,6 +18,7 @@ const files = [];
 const keys = new Set();
 const patterns = [
   /\bt\(\s*"([A-Za-z0-9_]+)"/g,
+  /\btBrowser\(\s*"([A-Za-z0-9_]+)"/g,
   /\bmsg\(\s*"([A-Za-z0-9_]+)"/g,
   /getMessage\(\s*"([A-Za-z0-9_]+)"/g,
   /data-i18n(?:-placeholder|-title|-aria|-doc-title)?="([A-Za-z0-9_]+)"/g,
@@ -27,8 +28,8 @@ const patterns = [
 for (const f of files) {
   const src = readFileSync(f, "utf8");
   for (const re of patterns.slice(0, 6)) for (const m of src.matchAll(re)) keys.add(m[1]);
-  // object-literal key maps (TITLE_KEYS, OS_LABEL_KEYS, STEP_KEYS)
-  for (const block of src.matchAll(/const (?:TITLE_KEYS|OS_LABEL_KEYS|STEP_KEYS) = \{([\s\S]*?)\};/g))
+  // object-literal key maps (TITLE_KEYS, OS_LABEL_KEYS, STEP_KEYS, EDGE_I18N)
+  for (const block of src.matchAll(/(?:const|export const) (?:TITLE_KEYS|OS_LABEL_KEYS|STEP_KEYS|EDGE_I18N) = \{([\s\S]*?)\};/g))
     for (const m of block[1].matchAll(/"([A-Za-z][A-Za-z0-9_]+)"/g)) keys.add(m[1]);
   // fallback keys in expressions like  t(MAP[x] || "osUnknown")  and  || ["stepsOther1", ...]
   for (const m of src.matchAll(/\|\|\s*"((?:os|steps)[A-Z][A-Za-z0-9_]*)"/g)) keys.add(m[1]);

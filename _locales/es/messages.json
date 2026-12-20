@@ -565,5 +565,44 @@
   },
   "verifyInconclusiveHttp": {
     "message": "Aquí el HTTP sin cifrar está bloqueado, y la prueba de $1 usa HTTP. Eso no es protección. Prueba en otra red o abre la página de prueba del proveedor."
+  },
+  "setupStep1Edge": {
+    "message": "Pulsa «Configurar DNS seguro de Edge». La dirección se copia sola."
+  },
+  "setupStep2Edge": {
+    "message": "En los ajustes de Edge, en «Usar DNS seguro», elige un proveedor personalizado y pega."
+  },
+  "btnSetSecureDnsEdge": {
+    "message": "Configurar DNS seguro de Edge"
+  },
+  "btnSecureDnsShortEdge": {
+    "message": "Ajustes de Edge"
+  },
+  "setupLeadEdge": {
+    "message": "Configura el DNS seguro de Edge y comprueba que está activo de verdad."
+  },
+  "btnOpenChromeSecureEdge": {
+    "message": "Abrir el DNS seguro de Edge"
+  },
+  "welcomeLedeEdge": {
+    "message": "ISI DNS te ayuda a elegir un DNS público de confianza y a configurarlo en Edge. Sin cuenta y sin rastreo."
+  },
+  "welcomeStep2TitleEdge": {
+    "message": "Configura el DNS seguro de Edge"
+  },
+  "welcomeStep2BodyEdge": {
+    "message": "ISI DNS copia la dirección del proveedor y abre los ajustes de Edge. Elige un proveedor personalizado y pega. A partir de ahí, todo lo que Edge pide pasa por ese DNS."
+  },
+  "localDohLabelEdge": {
+    "message": "Dirección DoH (DNS seguro de Edge)"
+  },
+  "btnOffHintEdge": {
+    "message": "Apaga Mask y quita la selección aquí. El DNS seguro de Edge se queda como lo pusiste. Cámbialo en los ajustes de Edge."
+  },
+  "statusDohCopiedEdge": {
+    "message": "Dirección copiada. En Edge, elige un proveedor personalizado y pégala ($1). Después, verifica."
+  },
+  "btnCopiedSetInChromeEdge": {
+    "message": "Copiado. Pégalo en Edge"
   }
 }
