@@ -128,7 +128,7 @@ async function providerBlocks(dohUrl, host) {
   return { blocked: false, kind: "nonexistent" };
 }
 
-function probeLoads(url) {
+function probeOnce(url) {
   const r = spawnSync(
     "curl",
     ["-sS", "-o", "/dev/null", "-w", "%{http_code}", "--max-time", "15", "-I", "-L", "--max-redirs", "4", url],
@@ -139,6 +139,17 @@ function probeLoads(url) {
     return { ok: false, detail: `curl ${r.status} http ${r.stdout.trim()} ${(r.stderr || "").trim()}` };
   }
   return { ok: true, code };
+}
+
+/** A blocked canary must still load on an unfiltered network. Retry a dropped TLS handshake before failing. */
+async function probeLoads(url) {
+  let last = probeOnce(url);
+  for (let attempt = 2; attempt <= 3 && !last.ok; attempt++) {
+    console.error(`  unfiltered load of ${url} failed (${last.detail}); retry ${attempt}/3`);
+    await sleep(2000 * (attempt - 1));
+    last = probeOnce(url);
+  }
+  return last;
 }
 
 const deps = {
@@ -245,7 +256,7 @@ if (process.env.SKIP_LIVE_CANARIES === "1") {
     continue;
   }
   const url = canaryProbeUrl(chosen);
-  const load = probeLoads(url);
+  const load = await probeLoads(url);
   if (!load.ok) {
     fail(`${id}: ${chosen} is blocked at DNS but ${url} does not load unfiltered (${load.detail}) — Verify would false-report protected`);
     continue;
