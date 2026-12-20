@@ -7,6 +7,7 @@ All notable changes to ISI DNS are listed here. Format based on [Keep a Changelo
 ### Added
 - **Microsoft Edge Secure DNS.** On Edge, ISI DNS opens `edge://settings/privacy/security` and uses Edge wording in the setup, welcome, and helper screens. Chrome and other Chromium browsers still open `chrome://settings/security`.
 - Shareable protect page at https://isidns.p3n4.com/protect/ for helping someone set up protective DNS in about a minute.
+- The public site names Google Chrome and Microsoft Edge as supported browsers, with inline icons, and keeps the Chrome Web Store install link for both.
 
 ### Fixed
 - Verify recognizes CIRA Canadian Shield blocks again. CIRA Protected now answers blocked names with its block-page addresses instead of NXDOMAIN.
