@@ -6,7 +6,7 @@
     <title>ISI DNS: Privacy policy</title>
     <meta
       name="description"
-      content="Privacy policy for the ISI DNS Chrome extension (Secure DNS setup assistant)."
+      content="Privacy policy for the ISI DNS extension for Chrome and Microsoft Edge (Secure DNS setup assistant)."
     />
     <link rel="canonical" href="https://isidns.p3n4.com/privacy/" />
     <style>
@@ -64,13 +64,13 @@
   <body>
     <main>
       <h1>ISI DNS Privacy Policy</h1>
-      <p class="meta">Last updated: 16 December 2026 · Extension version 1.6.1 · Contact: <a href="mailto:jesus@p3n4.com">jesus@p3n4.com</a></p>
+      <p class="meta">Last updated: 20 December 2026 · Extension version 1.6.1 · Contact: <a href="mailto:jesus@p3n4.com">jesus@p3n4.com</a></p>
 
       <p>
-        ISI DNS (“the Extension”) is a Chrome extension that helps you choose a
-        public DNS provider, configure Chrome Secure DNS, and optionally run a
-        protection layer called Mask, using DNS-over-HTTPS (DoH). This policy explains what
-        data is involved.
+        ISI DNS (“the Extension”) is a browser extension for Google Chrome and
+        Microsoft Edge that helps you choose a public DNS provider, configure
+        Secure DNS, and optionally run a protection layer called Mask, using
+        DNS-over-HTTPS (DoH). This policy explains what data is involved.
       </p>
 
       <h2>1. Data we do not collect</h2>
@@ -81,12 +81,12 @@
       </ul>
 
       <h2>2. Data processed on your device</h2>
-      <p>The Extension stores locally in Chrome:</p>
+      <p>The Extension stores locally in the browser:</p>
       <ul>
         <li><code>chrome.storage.local</code>: selected DNS id, Mask on/off, quiz answers, timestamps (including the time of the last successful verification), and whether the one-time rating prompt was already shown</li>
         <li><code>chrome.storage.session</code>: short-lived host allow/block cache for Mask</li>
       </ul>
-      <p>This data stays on your device unless you sync Chrome with your Google account.</p>
+      <p>This data stays on your device unless you sync the browser with your account.</p>
 
       <h2>3. Navigation checks (Mask)</h2>
       <p>
@@ -108,7 +108,7 @@
         real filter block from a typo / nonexistent domain. Cloudflare’s privacy
         policy applies to those confirmation queries. If you do not want
         hostnames sent to Cloudflare, leave Mask off and use only
-        Chrome Secure DNS with your chosen provider.
+        Chrome or Edge Secure DNS with your chosen provider.
       </p>
 
       <h2>4. Verify protection</h2>
@@ -117,8 +117,8 @@
       </p>
       <ul>
         <li>asks your selected DNS provider (and, for confirmation, Cloudflare DoH) about fixed, harmless test domains chosen for that provider: <code>isitblocked.org</code> (Quad9's test name), <code>internetbadguys.com</code> (OpenDNS's demo site), <code>malware.wicar.org</code> (a malware-test host), <code>secure.eicar.org</code>, <code>www.eicar.org</code>, <code>doubleclick.net</code>, <code>pagead2.googlesyndication.com</code>, <code>googlesyndication.com</code>;</li>
-        <li>lets Chrome request <code>https://www.wikipedia.org/favicon.ico</code> to check that you are online;</li>
-        <li>lets Chrome request the test domain without cookies or credentials, to see whether your DNS blocks it.</li>
+        <li>lets the browser request <code>https://www.wikipedia.org/favicon.ico</code> to check that you are online;</li>
+        <li>lets the browser request the test domain without cookies or credentials, to see whether your DNS blocks it.</li>
         <li>prefers an HTTPS test name. Quad9's own name <code>isitblocked.org</code> has no working TLS, so it is only a fallback and is requested over plain HTTP (<code>http://isitblocked.org/</code>). Before a failed HTTP request is treated as protection, ISI DNS also requests <code>http://example.com/</code>. If plain HTTP does not work on the network, the check says it cannot tell.</li>
       </ul>
       <p>
@@ -132,8 +132,8 @@
       <ul>
         <li><strong>storage</strong>: save your selection, filter state, and session cache</li>
         <li><strong>host permissions (DoH)</strong>: contact the listed DoH providers, including Cloudflare for confirmations.</li>
-        <li><strong>declarativeNetRequest</strong>: requested at install, together with storage and the DoH hosts. While Mask is on, it adds rules that redirect or block hosts your DNS flags. Chrome may describe this as blocking page content. It adds no rules until Mask is on, and every rule is removed when Mask is turned off.</li>
-        <li><strong>optional, only if you turn Mask on:</strong> <code>tabs</code> and <code>webNavigation</code> (see the hostname of pages you open) and access to websites so the block rules can apply. Chrome asks for them when you turn Mask on. Leave Mask off and your browsing history is not read.</li>
+        <li><strong>declarativeNetRequest</strong>: requested at install, together with storage and the DoH hosts. While Mask is on, it adds rules that redirect or block hosts your DNS flags. The browser may describe this as blocking page content. It adds no rules until Mask is on, and every rule is removed when Mask is turned off.</li>
+        <li><strong>optional, only if you turn Mask on:</strong> <code>tabs</code> and <code>webNavigation</code> (see the hostname of pages you open) and access to websites so the block rules can apply. The browser asks for them when you turn Mask on. Leave Mask off and your browsing history is not read.</li>
       </ul>
 
       <h2>6. Children’s privacy</h2>

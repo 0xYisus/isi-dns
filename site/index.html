@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>ISI DNS: Secure DNS (DoH), DNS changer and check</title>
-<meta name="description" content="Anyone can set up DNS. Only ISI DNS proves it works. Pick what to block, set Chrome Secure DNS, then verify it." />
+<meta name="description" content="Anyone can set up DNS. Only ISI DNS proves it works. Pick what to block, set Chrome or Edge Secure DNS, then verify it." />
 <link rel="icon" href="icon.png" />
 <link rel="canonical" href="https://isidns.p3n4.com/" />
 <style>
@@ -27,6 +27,11 @@ h1{font-size:34px;line-height:1.05;letter-spacing:-.03em;margin:0 0 12px}
 .hero-media{margin:0}
 .hero-media video,.shot,.steps img,.gallery img{width:100%;height:auto;display:block;border:1px solid var(--line);background:#05060a}
 .kicker{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan);margin:0 0 8px}
+.browsers{display:flex;flex-wrap:wrap;gap:14px 18px;align-items:center;margin:0 0 16px}
+.browser{display:inline-flex;align-items:center;gap:8px;color:var(--text);font-size:14px;font-weight:600}
+.browser svg{width:22px;height:22px;display:block;flex:none}
+.steps code,.note code{font-family:var(--mono);font-size:12px;color:var(--cyan)}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
 .steps{list-style:none;margin:0;padding:0;display:grid;gap:14px}
 .steps li{margin:0}
 .steps li:last-child{padding:8px;border:1px solid rgba(34,197,94,.7);background:rgba(34,197,94,.06)}
@@ -59,6 +64,68 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:v
 </style>
 </head>
 <body>
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="chrome-a" x1="3.2173" y1="15" x2="44.7812" y2="15" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#d93025"/>
+      <stop offset="1" stop-color="#ea4335"/>
+    </linearGradient>
+    <linearGradient id="chrome-b" x1="20.7219" y1="47.6791" x2="41.5039" y2="11.6837" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fcc934"/>
+      <stop offset="1" stop-color="#fbbc04"/>
+    </linearGradient>
+    <linearGradient id="chrome-c" x1="26.5981" y1="46.5015" x2="5.8161" y2="10.506" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1e8e3e"/>
+      <stop offset="1" stop-color="#34a853"/>
+    </linearGradient>
+    <symbol id="icon-chrome" viewBox="0 0 48 48">
+      <circle cx="24" cy="23.9947" r="12" fill="#fff"/>
+      <path d="M24,12H44.7812a23.9939,23.9939,0,0,0-41.5639.0029L13.6079,30l.0093-.0024A11.9852,11.9852,0,0,1,24,12Z" fill="url(#chrome-a)"/>
+      <circle cx="24" cy="24" r="9.5" fill="#1a73e8"/>
+      <path d="M34.3913,30.0029,24.0007,48A23.994,23.994,0,0,0,44.78,12.0031H23.9989l-.0025.0093A11.985,11.985,0,0,1,34.3913,30.0029Z" fill="url(#chrome-b)"/>
+      <path d="M13.6086,30.0031,3.218,12.006A23.994,23.994,0,0,0,24.0025,48L34.3931,30.0029l-.0067-.0068a11.9852,11.9852,0,0,1-20.7778.007Z" fill="url(#chrome-c)"/>
+    </symbol>
+    <radialGradient id="edge-b" cx="161.8" cy="68.9" r="95.4" gradientTransform="matrix(1 0 0 -.95 0 248.8)" gradientUnits="userSpaceOnUse">
+      <stop offset=".7" stop-opacity="0"/>
+      <stop offset=".9" stop-opacity=".5"/>
+      <stop offset="1"/>
+    </radialGradient>
+    <radialGradient id="edge-d" cx="-340.3" cy="63" r="143.2" gradientTransform="matrix(.15 -.99 -.8 -.12 176.6 -125.4)" gradientUnits="userSpaceOnUse">
+      <stop offset=".8" stop-opacity="0"/>
+      <stop offset=".9" stop-opacity=".5"/>
+      <stop offset="1"/>
+    </radialGradient>
+    <radialGradient id="edge-e" cx="113.4" cy="570.2" r="202.4" gradientTransform="matrix(-.04 1 2.13 .08 -1179.5 -106.7)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#35c1f1"/>
+      <stop offset=".1" stop-color="#34c1ed"/>
+      <stop offset=".2" stop-color="#2fc2df"/>
+      <stop offset=".3" stop-color="#2bc3d2"/>
+      <stop offset=".7" stop-color="#36c752"/>
+    </radialGradient>
+    <radialGradient id="edge-f" cx="376.5" cy="568" r="97.3" gradientTransform="matrix(.28 .96 .78 -.23 -303.8 -148.5)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#66eb6e"/>
+      <stop offset="1" stop-color="#66eb6e" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="edge-a" x1="63.3" y1="84" x2="241.7" y2="84" gradientTransform="matrix(1 0 0 -1 0 266)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0c59a4"/>
+      <stop offset="1" stop-color="#114a8b"/>
+    </linearGradient>
+    <linearGradient id="edge-c" x1="157.3" y1="161.4" x2="46" y2="40.1" gradientTransform="matrix(1 0 0 -1 0 266)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1b9de2"/>
+      <stop offset=".2" stop-color="#1595df"/>
+      <stop offset=".7" stop-color="#0680d7"/>
+      <stop offset="1" stop-color="#0078d4"/>
+    </linearGradient>
+    <symbol id="icon-edge" viewBox="0 0 256 256">
+      <path d="M235.7 195.5a93.7 93.7 0 0 1-10.6 4.7 101.9 101.9 0 0 1-35.9 6.4c-47.3 0-88.5-32.5-88.5-74.3a31.5 31.5 0 0 1 16.4-27.3c-42.8 1.8-53.8 46.4-53.8 72.5 0 74 68.1 81.4 82.8 81.4 7.9 0 19.8-2.3 27-4.6l1.3-.4a128.3 128.3 0 0 0 66.6-52.8 4 4 0 0 0-5.3-5.6Z" transform="translate(-4.6 -5)" fill="url(#edge-a)"/>
+      <path d="M235.7 195.5a93.7 93.7 0 0 1-10.6 4.7 101.9 101.9 0 0 1-35.9 6.4c-47.3 0-88.5-32.5-88.5-74.3a31.5 31.5 0 0 1 16.4-27.3c-42.8 1.8-53.8 46.4-53.8 72.5 0 74 68.1 81.4 82.8 81.4 7.9 0 19.8-2.3 27-4.6l1.3-.4a128.3 128.3 0 0 0 66.6-52.8 4 4 0 0 0-5.3-5.6Z" transform="translate(-4.6 -5)" fill="url(#edge-b)" opacity=".35"/>
+      <path d="M110.3 246.3A79.2 79.2 0 0 1 87.6 225a80.7 80.7 0 0 1 29.5-120c3.2-1.5 8.5-4.1 15.6-4a32.4 32.4 0 0 1 25.7 13 31.9 31.9 0 0 1 6.3 18.7c0-.2 24.5-79.6-80-79.6-43.9 0-80 41.6-80 78.2a130.2 130.2 0 0 0 12.1 56 128 128 0 0 0 156.4 67 75.5 75.5 0 0 1-62.8-8Z" transform="translate(-4.6 -5)" fill="url(#edge-c)"/>
+      <path d="M110.3 246.3A79.2 79.2 0 0 1 87.6 225a80.7 80.7 0 0 1 29.5-120c3.2-1.5 8.5-4.1 15.6-4a32.4 32.4 0 0 1 25.7 13 31.9 31.9 0 0 1 6.3 18.7c0-.2 24.5-79.6-80-79.6-43.9 0-80 41.6-80 78.2a130.2 130.2 0 0 0 12.1 56 128 128 0 0 0 156.4 67 75.5 75.5 0 0 1-62.8-8Z" transform="translate(-4.6 -5)" fill="url(#edge-d)" opacity=".41"/>
+      <path d="M157 153.8c-.9 1-3.4 2.5-3.4 5.6 0 2.6 1.7 5.2 4.8 7.3 14.3 10 41.4 8.6 41.5 8.6a59.6 59.6 0 0 0 30.3-8.3 61.4 61.4 0 0 0 30.4-52.9c.3-22.4-8-37.3-11.3-43.9C228 28.8 182.3 5 132.6 5a128 128 0 0 0-128 126.2c.5-36.5 36.8-66 80-66 3.5 0 23.5.3 42 10a72.6 72.6 0 0 1 30.9 29.3c6.1 10.6 7.2 24.1 7.2 29.5s-2.7 13.3-7.8 19.9Z" transform="translate(-4.6 -5)" fill="url(#edge-e)"/>
+      <path d="M157 153.8c-.9 1-3.4 2.5-3.4 5.6 0 2.6 1.7 5.2 4.8 7.3 14.3 10 41.4 8.6 41.5 8.6a59.6 59.6 0 0 0 30.3-8.3 61.4 61.4 0 0 0 30.4-52.9c.3-22.4-8-37.3-11.3-43.9C228 28.8 182.3 5 132.6 5a128 128 0 0 0-128 126.2c.5-36.5 36.8-66 80-66 3.5 0 23.5.3 42 10a72.6 72.6 0 0 1 30.9 29.3c6.1 10.6 7.2 24.1 7.2 29.5s-2.7 13.3-7.8 19.9Z" transform="translate(-4.6 -5)" fill="url(#edge-f)"/>
+    </symbol>
+  </defs>
+</svg>
 <main class="wrap">
 <nav>
   <div class="brand"><img src="icon.png" alt="" />ISI DNS</div>
@@ -70,34 +137,46 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:v
 
 <div class="hero">
   <div data-l="en">
-    <p class="kicker">Chrome extension</p>
+    <p class="kicker">Chrome and Edge extension</p>
     <h1>Anyone can set up DNS. Only ISI DNS proves it works.</h1>
-    <p class="lede">Pick malware, phishing or trackers. Paste a secure DNS into Chrome. Then make the browser prove it.</p>
+    <p class="lede">Pick malware, phishing or trackers. Paste a secure DNS into Chrome or Microsoft Edge. Then make the browser prove it.</p>
+    <p class="browsers">
+      <span class="browser"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#icon-chrome"/></svg>Chrome</span>
+      <span class="browser"><svg viewBox="0 0 256 256" aria-hidden="true"><use href="#icon-edge"/></svg>Microsoft Edge</span>
+    </p>
     <div class="actions">
-      <a class="cta" href="https://chromewebstore.google.com/detail/hkloheonapkkmnnfoofjfgeclapiglei">Add to Chrome</a>
+      <a class="cta" href="https://chromewebstore.google.com/detail/hkloheonapkkmnnfoofjfgeclapiglei">Add to Chrome or Edge</a>
       <a class="ghost" href="https://github.com/0xYisus/isi-dns">Source</a>
     </div>
-    <p class="note">Version 1.6.1 is in this repo. The Chrome Web Store may still show the previous one while review finishes.</p>
+    <p class="note">Works on Chrome and Microsoft Edge. Install from the Chrome Web Store.</p>
   </div>
   <div data-l="es">
-    <p class="kicker">Extensión de Chrome</p>
+    <p class="kicker">Extensión de Chrome y Edge</p>
     <h1>Configurar el DNS lo hace cualquiera. Comprobar que funciona, solo ISI DNS.</h1>
-    <p class="lede">Elige malware, phishing o rastreadores. Pega un DNS seguro en Chrome. Luego obliga al navegador a demostrarlo.</p>
+    <p class="lede">Elige malware, phishing o rastreadores. Pega un DNS seguro en Chrome o Microsoft Edge. Luego obliga al navegador a demostrarlo.</p>
+    <p class="browsers">
+      <span class="browser"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#icon-chrome"/></svg>Chrome</span>
+      <span class="browser"><svg viewBox="0 0 256 256" aria-hidden="true"><use href="#icon-edge"/></svg>Microsoft Edge</span>
+    </p>
     <div class="actions">
-      <a class="cta" href="https://chromewebstore.google.com/detail/hkloheonapkkmnnfoofjfgeclapiglei">Añadir a Chrome</a>
+      <a class="cta" href="https://chromewebstore.google.com/detail/hkloheonapkkmnnfoofjfgeclapiglei">Añadir a Chrome o Edge</a>
       <a class="ghost" href="https://github.com/0xYisus/isi-dns">Código</a>
     </div>
-    <p class="note">La 1.6.1 está en este repo. La Chrome Web Store puede seguir mostrando la anterior mientras dura la revisión.</p>
+    <p class="note">Funciona en Chrome y Microsoft Edge. Instálala desde la Chrome Web Store.</p>
   </div>
   <div data-l="fr">
-    <p class="kicker">Extension Chrome</p>
+    <p class="kicker">Extension Chrome et Edge</p>
     <h1>Régler un DNS, tout le monde peut. Prouver qu'il marche, seul ISI DNS.</h1>
-    <p class="lede">Choisissez malwares, hameçonnage ou traqueurs. Collez un DNS sécurisé dans Chrome. Puis exigez la preuve.</p>
+    <p class="lede">Choisissez malwares, hameçonnage ou traqueurs. Collez un DNS sécurisé dans Chrome ou Microsoft Edge. Puis exigez la preuve.</p>
+    <p class="browsers">
+      <span class="browser"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#icon-chrome"/></svg>Chrome</span>
+      <span class="browser"><svg viewBox="0 0 256 256" aria-hidden="true"><use href="#icon-edge"/></svg>Microsoft Edge</span>
+    </p>
     <div class="actions">
-      <a class="cta" href="https://chromewebstore.google.com/detail/hkloheonapkkmnnfoofjfgeclapiglei">Ajouter à Chrome</a>
+      <a class="cta" href="https://chromewebstore.google.com/detail/hkloheonapkkmnnfoofjfgeclapiglei">Ajouter à Chrome ou Edge</a>
       <a class="ghost" href="https://github.com/0xYisus/isi-dns">Code</a>
     </div>
-    <p class="note">La 1.6.1 est dans ce dépôt. Le Chrome Web Store peut encore afficher la précédente pendant l'examen.</p>
+    <p class="note">Fonctionne sur Chrome et Microsoft Edge. Installez-la depuis le Chrome Web Store.</p>
   </div>
   <figure class="hero-media">
     <video autoplay muted loop playsinline preload="metadata" poster="media/screenshot-3-en.png">
@@ -118,14 +197,18 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:v
 <section data-l="en">
 <ol class="steps">
 <li><img src="media/screenshot-1-en.png" alt="Home: block malware, no VPN" /><b>1. Pick</b><span>Malware, phishing, trackers. Or three questions.</span></li>
-<li><img src="media/screenshot-2-en.png" alt="Set up Chrome Secure DNS" /><b>2. Set up</b><span>Copies the address. Opens Chrome's setting. You paste.</span></li>
-<li><img src="media/screenshot-3-en.png" alt="Verify says protection is working" /><b>3. Verify</b><span>One click. Chrome has to fail a harmless test.</span></li>
+<li><img src="media/screenshot-2-en.png" alt="Set up Chrome or Edge Secure DNS" /><b>2. Set up</b><span>Copies the address. Opens Secure DNS. You paste. Chrome: <code>chrome://settings/security</code>. Edge: <code>edge://settings/privacy/security</code>.</span></li>
+<li><img src="media/screenshot-3-en.png" alt="Verify says protection is working" /><b>3. Verify</b><span>One click. The browser has to fail a harmless test.</span></li>
 </ol>
 <div class="proof">
 <p class="ok">Protection is working</p>
-<p>Chrome could not open malware.wicar.org. Quad9 blocks that name. A normal site still loaded, so this was not a dead network. If the only test is plain HTTP and HTTP itself is blocked, the result is: Can't check on this network.</p>
+<p>The browser could not open malware.wicar.org. Quad9 blocks that name. A normal site still loaded, so this was not a dead network. If the only test is plain HTTP and HTTP itself is blocked, the result is: Can't check on this network.</p>
 </div>
-<p class="center"><a class="cta" href="https://chromewebstore.google.com/detail/hkloheonapkkmnnfoofjfgeclapiglei">Add to Chrome</a></p>
+<p class="browsers">
+  <span class="browser"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#icon-chrome"/></svg>Chrome</span>
+  <span class="browser"><svg viewBox="0 0 256 256" aria-hidden="true"><use href="#icon-edge"/></svg>Microsoft Edge</span>
+</p>
+<p class="center"><a class="cta" href="https://chromewebstore.google.com/detail/hkloheonapkkmnnfoofjfgeclapiglei">Add to Chrome or Edge</a></p>
 <h2>The rest of it</h2>
 <div class="gallery">
 <figure><img src="media/screenshot-4-en.png" alt="No account, no analytics, open source" /><figcaption>No account. No analytics. Nothing sold.</figcaption></figure>
@@ -135,7 +218,7 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:v
 <ul class="plain">
 <li>Verify prefers an HTTPS test. Quad9 uses malware.wicar.org.</li>
 <li>Plain HTTP that fails because the network blocks HTTP is not called protection.</li>
-<li>Green icon, badge OK, after a successful check. Open the popup again and it rechecks. Change Chrome's DNS and the badge goes away.</li>
+<li>Green icon, badge OK, after a successful check. Open the popup again and it rechecks. Change the browser DNS and the badge goes away.</li>
 <li>Mask asks for site addresses only when you turn it on.</li>
 </ul>
 <h2>Who built this</h2>
@@ -143,20 +226,24 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:v
 <p>I'm Jesús Peña García. Eleven years as an officer in Spain's intelligence service, the CNI. Later, Chief Security Officer. In that work you learn one thing: don't trust, verify. So this does not just set your DNS. It checks it.</p>
 <p><a href="https://jesus.p3n4.com">jesus.p3n4.com</a> · <a href="https://jesus.p3n4.com">The Spy Method</a></p>
 </div>
-    <p class="note"><a href="privacy/">Privacy policy</a>. Settings stay in Chrome. Verify sends only fixed test names. Mask, while it is on, sends hostnames to the DNS you chose. <a href="protect/">Help someone protect their browser</a>.</p>
+    <p class="note"><a href="privacy/">Privacy policy</a>. Settings stay in the browser. Verify sends only fixed test names. Mask, while it is on, sends hostnames to the DNS you chose. <a href="protect/">Help someone protect their browser</a>.</p>
 </section>
 
 <section data-l="es">
 <ol class="steps">
 <li><img src="media/screenshot-1-es.png" alt="Inicio: bloquear malware, sin VPN" /><b>1. Elige</b><span>Malware, phishing, rastreadores. O tres preguntas.</span></li>
-<li><img src="media/screenshot-2-es.png" alt="Configurar el DNS seguro de Chrome" /><b>2. Configura</b><span>Copia la dirección. Abre el ajuste de Chrome. Tú pegas.</span></li>
-<li><img src="media/screenshot-3-es.png" alt="La comprobación dice que la protección funciona" /><b>3. Comprueba</b><span>Un clic. Chrome tiene que fallar una prueba inofensiva.</span></li>
+<li><img src="media/screenshot-2-es.png" alt="Configurar el DNS seguro de Chrome o Edge" /><b>2. Configura</b><span>Copia la dirección. Abre el DNS seguro. Tú pegas. Chrome: <code>chrome://settings/security</code>. Edge: <code>edge://settings/privacy/security</code>.</span></li>
+<li><img src="media/screenshot-3-es.png" alt="La comprobación dice que la protección funciona" /><b>3. Comprueba</b><span>Un clic. El navegador tiene que fallar una prueba inofensiva.</span></li>
 </ol>
 <div class="proof">
 <p class="ok">La protección funciona</p>
-<p>Chrome no pudo abrir malware.wicar.org. Quad9 bloquea ese nombre. Un sitio normal sí cargó, así que no era la red caída. Si la única prueba es HTTP sin cifrar y ese HTTP está bloqueado, el resultado es: No se puede comprobar en esta red.</p>
+<p>El navegador no pudo abrir malware.wicar.org. Quad9 bloquea ese nombre. Un sitio normal sí cargó, así que no era la red caída. Si la única prueba es HTTP sin cifrar y ese HTTP está bloqueado, el resultado es: No se puede comprobar en esta red.</p>
 </div>
-<p class="center"><a class="cta" href="https://chromewebstore.google.com/detail/hkloheonapkkmnnfoofjfgeclapiglei">Añadir a Chrome</a></p>
+<p class="browsers">
+  <span class="browser"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#icon-chrome"/></svg>Chrome</span>
+  <span class="browser"><svg viewBox="0 0 256 256" aria-hidden="true"><use href="#icon-edge"/></svg>Microsoft Edge</span>
+</p>
+<p class="center"><a class="cta" href="https://chromewebstore.google.com/detail/hkloheonapkkmnnfoofjfgeclapiglei">Añadir a Chrome o Edge</a></p>
 <h2>El resto</h2>
 <div class="gallery">
 <figure><img src="media/screenshot-4-es.png" alt="Sin cuenta, sin analítica, código abierto" /><figcaption>Sin cuenta. Sin analítica. Nada se vende.</figcaption></figure>
@@ -166,7 +253,7 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:v
 <ul class="plain">
 <li>La comprobación prefiere una prueba HTTPS. Quad9 usa malware.wicar.org.</li>
 <li>Si el HTTP sin cifrar falla porque la red lo bloquea, eso no se llama protección.</li>
-<li>Icono verde e insignia OK tras una comprobación buena. Al abrir de nuevo, se repite. Si cambias el DNS de Chrome, la insignia se apaga.</li>
+<li>Icono verde e insignia OK tras una comprobación buena. Al abrir de nuevo, se repite. Si cambias el DNS del navegador, la insignia se apaga.</li>
 <li>Mask pide ver las direcciones de los sitios solo cuando lo activas.</li>
 </ul>
 <h2>Por qué lo hice</h2>
@@ -174,20 +261,24 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:v
 <p>Soy Jesús Peña García. Once años como oficial en el servicio de inteligencia de España, el CNI. Después, director de seguridad. Ahí se aprende una cosa: no fiarse, comprobar. Por eso esto no se limita a poner el DNS. Lo comprueba.</p>
 <p><a href="https://jesus.p3n4.com">jesus.p3n4.com</a> · <a href="https://jesus.p3n4.com">The Spy Method</a></p>
 </div>
-<p class="note"><a href="privacy/">Política de privacidad</a> (en inglés). Los ajustes se quedan en Chrome. Comprobar solo envía nombres de prueba fijos. Mask, mientras está activo, envía los nombres de host al DNS que elegiste. <a href="protect/">Ayuda a alguien a proteger su navegador</a>.</p>
+<p class="note"><a href="privacy/">Política de privacidad</a> (en inglés). Los ajustes se quedan en el navegador. Comprobar solo envía nombres de prueba fijos. Mask, mientras está activo, envía los nombres de host al DNS que elegiste. <a href="protect/">Ayuda a alguien a proteger su navegador</a>.</p>
 </section>
 
 <section data-l="fr">
 <ol class="steps">
 <li><img src="media/screenshot-1-fr.png" alt="Accueil: bloquer les malwares, sans VPN" /><b>1. Choisir</b><span>Malwares, hameçonnage, traqueurs. Ou trois questions.</span></li>
-<li><img src="media/screenshot-2-fr.png" alt="Configurer le DNS sécurisé de Chrome" /><b>2. Régler</b><span>Copie l'adresse. Ouvre le réglage de Chrome. Vous collez.</span></li>
-<li><img src="media/screenshot-3-fr.png" alt="La vérification indique que la protection fonctionne" /><b>3. Vérifier</b><span>Un clic. Chrome doit rater un test inoffensif.</span></li>
+<li><img src="media/screenshot-2-fr.png" alt="Configurer le DNS sécurisé de Chrome ou Edge" /><b>2. Régler</b><span>Copie l'adresse. Ouvre le DNS sécurisé. Vous collez. Chrome: <code>chrome://settings/security</code>. Edge: <code>edge://settings/privacy/security</code>.</span></li>
+<li><img src="media/screenshot-3-fr.png" alt="La vérification indique que la protection fonctionne" /><b>3. Vérifier</b><span>Un clic. Le navigateur doit rater un test inoffensif.</span></li>
 </ol>
 <div class="proof">
 <p class="ok">La protection fonctionne</p>
-<p>Chrome n'a pas pu ouvrir malware.wicar.org. Quad9 bloque ce nom. Un site normal a chargé, donc le réseau n'était pas mort. Si le seul test est du HTTP en clair et que ce HTTP est bloqué, le résultat est: Impossible de vérifier sur ce réseau.</p>
+<p>Le navigateur n'a pas pu ouvrir malware.wicar.org. Quad9 bloque ce nom. Un site normal a chargé, donc le réseau n'était pas mort. Si le seul test est du HTTP en clair et que ce HTTP est bloqué, le résultat est: Impossible de vérifier sur ce réseau.</p>
 </div>
-<p class="center"><a class="cta" href="https://chromewebstore.google.com/detail/hkloheonapkkmnnfoofjfgeclapiglei">Ajouter à Chrome</a></p>
+<p class="browsers">
+  <span class="browser"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#icon-chrome"/></svg>Chrome</span>
+  <span class="browser"><svg viewBox="0 0 256 256" aria-hidden="true"><use href="#icon-edge"/></svg>Microsoft Edge</span>
+</p>
+<p class="center"><a class="cta" href="https://chromewebstore.google.com/detail/hkloheonapkkmnnfoofjfgeclapiglei">Ajouter à Chrome ou Edge</a></p>
 <h2>Le reste</h2>
 <div class="gallery">
 <figure><img src="media/screenshot-4-fr.png" alt="Pas de compte, pas d'analytique, open source" /><figcaption>Pas de compte. Pas d'analytique. Rien n'est vendu.</figcaption></figure>
@@ -197,7 +288,7 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:v
 <ul class="plain">
 <li>La vérification privilégie un test HTTPS. Quad9 utilise malware.wicar.org.</li>
 <li>Un HTTP en clair qui échoue parce que le réseau le bloque n'est pas appelé protection.</li>
-<li>Icône verte, badge OK, après un contrôle réussi. Rouvrez la fenêtre: le contrôle recommence. Changez le DNS de Chrome et le badge s'éteint.</li>
+<li>Icône verte, badge OK, après un contrôle réussi. Rouvrez la fenêtre: le contrôle recommence. Changez le DNS du navigateur et le badge s'éteint.</li>
 <li>Mask demande les adresses des sites seulement quand vous l'activez.</li>
 </ul>
 <h2>Pourquoi je l'ai fait</h2>
@@ -205,7 +296,7 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:v
 <p>Je suis Jesús Peña García. Onze ans comme officier au service de renseignement de l'Espagne, le CNI. Ensuite, directeur de la sécurité. Dans ce métier on apprend une chose: ne pas faire confiance, vérifier. Donc ceci ne se contente pas de régler le DNS. Il le contrôle.</p>
 <p><a href="https://jesus.p3n4.com">jesus.p3n4.com</a> · <a href="https://jesus.p3n4.com">The Spy Method</a></p>
 </div>
-<p class="note"><a href="privacy/">Politique de confidentialité</a> (en anglais). Les réglages restent dans Chrome. Vérifier n'envoie que des noms de test fixes. Mask, tant qu'il est actif, envoie les noms d'hôte au DNS choisi. <a href="protect/">Aider quelqu'un à protéger son navigateur</a>.</p>
+<p class="note"><a href="privacy/">Politique de confidentialité</a> (en anglais). Les réglages restent dans le navigateur. Vérifier n'envoie que des noms de test fixes. Mask, tant qu'il est actif, envoie les noms d'hôte au DNS choisi. <a href="protect/">Aider quelqu'un à protéger son navigateur</a>.</p>
 </section>
 
 <footer>
