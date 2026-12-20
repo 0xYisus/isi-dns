@@ -8,7 +8,7 @@ License: MIT · No analytics · No account
 ## How it works
 
 1. **Pick a goal**: avoid malware or phishing, block ad domains, privacy, speed, or block adult sites. Use a preset or answer 3 questions. The catalog has 23 public resolvers.
-2. **Set Chrome Secure DNS**: ISI DNS copies the provider's DoH address and opens `chrome://settings/security`. Choose a custom provider and paste. Every request Chrome makes then goes through that DNS. This is the real protection.
+2. **Set Chrome Secure DNS**: ISI DNS copies the provider's DoH address and opens `chrome://settings/security` (on Microsoft Edge it opens `edge://settings/privacy/security`). Choose a custom provider and paste. Every request the browser makes then goes through that DNS. This is the real protection.
 3. **Verify**: ISI DNS asks your provider which of its harmless test domains it blocks (Quad9's `isitblocked.org`, OpenDNS's `internetbadguys.com`, a malware-test host, and others), checks that Chrome is online, then checks that Chrome itself can't reach that test domain. You get a clear ✅ / ❌. The toolbar badge says OK when that check succeeds.
 
 ### Mask (optional)

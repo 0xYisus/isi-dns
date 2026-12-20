@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Help someone protect their browser in 60 seconds · ISI DNS</title>
+<meta name="description" content="Share ISI DNS: a free, MIT open source helper that turns on protective DNS over HTTPS in Chrome or Edge and checks that blocking really works. No telemetry." />
+<link rel="icon" href="../icon.png" />
+<link rel="canonical" href="https://isidns.p3n4.com/protect/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="ISI DNS" />
+<meta property="og:title" content="Help someone protect their browser in 60 seconds" />
+<meta property="og:description" content="Free, open source, zero telemetry. ISI DNS guides Chrome or Edge through protective DNS and verifies it live." />
+<meta property="og:url" content="https://isidns.p3n4.com/protect/" />
+<meta property="og:image" content="https://isidns.p3n4.com/media/screenshot-3-en.png" />
+<meta property="og:image:alt" content="ISI DNS showing that protection is working" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Help someone protect their browser in 60 seconds" />
+<meta name="twitter:description" content="Free, open source, zero telemetry. ISI DNS guides Chrome or Edge through protective DNS and verifies it live." />
+<meta name="twitter:image" content="https://isidns.p3n4.com/media/screenshot-3-en.png" />
+<style>
+:root{--bg:#05060a;--panel:#0c1020;--line:rgba(0,229,255,.22);--text:#e8f4ff;--muted:#8a9bb3;--cyan:#00e5ff;--green:#22c55e;--sans:"Segoe UI",system-ui,sans-serif;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;font-family:var(--sans);color:var(--text);background:radial-gradient(1200px 500px at 80% -10%,rgba(0,229,255,.08),transparent 50%),var(--bg)}
+.wrap{max-width:1040px;margin:0 auto;padding:20px 16px 64px}
+nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:28px}
+.brand{font-weight:700;font-size:18px;display:flex;gap:8px;align-items:center;letter-spacing:.04em;color:var(--text);text-decoration:none}.brand img{width:26px;height:26px}
+.nav-side{display:flex;align-items:center;gap:12px}
+.nav-side a{color:var(--muted);text-decoration:none;font-family:var(--mono);font-size:13px}
+.nav-side a:hover{color:var(--cyan)}
+h1{font-size:34px;line-height:1.05;letter-spacing:-.03em;margin:0 0 12px}
+.lede{font-size:17px;color:var(--muted);line-height:1.45;margin:0 0 18px}
+.note{color:var(--muted);font-size:13px;margin:12px 0 0;line-height:1.45}
+.cta{display:inline-block;background:var(--cyan);color:#031016;font-weight:700;padding:14px 22px;border-radius:2px;text-decoration:none;font-size:16px;border:0;cursor:pointer;font-family:inherit}
+.ghost{display:inline-block;color:var(--text);border:1px solid var(--line);padding:13px 16px;border-radius:2px;text-decoration:none;background:transparent;cursor:pointer;font-family:inherit;font-size:16px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan);margin:0 0 8px}
+.hero{margin-bottom:28px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.steps li{margin:0;padding:8px;border:1px solid var(--line);background:rgba(12,16,32,.7)}
+.steps li:last-child{border-color:rgba(34,197,94,.7);background:rgba(34,197,94,.06)}
+.steps img{width:100%;height:auto;display:block;border:1px solid var(--line);background:#05060a}
+.steps b{display:block;margin:8px 0 2px;font-size:16px}
+.steps span{color:var(--muted);font-size:14px;line-height:1.4}
+.proof{margin:36px 0;padding:18px 16px 16px;border:1px solid rgba(34,197,94,.55);background:rgba(34,197,94,.08);border-radius:2px}
+.proof .ok{margin:0 0 8px;color:var(--green);font-size:28px;font-weight:700;letter-spacing:-.02em}
+.proof p{margin:10px 0 0;color:var(--muted);line-height:1.45}
+h2{font-size:20px;margin:36px 0 12px}
+ul.plain{margin:0;padding-left:1.1rem;color:var(--muted);line-height:1.5}
+ul.plain li{margin:6px 0}
+.share{margin-top:28px;padding:18px 16px;border:1px solid var(--line);background:var(--panel)}
+.share p{margin:0 0 12px;color:var(--muted);line-height:1.45}
+.share code{font-family:var(--mono);color:var(--cyan);font-size:13px}
+.copied{color:var(--green);font-size:13px;min-height:1.2em;margin:10px 0 0}
+footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}footer a{color:var(--cyan)}
+@media (min-width:860px){
+  .wrap{padding:36px 28px 80px}
+  h1{font-size:52px}
+  .steps{grid-template-columns:repeat(3,1fr);gap:16px}
+  .proof{padding:28px}
+  .proof .ok{font-size:40px}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+<nav>
+  <a class="brand" href="../"><img src="../icon.png" alt="" />ISI DNS</a>
+  <div class="nav-side">
+    <a href="../">Home</a>
+    <a href="../privacy/">Privacy</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <p class="kicker">Share this page</p>
+  <h1>Help someone protect their browser in 60 seconds.</h1>
+  <p class="lede">ISI DNS is free and MIT open source. It has zero telemetry. It guides you through turning on protective DNS over HTTPS in Chrome or Edge, then checks live that blocking really works.</p>
+  <div class="actions">
+    <a class="cta" href="https://chromewebstore.google.com/detail/hkloheonapkkmnnfoofjfgeclapiglei">Add to Chrome or Edge</a>
+    <a class="ghost" href="https://github.com/0xYisus/isi-dns">Source on GitHub</a>
+    <button type="button" class="ghost" id="copy-link">Copy link to share</button>
+  </div>
+  <p class="copied" id="copy-status-hero" role="status" aria-live="polite"></p>
+  <p class="note">No account. No analytics. Settings stay in the browser. ISI DNS does not run the DNS. You pick a public provider.</p>
+</section>
+
+<h2>Three steps</h2>
+<ol class="steps">
+  <li>
+    <img src="../media/screenshot-1-en.png" alt="ISI DNS home screen: pick what to protect" />
+    <b>1. Install ISI DNS</b>
+    <span>Add the extension from the Chrome Web Store. It also works in Microsoft Edge.</span>
+  </li>
+  <li>
+    <img src="../media/screenshot-2-en.png" alt="ISI DNS setup screen for Secure DNS" />
+    <b>2. Pick a free protective DNS</b>
+    <span>Choose Quad9, DNS4EU, or Control D. ISI DNS copies the address and opens the browser setting. You paste it.</span>
+  </li>
+  <li>
+    <img src="../media/screenshot-3-en.png" alt="ISI DNS verify screen: protection is working" />
+    <b>3. Run the live canary check</b>
+    <span>Click Verify protection. The browser must fail a harmless test name that the DNS blocks. Then you know it works.</span>
+  </li>
+</ol>
+
+<div class="proof">
+  <p class="ok">Then you can see it</p>
+  <p>Anyone can paste a DNS address. ISI DNS asks the browser to prove it. If a test name that should be blocked still opens, the check says so. If it cannot tell, it says that too.</p>
+</div>
+
+<h2>What you can tell them</h2>
+<ul class="plain">
+  <li>It is free, and the code is public under the MIT license.</li>
+  <li>It does not collect analytics or browsing history for the maker.</li>
+  <li>It works with Chrome and Microsoft Edge Secure DNS.</li>
+  <li>Quad9, DNS4EU, and Control D are free public resolvers you can pick in the catalog.</li>
+  <li>The last step is a live check, so you are not left guessing.</li>
+</ul>
+
+<section class="share">
+  <p>Send this page to family or a friend. The address is <code>https://isidns.p3n4.com/protect/</code></p>
+  <div class="actions">
+    <button type="button" class="cta" id="copy-link-2">Copy link to share</button>
+    <a class="ghost" href="https://chromewebstore.google.com/detail/hkloheonapkkmnnfoofjfgeclapiglei">Install ISI DNS</a>
+  </div>
+  <p class="copied" id="copy-status" role="status" aria-live="polite"></p>
+</section>
+
+<p class="center" style="margin-top:28px"><a class="cta" href="https://chromewebstore.google.com/detail/hkloheonapkkmnnfoofjfgeclapiglei">Add to Chrome or Edge</a></p>
+
+<footer>
+  ISI DNS ·
+  <a href="../">Home</a> ·
+  <a href="../privacy/">Privacy</a> ·
+  <a href="https://github.com/0xYisus/isi-dns">GitHub</a> ·
+  <a href="mailto:jesus@p3n4.com">Support</a>
+</footer>
+</main>
+<script>
+(function(){
+  var url = "https://isidns.p3n4.com/protect/";
+  var statuses = [
+    document.getElementById("copy-status-hero"),
+    document.getElementById("copy-status")
+  ];
+  function setStatus(text){
+    statuses.forEach(function(el){ if (el) el.textContent = text; });
+  }
+  function copied(){
+    setStatus("Link copied. You can paste it in a message.");
+  }
+  function failed(){
+    setStatus("Copy this address: " + url);
+  }
+  function copy(){
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(copied).catch(failed);
+      return;
+    }
+    var ta = document.createElement("textarea");
+    ta.value = url;
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand("copy") ? copied() : failed();
+    } catch (e) {
+      failed();
+    }
+    ta.remove();
+  }
+  document.getElementById("copy-link").addEventListener("click", copy);
+  document.getElementById("copy-link-2").addEventListener("click", copy);
+})();
+</script>
+</body>
+</html>
