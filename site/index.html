@@ -51,6 +51,15 @@ ul.plain li{margin:6px 0}
 footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}footer a{color:var(--cyan)}
 [data-l]{display:none}[data-l].show{display:block}span[data-l].show{display:inline}
 .gif{margin-top:8px}.gif summary{cursor:pointer;color:var(--cyan);font-size:13px}
+.explainer{margin:8px 0 36px;padding:18px 16px;border:1px solid var(--line);background:rgba(12,16,32,.7)}
+.explainer h2{margin:0 0 10px}
+.explainer .lede{margin-bottom:14px}
+.vid-lang{display:flex;gap:8px;margin:0}
+.vid-lang button{font-family:var(--mono);font-size:13px;letter-spacing:.08em;color:var(--muted);background:transparent;border:1px solid var(--line);padding:6px 10px;border-radius:2px;cursor:pointer}
+.vid-lang button.on{color:var(--cyan);border-color:var(--cyan)}
+.phone{margin:16px auto 0;max-width:min(100%,360px)}
+.phone video{width:100%;height:auto;aspect-ratio:9/16;display:block;border:1px solid var(--line);background:#05060a;object-fit:contain}
+.explainer figcaption{color:var(--muted);font-size:13px;margin-top:8px;text-align:center}
 @media (min-width:860px){
   .wrap{padding:36px 28px 80px}
   h1{font-size:52px}
@@ -59,6 +68,8 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:v
   .gallery{grid-template-columns:1fr 1fr}
   .proof{padding:28px}
   .proof .ok{font-size:40px}
+  .explainer{display:grid;grid-template-columns:1fr minmax(280px,360px);gap:32px;align-items:center;padding:24px}
+  .phone{margin:0;max-width:360px;width:100%}
 }
 </style>
 </head>
@@ -187,6 +198,32 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:v
   </figure>
 </div>
 
+<section class="explainer" id="explainer">
+  <div>
+    <p class="kicker"><span data-l="en">Explainer</span><span data-l="es">Explicación</span><span data-l="fr">Explication</span></p>
+    <h2><span data-l="en">How ISI DNS works</span><span data-l="es">Cómo funciona ISI DNS</span><span data-l="fr">Comment fonctionne ISI DNS</span></h2>
+    <p class="lede">
+      <span data-l="en">Default router DNS leaves the first security layer open. Watch how ISI DNS encrypts the lookup, and which threats each profile blocks.</span>
+      <span data-l="es">El DNS por defecto del router deja abierta la primera capa de seguridad. Mira cómo ISI DNS cifra la consulta y qué amenazas bloquea cada perfil.</span>
+      <span data-l="fr">Le DNS par défaut du routeur laisse ouverte la première couche de sécurité. Voyez comment ISI DNS chiffre la requête, et ce que bloque chaque profil.</span>
+    </p>
+    <div class="vid-lang" role="group" aria-label="Video language">
+      <button type="button" data-vid="en">EN</button>
+      <button type="button" data-vid="es">ES</button>
+    </div>
+  </div>
+  <figure class="phone">
+    <video id="explainer-video" controls playsinline preload="metadata" poster="media/isi-dns-explainer-en.jpg" width="1080" height="1920" data-current="en">
+      <source src="media/isi-dns-explainer-en.mp4" type="video/mp4" />
+    </video>
+    <figcaption>
+      <span data-l="en">About 55 seconds. English and Spanish.</span>
+      <span data-l="es">Unos 52 segundos. Inglés y español.</span>
+      <span data-l="fr">Environ 55 secondes. Anglais et espagnol.</span>
+    </figcaption>
+  </figure>
+</section>
+
 <section data-l="en">
 <ol class="steps">
 <li><img src="media/screenshot-1-en.png" alt="Home: block malware, no VPN" /><b>1. Pick</b><span>Malware, phishing, trackers. Or three questions.</span></li>
@@ -309,8 +346,27 @@ ISI DNS · Jesús Peña García · v1.6.1 ·
 <script>
 (function(){
   var langs=["en","es","fr"];
+  var video=document.getElementById("explainer-video");
+  var clips={
+    en:{src:"media/isi-dns-explainer-en.mp4",poster:"media/isi-dns-explainer-en.jpg"},
+    es:{src:"media/isi-dns-explainer-es.mp4",poster:"media/isi-dns-explainer-es.jpg"}
+  };
+  function setVideo(l){
+    l=l==="es"?"es":"en";
+    document.querySelectorAll("[data-vid]").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-vid")===l)});
+    if(!video||video.getAttribute("data-current")===l)return;
+    var next=clips[l];
+    var resume=!video.paused&&!video.ended;
+    video.pause();
+    video.setAttribute("poster",next.poster);
+    video.setAttribute("data-current",l);
+    video.src=next.src;
+    video.load();
+    if(resume)video.play().catch(function(){});
+  }
   function pick(){var h=location.hash.slice(1);if(langs.indexOf(h)>=0)return h;var n=(navigator.language||"en").slice(0,2);return langs.indexOf(n)>=0?n:"en";}
-  function show(l){document.documentElement.lang=l;document.querySelectorAll("[data-l]").forEach(function(e){e.classList.toggle("show",e.getAttribute("data-l")===l)});document.querySelectorAll("[data-set]").forEach(function(a){a.classList.toggle("on",a.getAttribute("data-set")===l)});}
+  function show(l){document.documentElement.lang=l;document.querySelectorAll("[data-l]").forEach(function(e){e.classList.toggle("show",e.getAttribute("data-l")===l)});document.querySelectorAll("[data-set]").forEach(function(a){a.classList.toggle("on",a.getAttribute("data-set")===l)});setVideo(l==="es"?"es":"en");}
+  document.querySelectorAll("[data-vid]").forEach(function(b){b.addEventListener("click",function(){setVideo(b.getAttribute("data-vid"))})});
   window.addEventListener("hashchange",function(){show(pick())});show(pick());
 })();
 </script>
