@@ -57,12 +57,24 @@ ul.plain li{margin:6px 0}
 .center{margin-top:28px}
 .center .actions{justify-content:center}
 footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}footer a{color:var(--cyan)}
+.explainer{margin:8px 0 36px;padding:18px 16px;border:1px solid var(--line);background:rgba(12,16,32,.7)}
+.explainer h2{margin:0 0 10px}
+.explainer .lede{margin-bottom:14px}
+.vid-lang{display:flex;gap:8px;margin:0}
+.vid-lang button{font-family:var(--mono);font-size:13px;letter-spacing:.08em;color:var(--muted);background:transparent;border:1px solid var(--line);padding:6px 10px;border-radius:2px;cursor:pointer}
+.vid-lang button.on{color:var(--cyan);border-color:var(--cyan)}
+.phone{margin:16px auto 0;max-width:min(100%,360px)}
+.phone video{width:100%;height:auto;aspect-ratio:9/16;display:block;border:1px solid var(--line);background:#05060a;object-fit:contain}
+.explainer figcaption{color:var(--muted);font-size:13px;margin-top:8px;text-align:center}
+[data-vl]{display:none}[data-vl].show{display:block}span[data-vl].show{display:inline}
 @media (min-width:860px){
   .wrap{padding:36px 28px 80px}
   h1{font-size:52px}
   .steps{grid-template-columns:repeat(3,1fr);gap:16px}
   .proof{padding:28px}
   .proof .ok{font-size:40px}
+  .explainer{display:grid;grid-template-columns:1fr minmax(280px,360px);gap:32px;align-items:start;padding:24px}
+  .phone{margin:0;max-width:360px;width:100%}
 }
 </style>
 </head>
@@ -153,6 +165,30 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:v
   </div>
   <p class="copied" id="copy-status-hero" role="status" aria-live="polite"></p>
   <p class="note">Works on Chrome and Microsoft Edge. No account. No analytics. Settings stay in the browser. ISI DNS does not run the DNS. You pick a public provider.</p>
+</section>
+
+<section class="explainer" id="explainer">
+  <div>
+    <p class="kicker"><span data-vl="en" class="show">Explainer</span><span data-vl="es">Explicación</span></p>
+    <h2><span data-vl="en" class="show">How ISI DNS works</span><span data-vl="es">Cómo funciona ISI DNS</span></h2>
+    <p class="lede">
+      <span data-vl="en" class="show">Default router DNS leaves the first security layer open. Watch how ISI DNS encrypts the lookup, and which threats each profile blocks.</span>
+      <span data-vl="es">El DNS por defecto del router deja abierta la primera capa de seguridad. Mira cómo ISI DNS cifra la consulta y qué amenazas bloquea cada perfil.</span>
+    </p>
+    <div class="vid-lang" role="group" aria-label="Video language">
+      <button type="button" class="on" data-vid="en">EN</button>
+      <button type="button" data-vid="es">ES</button>
+    </div>
+  </div>
+  <figure class="phone">
+    <video id="explainer-video" controls playsinline preload="metadata" poster="../media/isi-dns-explainer-en.jpg" width="1080" height="1920" data-current="en">
+      <source src="../media/isi-dns-explainer-en.mp4" type="video/mp4" />
+    </video>
+    <figcaption>
+      <span data-vl="en" class="show">About 55 seconds. English and Spanish.</span>
+      <span data-vl="es">Unos 52 segundos. Inglés y español.</span>
+    </figcaption>
+  </figure>
 </section>
 
 <h2>Three steps</h2>
@@ -249,6 +285,30 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:v
   }
   document.getElementById("copy-link").addEventListener("click", copy);
   document.getElementById("copy-link-2").addEventListener("click", copy);
+})();
+(function(){
+  var video=document.getElementById("explainer-video");
+  var clips={
+    en:{src:"../media/isi-dns-explainer-en.mp4",poster:"../media/isi-dns-explainer-en.jpg"},
+    es:{src:"../media/isi-dns-explainer-es.mp4",poster:"../media/isi-dns-explainer-es.jpg"}
+  };
+  function setVideo(l){
+    l=l==="es"?"es":"en";
+    document.querySelectorAll("[data-vid]").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-vid")===l)});
+    document.querySelectorAll("[data-vl]").forEach(function(e){e.classList.toggle("show",e.getAttribute("data-vl")===l)});
+    if(!video||video.getAttribute("data-current")===l)return;
+    var next=clips[l];
+    var resume=!video.paused&&!video.ended;
+    video.pause();
+    video.setAttribute("poster",next.poster);
+    video.setAttribute("data-current",l);
+    video.src=next.src;
+    video.load();
+    if(resume)video.play().catch(function(){});
+  }
+  document.querySelectorAll("[data-vid]").forEach(function(b){b.addEventListener("click",function(){setVideo(b.getAttribute("data-vid"))})});
+  var n=(navigator.language||"en").slice(0,2);
+  setVideo(n==="es"?"es":"en");
 })();
 </script>
 </body>
