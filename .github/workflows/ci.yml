@@ -16,14 +16,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Manifest, syntax, translations, no-telemetry
-        run: node scripts/check.mjs
-      - name: Build store zip
-        # The step above already probed every resolver. Skipping the live
-        # probe here avoids failing the build on a second transient timeout.
-        env:
-          SKIP_LIVE_CANARIES: "1"
-        run: bash scripts/build.sh
+      - run: npm run check
+      - run: npm run build
       - uses: actions/upload-artifact@v4
         with:
           name: webstore-zip

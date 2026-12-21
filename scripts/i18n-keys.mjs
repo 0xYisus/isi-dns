@@ -4,7 +4,7 @@ import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join, extname } from "node:path";
 
 const root = new URL("..", import.meta.url).pathname;
-const skip = new Set(["node_modules", ".git", "_locales", "scripts", "store", ".github"]);
+const skip = new Set(["node_modules", ".git", "_locales", "scripts", "store-assets", ".github", "site", "docs", "dist"]);
 const files = [];
 (function walk(dir) {
   for (const name of readdirSync(dir)) {

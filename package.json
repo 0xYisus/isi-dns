@@ -2,7 +2,7 @@
   "name": "isi-dns",
   "version": "1.6.1",
   "private": true,
-  "description": "ISI DNS — Chrome extension: pick a public DNS, set up Chrome Secure DNS, verify it works.",
+  "description": "ISI DNS: pick a public DNS, set up Secure DNS, verify it works.",
   "type": "module",
   "license": "MIT",
   "scripts": {

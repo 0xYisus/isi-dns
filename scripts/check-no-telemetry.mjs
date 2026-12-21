@@ -7,7 +7,7 @@ import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join, extname, relative } from "node:path";
 
 const root = new URL("..", import.meta.url).pathname;
-const SKIP = new Set([".git", "node_modules", "scripts", "store", ".github", "docs"]);
+const SKIP = new Set([".git", "node_modules", "scripts", "store-assets", ".github", "docs", "dist"]);
 
 // Hosts the extension is allowed to mention, each with its documented reason.
 const DOCUMENTED = {
