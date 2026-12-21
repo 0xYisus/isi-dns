@@ -1,6 +1,6 @@
-// Proves Verify can find a harmless blocked name for every filtering DoH provider.
-// Uses HTTP/2 because Quad9, CIRA and DNS4EU reject HTTP/1.1 DoH (Chrome's fetch speaks HTTP/2).
-// Also checks the name still loads on an unfiltered network, so "protected" is not a false alarm.
+// Offline checks that Verify degrades cleanly and prefers a working canary.
+// Live resolver and HTTPS probes run only when LIVE_CANARIES=1, so CI stays
+// offline and does not fail when a third-party test site flakes.
 import { spawnSync } from "node:child_process";
 import http2 from "node:http2";
 import { DNS_SERVERS, getServerById } from "../data/servers.js";
@@ -208,8 +208,8 @@ if (liveIds.join(",") !== expected.join(",")) {
 
 console.log("graceful degradation ok (no DoH, unfiltered, not-yet-active)");
 
-if (process.env.SKIP_LIVE_CANARIES === "1") {
-  console.log("live canary probes skipped (SKIP_LIVE_CANARIES=1)");
+if (process.env.LIVE_CANARIES !== "1") {
+  console.log("live canary probes skipped (set LIVE_CANARIES=1 to run them)");
 } else for (const id of FILTERING_DOH) {
   const server = getServerById(id);
   const specific = PROVIDER_CANARIES[id] || [];
@@ -247,7 +247,7 @@ if (process.env.SKIP_LIVE_CANARIES === "1") {
   const url = canaryProbeUrl(chosen);
   const load = probeLoads(url);
   if (!load.ok) {
-    fail(`${id}: ${chosen} is blocked at DNS but ${url} does not load unfiltered (${load.detail}) — Verify would false-report protected`);
+    fail(`${id}: ${chosen} is blocked at DNS but ${url} does not load unfiltered (${load.detail}). Verify would false-report protected`);
     continue;
   }
   console.log(`  ${id}: blocks ${chosen} (${detail.kind}), unfiltered ${url} → HTTP ${load.code}`);

@@ -11,7 +11,7 @@ const manifest = JSON.parse(readFileSync(join(root, "manifest.json"), "utf8"));
 const src = [];
 (function walk(dir) {
   for (const n of readdirSync(dir)) {
-    if ([".git", "node_modules", "scripts", "store", ".github", "docs", "dist"].includes(n)) continue;
+    if ([".git", "node_modules", "scripts", "store-assets", ".github", "docs", "dist", "site"].includes(n)) continue;
     const p = join(dir, n);
     if (statSync(p).isDirectory()) walk(p);
     else if (extname(p) === ".js") src.push(readFileSync(p, "utf8"));
@@ -28,7 +28,7 @@ for (const perm of manifest.permissions) {
 const optional = new Set(manifest.optional_permissions || []);
 for (const perm of ["tabs", "webNavigation"]) {
   if ((manifest.permissions || []).includes(perm)) {
-    console.error(`${perm} must stay optional — it is only needed for Mask and warns at install`);
+    console.error(`${perm} must stay optional. It is only needed for Mask and warns at install`);
     process.exit(1);
   }
   if (!optional.has(perm)) {

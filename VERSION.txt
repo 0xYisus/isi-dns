@@ -1,3 +1,0 @@
-ISI DNS
-version: 1.6.1
-tagline: Secure DNS setup assistant
