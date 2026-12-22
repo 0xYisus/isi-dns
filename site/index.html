@@ -58,6 +58,8 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:v
 .vid-lang{display:flex;gap:8px;margin:0}
 .vid-lang button{font-family:var(--mono);font-size:13px;letter-spacing:.08em;color:var(--muted);background:transparent;border:1px solid var(--line);padding:6px 10px;border-radius:2px;cursor:pointer}
 .vid-lang button.on{color:var(--cyan);border-color:var(--cyan)}
+.screen{margin:16px 0 0}
+.screen video{width:100%;height:auto;aspect-ratio:16/9;display:block;border:1px solid var(--line);background:#05060a;object-fit:contain}
 .phone{margin:16px auto 0;max-width:min(100%,360px)}
 .phone video{width:100%;height:auto;aspect-ratio:9/16;display:block;border:1px solid var(--line);background:#05060a;object-fit:contain}
 .explainer figcaption{color:var(--muted);font-size:13px;margin-top:8px;text-align:center}
@@ -69,7 +71,8 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:v
   .gallery{grid-template-columns:1fr 1fr}
   .proof{padding:28px}
   .proof .ok{font-size:40px}
-  .explainer{display:grid;grid-template-columns:1fr minmax(280px,360px);gap:32px;align-items:start;padding:24px}
+  .explainer{padding:24px}
+  .explainer.portrait{display:grid;grid-template-columns:1fr minmax(280px,360px);gap:32px;align-items:start}
   .phone{margin:0;max-width:360px;width:100%}
 }
 </style>
@@ -213,14 +216,14 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:v
       <button type="button" data-vid="es">ES</button>
     </div>
   </div>
-  <figure class="phone">
-    <video id="explainer-video" controls playsinline preload="metadata" poster="media/isi-dns-explainer-en.jpg" width="1080" height="1920" data-current="en">
-      <source src="media/isi-dns-explainer-en.mp4" type="video/mp4" />
+  <figure class="screen" id="explainer-figure">
+    <video id="explainer-video" controls playsinline preload="metadata" poster="media/isi-dns-explainer-en-16x9.jpg" width="1920" height="1080" data-current="en">
+      <source src="media/isi-dns-explainer-en-16x9.mp4" type="video/mp4" />
     </video>
     <figcaption>
-      <span data-l="en">About 55 seconds. English and Spanish.</span>
+      <span data-l="en">About 56 seconds. English and Spanish.</span>
       <span data-l="es">Unos 52 segundos. Inglés y español.</span>
-      <span data-l="fr">Environ 55 secondes. Anglais et espagnol.</span>
+      <span data-l="fr">Environ 56 secondes. Anglais et espagnol.</span>
     </figcaption>
   </figure>
 </section>
@@ -348,9 +351,11 @@ ISI DNS · Jesús Peña García · v1.6.1 ·
 (function(){
   var langs=["en","es","fr"];
   var video=document.getElementById("explainer-video");
+  var figure=document.getElementById("explainer-figure");
+  var section=document.getElementById("explainer");
   var clips={
-    en:{src:"media/isi-dns-explainer-en.mp4",poster:"media/isi-dns-explainer-en.jpg"},
-    es:{src:"media/isi-dns-explainer-es.mp4",poster:"media/isi-dns-explainer-es.jpg"}
+    en:{src:"media/isi-dns-explainer-en-16x9.mp4",poster:"media/isi-dns-explainer-en-16x9.jpg",w:1920,h:1080,portrait:false},
+    es:{src:"media/isi-dns-explainer-es.mp4",poster:"media/isi-dns-explainer-es.jpg",w:1080,h:1920,portrait:true}
   };
   function setVideo(l){
     l=l==="es"?"es":"en";
@@ -359,7 +364,11 @@ ISI DNS · Jesús Peña García · v1.6.1 ·
     var next=clips[l];
     var resume=!video.paused&&!video.ended;
     video.pause();
+    if(section)section.classList.toggle("portrait",next.portrait);
+    if(figure)figure.className=next.portrait?"phone":"screen";
     video.setAttribute("poster",next.poster);
+    video.setAttribute("width",String(next.w));
+    video.setAttribute("height",String(next.h));
     video.setAttribute("data-current",l);
     video.src=next.src;
     video.load();
