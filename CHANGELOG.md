@@ -12,6 +12,7 @@ All notable changes to ISI DNS are listed here. Format based on [Keep a Changelo
 - Unused store-capture scripts and `VERSION.txt`.
 
 ### Added
+- Horizontal 16:9 English explainer on the public site landing page. English playback uses the widescreen cut; Spanish keeps the vertical video.
 - English and Spanish 9:16 explainer videos on the public site and the protect page.
 - **Microsoft Edge Secure DNS.** On Edge, ISI DNS opens `edge://settings/privacy/security` and uses Edge wording in the setup, welcome, and helper screens. Chrome and other Chromium browsers still open `chrome://settings/security`.
 - Shareable protect page at https://isidns.p3n4.com/protect/ for helping someone set up protective DNS in about a minute.
