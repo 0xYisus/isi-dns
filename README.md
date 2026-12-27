@@ -42,7 +42,7 @@ Load unpacked: `chrome://extensions` (or `edge://extensions`) → Developer mode
 
 Translations live in `_locales/{en,es,fr}/messages.json`. `npm run check` fails if a key is missing in any locale.
 
-Store listing copy and graphics are in [`store-assets/`](store-assets/). The public site is in [`site/`](site/).
+Store listing copy and graphics are in [`store-assets/`](store-assets/). Paste-ready long descriptions for each language are in [`store/listing-copy.md`](store/listing-copy.md). The public site is in [`site/`](site/).
 
 ## Project
 

@@ -250,7 +250,7 @@ function openSetup(server) {
   els.setupIp.textContent = server.ipv4;
   els.setupFeatures.textContent = server.features.map(featureLabel).join(" · ");
   els.copyIpv4.textContent = server.ipv4;
-  els.copyIpv42.textContent = server.ipv4Secondary || "—";
+  els.copyIpv42.textContent = server.ipv4Secondary || "-";
   els.copyDoh.textContent = server.chromeDohTemplate || server.doh || t("noDohListed");
   els.setupStatus.hidden = true;
   els.setupStatus.classList.remove("error");
@@ -286,7 +286,7 @@ function clipboardBundle(server) {
 }
 
 async function copyText(text) {
-  if (!text || text === "—") return false;
+  if (!text || text === "-") return false;
   try {
     await navigator.clipboard.writeText(text);
     return true;

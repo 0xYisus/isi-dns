@@ -1,15 +1,15 @@
 {
   "extName": {
-    "message": "ISI DNS — DNS seguro (DoH): configúralo y compruébalo"
+    "message": "ISI DNS: Cambiar DNS, DNS privado y bloqueador de phishing"
   },
   "extShortName": {
     "message": "ISI DNS"
   },
   "extDescription": {
-    "message": "DNS seguro con DoH: elige Quad9, bloquea malware y phishing o gana privacidad. Cambia el DNS y comprueba que funciona."
+    "message": "Cambiar DNS a DNS privado con DoH. Bloqueador de phishing: bloquea sitios maliciosos. DNS familiar. Alternativa a OpenDNS o 1.1.1.1."
   },
   "actionTitle": {
-    "message": "ISI DNS — DNS seguro (DoH): configúralo y compruébalo"
+    "message": "ISI DNS: Cambiar DNS, DNS privado y bloqueador de phishing"
   },
   "tagline": {
     "message": "Asistente de DNS seguro"
@@ -405,7 +405,7 @@
     "message": "Para quitar Mask, abre ISI DNS y elige Desactivar. Para una protección completa, configura el DNS seguro de Chrome o el DNS de tu router: Mask no es un control parental."
   },
   "localDocTitle": {
-    "message": "ISI DNS — Ajustes DNS del sistema"
+    "message": "ISI DNS: Ajustes DNS del sistema"
   },
   "localTitle": {
     "message": "Configura el DNS en tu sistema"
@@ -558,7 +558,7 @@
     "message": "$1 no tiene dirección DoH, así que no se puede probar desde Chrome. Pon sus IP en el sistema y, si el proveedor publica una prueba, úsala."
   },
   "badgeVerifiedTitle": {
-    "message": "ISI DNS — protección verificada"
+    "message": "ISI DNS: protección verificada"
   },
   "verifyInconclusiveTitle": {
     "message": "No se puede comprobar en esta red"

@@ -40,8 +40,8 @@ $("lede").textContent = t("localLede", [t(OS_LABEL_KEYS[osHint] || "osUnknown")]
 if (server) {
   $("name").textContent = server.name;
   $("ipv4").textContent = server.ipv4;
-  $("ipv4-2").textContent = server.ipv4Secondary || "—";
-  $("doh").textContent = server.chromeDohTemplate || server.doh || "—";
+  $("ipv4-2").textContent = server.ipv4Secondary || "-";
+  $("doh").textContent = server.chromeDohTemplate || server.doh || "-";
 } else {
   $("name").textContent = t("localSelectedDns");
 }
@@ -65,7 +65,7 @@ if (deepLink) {
 }
 
 async function copyText(text) {
-  if (!text || text === "—") return;
+  if (!text || text === "-") return;
   try {
     await navigator.clipboard.writeText(text);
   } catch {
