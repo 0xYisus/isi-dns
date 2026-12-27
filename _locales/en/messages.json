@@ -1,17 +1,17 @@
 {
   "extName": {
-    "message": "ISI DNS — Secure DNS (DoH), DNS changer & check",
+    "message": "ISI DNS: DNS Changer, Private DNS & Phishing Blocker",
     "description": "Extension name (max 75 chars)"
   },
   "extShortName": {
     "message": "ISI DNS"
   },
   "extDescription": {
-    "message": "Secure DNS over HTTPS (DoH): pick Quad9 or another DNS changer for malware and phishing blocking or privacy, then verify it.",
+    "message": "DNS changer: private DNS over HTTPS (DoH). Phishing blocker. Block malicious sites. Family safe DNS. OpenDNS or 1.1.1.1 alternative.",
     "description": "Store/manifest description (max 132 chars)"
   },
   "actionTitle": {
-    "message": "ISI DNS — Secure DNS (DoH), DNS changer & check"
+    "message": "ISI DNS: DNS Changer, Private DNS & Phishing Blocker"
   },
   "tagline": {
     "message": "Secure DNS setup assistant"
@@ -218,7 +218,7 @@
     "message": "Unfiltered"
   },
   "setupStep1": {
-    "message": "Click “Set Chrome Secure DNS” — the address is copied for you."
+    "message": "Click “Set Chrome Secure DNS”. The address is copied for you."
   },
   "setupStep2": {
     "message": "In Chrome's settings, under Use secure DNS, choose a custom provider and paste."
@@ -287,13 +287,13 @@
     "message": "Checking…"
   },
   "statusNoDohOpeningOs": {
-    "message": "No DoH for this provider — opening your system DNS settings…"
+    "message": "No DoH for this provider. Opening your system DNS settings…"
   },
   "statusDohCopied": {
     "message": "Address copied. In Chrome, choose a custom provider and paste it ($1). Then verify."
   },
   "btnCopiedSetInChrome": {
-    "message": "Copied — paste it in Chrome"
+    "message": "Copied. Paste it in Chrome"
   },
   "statusMaskEnabling": {
     "message": "Turning on Mask…"
@@ -392,7 +392,7 @@
     "message": "This site is covered"
   },
   "blockedLede": {
-    "message": "Mask covered this site because your chosen DNS ($1) flags it — the same way that DNS would refuse it on your network."
+    "message": "Mask covered this site because your chosen DNS ($1) flags it, the same way that DNS would refuse it on your network."
   },
   "blockedUnknownHost": {
     "message": "a flagged domain"
@@ -404,10 +404,10 @@
     "message": "Go back"
   },
   "blockedFootnote": {
-    "message": "To take Mask off, open ISI DNS and choose Off. For full protection set Chrome Secure DNS or your router's DNS — Mask is not a parental lock."
+    "message": "To take Mask off, open ISI DNS and choose Off. For full protection set Chrome Secure DNS or your router's DNS. Mask is not a parental lock."
   },
   "localDocTitle": {
-    "message": "ISI DNS — System DNS settings"
+    "message": "ISI DNS: System DNS settings"
   },
   "localTitle": {
     "message": "Set DNS in your system"
@@ -554,13 +554,13 @@
     "message": "Mask on · verified"
   },
   "btnOffHint": {
-    "message": "Turns Mask off and clears the selection here. Chrome Secure DNS stays as you set it — change that in Chrome's settings."
+    "message": "Turns Mask off and clears the selection here. Chrome Secure DNS stays as you set it. Change that in Chrome's settings."
   },
   "verifyCannotNoDoh": {
     "message": "$1 has no DoH address, so it can't be tested from Chrome. Set its IPs in your system, then use the provider's own check if they publish one."
   },
   "badgeVerifiedTitle": {
-    "message": "ISI DNS — protection verified"
+    "message": "ISI DNS: protection verified"
   },
   "verifyInconclusiveTitle": {
     "message": "Can't check on this network"

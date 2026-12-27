@@ -7,6 +7,14 @@ All notable changes to ISI DNS are listed here. Format based on [Keep a Changelo
 ### Changed
 - CI and `npm run check` stay offline. Live resolver probes run only when `LIVE_CANARIES=1`.
 
+## [1.6.2] 2026-12-27
+
+### Changed
+- Store and manifest names now target DNS changer, private DNS, and phishing blocker searches in English, Spanish, and French.
+- Short descriptions rewritten per locale with those keywords, still within Chrome's 132 character limit.
+- User-facing titles and UI strings no longer use em dashes.
+- Paste-ready long descriptions for the Chrome Web Store listing live in `store/listing-copy.md`.
+
 ### Removed
 - Leftover `store/` copies of older screenshots and a stale privacy page.
 - Unused store-capture scripts and `VERSION.txt`.

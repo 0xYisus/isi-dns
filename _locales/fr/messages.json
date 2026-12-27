@@ -1,15 +1,15 @@
 {
   "extName": {
-    "message": "ISI DNS — DNS sécurisé (DoH) : configurer et vérifier"
+    "message": "ISI DNS : changer de DNS, DNS privé et anti-phishing"
   },
   "extShortName": {
     "message": "ISI DNS"
   },
   "extDescription": {
-    "message": "DNS sécurisé (DoH) : Quad9 ou un autre, blocage malware et phishing, vie privée. Changeur DNS, vérifiez en un clic."
+    "message": "Changer de DNS vers un DNS privé (DoH). Anti-phishing des sites malveillants. DNS familial. Alternative à OpenDNS ou 1.1.1.1."
   },
   "actionTitle": {
-    "message": "ISI DNS — DNS sécurisé (DoH) : configurer et vérifier"
+    "message": "ISI DNS : changer de DNS, DNS privé et anti-phishing"
   },
   "tagline": {
     "message": "Assistant DNS sécurisé"
@@ -264,7 +264,7 @@
     "message": "Ce DNS ne filtre rien, Mask n'est donc pas disponible. Le DNS sécurisé de Chrome chiffre quand même vos requêtes."
   },
   "noDohHint": {
-    "message": "Ce fournisseur n'a pas d'adresse DoH : configurez ses IP dans votre système ou votre box."
+    "message": "Ce fournisseur n'a pas d'adresse DoH : configurez ses IP dans votre système ou votre routeur."
   },
   "btnMaskOn": {
     "message": "Activer Mask"
@@ -402,16 +402,16 @@
     "message": "Revenir en arrière"
   },
   "blockedFootnote": {
-    "message": "Pour retirer Mask, ouvrez ISI DNS et choisissez Désactiver. Pour une protection complète, configurez le DNS sécurisé de Chrome ou celui de votre box : Mask n'est pas un contrôle parental."
+    "message": "Pour retirer Mask, ouvrez ISI DNS et choisissez Désactiver. Pour une protection complète, configurez le DNS sécurisé de Chrome ou celui de votre routeur : Mask n'est pas un contrôle parental."
   },
   "localDocTitle": {
-    "message": "ISI DNS — Réglages DNS du système"
+    "message": "ISI DNS : Réglages DNS du système"
   },
   "localTitle": {
     "message": "Configurer le DNS dans le système"
   },
   "localLede": {
-    "message": "ISI DNS ouvre vos $1 pour que vous colliez les adresses DNS. Cela protège toutes les applis, pas seulement Chrome."
+    "message": "ISI DNS ouvre vos $1 pour que vous colliez les adresses DNS. Cela protège toutes les applications, pas seulement Chrome."
   },
   "osWin": {
     "message": "réglages réseau Windows"
@@ -501,7 +501,7 @@
     "message": "Une navigation plus sûre en trois étapes"
   },
   "welcomeLede": {
-    "message": "ISI DNS vous aide à choisir un DNS public de confiance et à le configurer dans Chrome. Sans compte, sans pistage."
+    "message": "ISI DNS vous aide à choisir un DNS public de confiance et à le configurer dans Chrome. Sans compte, sans suivi."
   },
   "welcomeStep1Title": {
     "message": "Choisissez votre objectif"
@@ -552,13 +552,13 @@
     "message": "Mask actif · vérifié"
   },
   "btnOffHint": {
-    "message": "Désactive Mask et retire la sélection ici. Le DNS sécurisé de Chrome reste tel que vous l'avez réglé — modifiez-le dans les paramètres de Chrome."
+    "message": "Désactive Mask et retire la sélection ici. Le DNS sécurisé de Chrome reste tel que vous l'avez réglé. Modifiez-le dans les paramètres de Chrome."
   },
   "verifyCannotNoDoh": {
     "message": "$1 n'a pas d'adresse DoH, donc Chrome ne peut pas le tester. Réglez ses IP dans le système, puis utilisez le test du fournisseur s'il en publie un."
   },
   "badgeVerifiedTitle": {
-    "message": "ISI DNS — protection vérifiée"
+    "message": "ISI DNS : protection vérifiée"
   },
   "verifyInconclusiveTitle": {
     "message": "Impossible de vérifier sur ce réseau"
