@@ -5,7 +5,11 @@ import UniformTypeIdentifiers
 final class ShareViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
-        view.backgroundColor = .systemBackground
+        view.backgroundColor = UIColor { traits in
+            traits.userInterfaceStyle == .dark
+                ? UIColor(red: 5 / 255, green: 6 / 255, blue: 10 / 255, alpha: 1)
+                : UIColor(red: 244 / 255, green: 247 / 255, blue: 251 / 255, alpha: 1)
+        }
 
         let model = ShareCheckModel()
         let host = UIHostingController(rootView: ShareResultView(model: model, onDone: { [weak self] in
@@ -98,43 +102,59 @@ final class ShareCheckModel: ObservableObject {
 
 struct ShareResultView: View {
     @ObservedObject var model: ShareCheckModel
+    @Environment(\.colorScheme) private var colorScheme
     var onDone: () -> Void
 
     var body: some View {
         VStack(spacing: 0) {
-            Text("ISI DNS")
-                .font(.title2.weight(.semibold))
-                .padding(.top, 28)
+            HStack(spacing: 8) {
+                BrandMark(tone: .off, size: 26)
+                Text("ISI DNS")
+                    .font(.system(size: 18, weight: .bold))
+                    .tracking(0.7)
+                    .foregroundStyle(BrandTheme.text(colorScheme))
+            }
+            .padding(.top, 28)
 
             Spacer()
 
+            BrandMark(tone: markTone, size: 132)
+                .padding(.bottom, 20)
+
             if let hostname = model.hostname {
                 Text(hostname)
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-                    .padding(.bottom, 12)
+                    .font(.system(size: 13, weight: .medium, design: .monospaced))
+                    .foregroundStyle(BrandTheme.muted(colorScheme))
+                    .padding(.bottom, 10)
             }
 
             Text(resultText)
-                .font(.system(size: 36, weight: .semibold))
+                .font(.system(size: 32, weight: .bold))
+                .tracking(-0.5)
+                .foregroundStyle(resultColor)
                 .multilineTextAlignment(.center)
 
             Spacer()
 
-            Button(action: onDone) {
-                Text(String(localized: "share_done"))
-                    .font(.headline)
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 16)
-            }
-            .buttonStyle(.borderedProminent)
-            .tint(Color(red: 0.937, green: 0.267, blue: 0.267))
+            BrandPrimaryButton(
+                title: String(localized: "share_done"),
+                enabled: !model.isChecking,
+                action: onDone
+            )
             .padding(.horizontal, 28)
             .padding(.bottom, 28)
-            .disabled(model.isChecking)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(Color(.systemBackground))
+        .background(BrandTheme.background(colorScheme))
+    }
+
+    private var markTone: BrandMarkTone {
+        if model.isChecking { return .muted }
+        switch model.verdict {
+        case .blocked: return .on
+        case .notBlocked: return .off
+        case .nonexistent, .failed, .none: return .muted
+        }
     }
 
     private var resultText: String {
@@ -151,5 +171,12 @@ struct ShareResultView: View {
         case .failed, .none:
             return String(localized: "share_unknown")
         }
+    }
+
+    private var resultColor: Color {
+        if model.verdict == .blocked && !model.isChecking {
+            return BrandTheme.green
+        }
+        return BrandTheme.text(colorScheme)
     }
 }

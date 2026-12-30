@@ -3,41 +3,45 @@ import SwiftUI
 struct ContentView: View {
     @StateObject private var controller = DNSSettingsController()
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.colorScheme) private var colorScheme
 
     var body: some View {
         VStack(spacing: 0) {
-            Text("ISI DNS")
-                .font(.title2.weight(.semibold))
-                .padding(.top, 36)
+            HStack(spacing: 8) {
+                BrandMark(tone: .off, size: 26)
+                Text("ISI DNS")
+                    .font(.system(size: 18, weight: .bold))
+                    .tracking(0.7)
+                    .foregroundStyle(BrandTheme.text(colorScheme))
+            }
+            .padding(.top, 28)
 
             Spacer()
 
+            BrandMark(tone: controller.protection == .protected ? .on : .off, size: 148)
+                .padding(.bottom, 22)
+
             Text(statusText)
-                .font(.system(size: 40, weight: .semibold))
+                .font(.system(size: 34, weight: .bold))
+                .tracking(-0.6)
+                .foregroundStyle(statusColor)
                 .multilineTextAlignment(.center)
                 .minimumScaleFactor(0.7)
 
             if let hint = hintText {
                 Text(hint)
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .font(.system(size: 13))
+                    .foregroundStyle(BrandTheme.muted(colorScheme))
                     .multilineTextAlignment(.center)
-                    .padding(.top, 14)
-                    .padding(.horizontal, 12)
+                    .padding(.top, 12)
+                    .padding(.horizontal, 8)
             }
 
             Spacer()
 
-            Button {
+            BrandPrimaryButton(title: buttonTitle, enabled: !controller.isBusy) {
                 Task { await controller.performPrimaryAction() }
-            } label: {
-                Text(buttonTitle)
-                    .font(.headline)
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 16)
             }
-            .buttonStyle(.borderedProminent)
-            .disabled(controller.isBusy)
 
             Menu {
                 ForEach(ResolverCatalog.all) { resolver in
@@ -47,16 +51,17 @@ struct ContentView: View {
                 }
             } label: {
                 Text(LocalizedStringKey(controller.resolver.nameKey))
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .font(.system(size: 13, weight: .medium, design: .monospaced))
+                    .tracking(1.2)
+                    .foregroundStyle(BrandTheme.cyan)
             }
-            .padding(.top, 22)
-            .padding(.bottom, 36)
+            .padding(.top, 18)
+            .padding(.bottom, 32)
             .disabled(controller.isBusy)
         }
         .padding(.horizontal, 28)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(Color(.systemBackground))
+        .background(BrandTheme.background(colorScheme))
         .task {
             await controller.refresh()
         }
@@ -74,6 +79,10 @@ struct ContentView: View {
         case .notProtected:
             return String(localized: "status_not_protected")
         }
+    }
+
+    private var statusColor: Color {
+        controller.protection == .protected ? BrandTheme.green : BrandTheme.text(colorScheme)
     }
 
     private var buttonTitle: String {
