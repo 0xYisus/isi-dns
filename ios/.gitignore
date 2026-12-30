@@ -1,0 +1,13 @@
+xcuserdata/
+DerivedData/
+*.xcuserstate
+*.moved-aside
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+build/
+.swiftpm/
+*.p8
+AuthKey_*.p8
+private_keys/

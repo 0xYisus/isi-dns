@@ -1,0 +1,12 @@
+"status_protected" = "Protegido";
+"status_not_protected" = "No protegido";
+"action_turn_on" = "Activar";
+"action_check" = "Comprobar";
+"hint_enable_dns" = "Actívalo en Ajustes > General > VPN y gestión de dispositivos > DNS.";
+"hint_no_connection" = "Sin conexión.";
+"hint_save_failed" = "No se pudieron guardar los ajustes DNS.";
+"resolver_quad9" = "Quad9";
+"resolver_dns4eu" = "DNS4EU";
+"resolver_cleanbrowsing" = "CleanBrowsing";
+"resolver_adguard" = "AdGuard";
+"resolver_family" = "Modo familiar";

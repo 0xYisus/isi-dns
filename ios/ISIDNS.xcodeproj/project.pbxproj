@@ -1,0 +1,698 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		2457D5CDF5D71B4503C023DD /* DomainParserTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC7BB9EB8C0FEE4D53D4E093 /* DomainParserTests.swift */; };
+		273C6245BE840BBC0411C8D5 /* DomainParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 492A6E02FC9A350CC08D06EB /* DomainParser.swift */; };
+		27CE5226F81555476510CD32 /* DoHClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71448DB2C76DA1CFDDFD64CF /* DoHClient.swift */; };
+		46BC1380ACD8CF209053BFEA /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 9BABD64A79B0BB19E34DE574 /* PrivacyInfo.xcprivacy */; };
+		4B2C04C7C7E3CDE17DBDD933 /* DNSMessage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D2E82F52B7260459E35C89F /* DNSMessage.swift */; };
+		5195319C077DAB9C5289A61F /* DNSMessageTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED0C2AE334BACD90C66C3566 /* DNSMessageTests.swift */; };
+		55C9CE4C4CC46E21A97A958F /* ResolverCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16656068EFA3A0A00A7DF3F4 /* ResolverCatalog.swift */; };
+		5FC087214E64D3D6519ACF17 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 9B3E51D02FF41559E96BEDAF /* Assets.xcassets */; };
+		60C2E977E0CE003497674CB3 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = AB650A24C8A4C6BC4AFFAD93 /* PrivacyInfo.xcprivacy */; };
+		61433249E474781841C57BB1 /* ResolverCatalogTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7EAC2A7189E320E30DF75F3D /* ResolverCatalogTests.swift */; };
+		6268E826ED799FF33EAC9BB2 /* DoHClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71448DB2C76DA1CFDDFD64CF /* DoHClient.swift */; };
+		6852FD9D1D8AC6E815A16255 /* DomainParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 492A6E02FC9A350CC08D06EB /* DomainParser.swift */; };
+		6FE03AFC08B2E899E7577BE3 /* ResolverCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16656068EFA3A0A00A7DF3F4 /* ResolverCatalog.swift */; };
+		73403076CDCF5AA7C1929457 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 31F749F9FB3C219B89AF8D7F /* Localizable.strings */; };
+		7C4AC466BEC0E6D838603005 /* ISIDNSApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B723FD713B62CF433B17E6AE /* ISIDNSApp.swift */; };
+		AB763F6ADCE0C4C581DE6724 /* SystemResolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85DEC3966F6CA6739BB93ED4 /* SystemResolver.swift */; };
+		B9EECC43531D901925BBBE17 /* AppGroup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A9462017A12BC941E024047 /* AppGroup.swift */; };
+		BA491728DA32FBEF2D34FEAF /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = FAA1335B7A8EBB5F3D495288 /* Localizable.strings */; };
+		C5645CC53DEFA41A35374344 /* ShareViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D519165FC391983A18F70517 /* ShareViewController.swift */; };
+		D9227470C3CB615FBB27A9E8 /* DNSMessage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D2E82F52B7260459E35C89F /* DNSMessage.swift */; };
+		DB83F58C66D58723F5DBB997 /* SystemResolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85DEC3966F6CA6739BB93ED4 /* SystemResolver.swift */; };
+		E2A1A96F97B79AAFD93EB0AD /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94B4D9EF3CA1026A75143367 /* ContentView.swift */; };
+		E591C5FF0A5E02FFBCBCA536 /* DNSSettingsController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FF7FECB1841F83F0CAA02DF /* DNSSettingsController.swift */; };
+		EAA0051E569D472349311180 /* ISIDNSShare.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = ADB920877553506BE8B9CCD1 /* ISIDNSShare.appex */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		F287F9F4927115D0B7F41142 /* AppGroup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A9462017A12BC941E024047 /* AppGroup.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		2B9F9477D6DEB68E82E0D87E /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F52C8030C010B48C899366E0 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = B8123144F2DB0D79E1730703;
+			remoteInfo = ISIDNSShare;
+		};
+		9FF34A9625FDAF9DDDF8CA16 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F52C8030C010B48C899366E0 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = B62B8A21A3587C0266C12E4B;
+			remoteInfo = ISIDNS;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		523482A6EDEF88762C12C5E8 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				EAA0051E569D472349311180 /* ISIDNSShare.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		16656068EFA3A0A00A7DF3F4 /* ResolverCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResolverCatalog.swift; sourceTree = "<group>"; };
+		1C076C07116717FCB56246C9 /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/Localizable.strings; sourceTree = "<group>"; };
+		1F8F7CDBB6F5D51A13DC7574 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		3A9462017A12BC941E024047 /* AppGroup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppGroup.swift; sourceTree = "<group>"; };
+		492A6E02FC9A350CC08D06EB /* DomainParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DomainParser.swift; sourceTree = "<group>"; };
+		6D2E82F52B7260459E35C89F /* DNSMessage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DNSMessage.swift; sourceTree = "<group>"; };
+		6F9F6B3FC5FA7837C0995EBE /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = fr.lproj/Localizable.strings; sourceTree = "<group>"; };
+		71448DB2C76DA1CFDDFD64CF /* DoHClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DoHClient.swift; sourceTree = "<group>"; };
+		7EAC2A7189E320E30DF75F3D /* ResolverCatalogTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResolverCatalogTests.swift; sourceTree = "<group>"; };
+		85DEC3966F6CA6739BB93ED4 /* SystemResolver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SystemResolver.swift; sourceTree = "<group>"; };
+		86004ED5301BC37913BA4DE1 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		8FF7FECB1841F83F0CAA02DF /* DNSSettingsController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DNSSettingsController.swift; sourceTree = "<group>"; };
+		94B4D9EF3CA1026A75143367 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		97273268759C377A57051FC9 /* ISIDNSTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = ISIDNSTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		9B3E51D02FF41559E96BEDAF /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		9BABD64A79B0BB19E34DE574 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		A0E7A369D73B521DF5359C21 /* ISIDNSShare.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = ISIDNSShare.entitlements; sourceTree = "<group>"; };
+		A46A9790368FE6CF66278F3E /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
+		AB650A24C8A4C6BC4AFFAD93 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		ADB920877553506BE8B9CCD1 /* ISIDNSShare.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = ISIDNSShare.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		B0D4C984534305682523DE75 /* ISIDNS.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = ISIDNS.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B723FD713B62CF433B17E6AE /* ISIDNSApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ISIDNSApp.swift; sourceTree = "<group>"; };
+		BC7BB9EB8C0FEE4D53D4E093 /* DomainParserTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DomainParserTests.swift; sourceTree = "<group>"; };
+		BE6BB3BDB09CAFFDE941601B /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = fr.lproj/Localizable.strings; sourceTree = "<group>"; };
+		D519165FC391983A18F70517 /* ShareViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareViewController.swift; sourceTree = "<group>"; };
+		D536DF3AB4111194E9F55431 /* ISIDNS.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = ISIDNS.xcconfig; sourceTree = "<group>"; };
+		D678D6FD5A67B3A1D48D403A /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/Localizable.strings; sourceTree = "<group>"; };
+		DE289CA0B5173B2E8FF4B782 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
+		EC6DB224E8E46DE92D62EDAA /* ISIDNS.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = ISIDNS.entitlements; sourceTree = "<group>"; };
+		ED0C2AE334BACD90C66C3566 /* DNSMessageTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DNSMessageTests.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		05CF5AA03D5710B10F1056AE /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				D536DF3AB4111194E9F55431 /* ISIDNS.xcconfig */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+		506E670832F4EA7D881E4F46 = {
+			isa = PBXGroup;
+			children = (
+				05CF5AA03D5710B10F1056AE /* Config */,
+				A489F813D50ECFC0920D7AB3 /* ISIDNS */,
+				9BD6CFD50BEAAE19F234423C /* ISIDNSShare */,
+				D77B8F32E86DCBCC23C35717 /* ISIDNSTests */,
+				5F00229810A9FD0D084E75D9 /* Shared */,
+				BEB444C15133CF9D37A20ABF /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		5F00229810A9FD0D084E75D9 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				3A9462017A12BC941E024047 /* AppGroup.swift */,
+				6D2E82F52B7260459E35C89F /* DNSMessage.swift */,
+				71448DB2C76DA1CFDDFD64CF /* DoHClient.swift */,
+				492A6E02FC9A350CC08D06EB /* DomainParser.swift */,
+				16656068EFA3A0A00A7DF3F4 /* ResolverCatalog.swift */,
+				85DEC3966F6CA6739BB93ED4 /* SystemResolver.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		9BD6CFD50BEAAE19F234423C /* ISIDNSShare */ = {
+			isa = PBXGroup;
+			children = (
+				1F8F7CDBB6F5D51A13DC7574 /* Info.plist */,
+				A0E7A369D73B521DF5359C21 /* ISIDNSShare.entitlements */,
+				9BABD64A79B0BB19E34DE574 /* PrivacyInfo.xcprivacy */,
+				D519165FC391983A18F70517 /* ShareViewController.swift */,
+				31F749F9FB3C219B89AF8D7F /* Localizable.strings */,
+			);
+			path = ISIDNSShare;
+			sourceTree = "<group>";
+		};
+		A489F813D50ECFC0920D7AB3 /* ISIDNS */ = {
+			isa = PBXGroup;
+			children = (
+				9B3E51D02FF41559E96BEDAF /* Assets.xcassets */,
+				94B4D9EF3CA1026A75143367 /* ContentView.swift */,
+				8FF7FECB1841F83F0CAA02DF /* DNSSettingsController.swift */,
+				86004ED5301BC37913BA4DE1 /* Info.plist */,
+				EC6DB224E8E46DE92D62EDAA /* ISIDNS.entitlements */,
+				B723FD713B62CF433B17E6AE /* ISIDNSApp.swift */,
+				AB650A24C8A4C6BC4AFFAD93 /* PrivacyInfo.xcprivacy */,
+				FAA1335B7A8EBB5F3D495288 /* Localizable.strings */,
+			);
+			path = ISIDNS;
+			sourceTree = "<group>";
+		};
+		BEB444C15133CF9D37A20ABF /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				B0D4C984534305682523DE75 /* ISIDNS.app */,
+				ADB920877553506BE8B9CCD1 /* ISIDNSShare.appex */,
+				97273268759C377A57051FC9 /* ISIDNSTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		D77B8F32E86DCBCC23C35717 /* ISIDNSTests */ = {
+			isa = PBXGroup;
+			children = (
+				ED0C2AE334BACD90C66C3566 /* DNSMessageTests.swift */,
+				BC7BB9EB8C0FEE4D53D4E093 /* DomainParserTests.swift */,
+				7EAC2A7189E320E30DF75F3D /* ResolverCatalogTests.swift */,
+			);
+			path = ISIDNSTests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		02A419C5702D47AD5267BCF8 /* ISIDNSTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 96D9A42F0997046EC25E4308 /* Build configuration list for PBXNativeTarget "ISIDNSTests" */;
+			buildPhases = (
+				A5545D2446E48E7FB9A9BC07 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				B1999CCF5B35D66D1E457878 /* PBXTargetDependency */,
+			);
+			name = ISIDNSTests;
+			packageProductDependencies = (
+			);
+			productName = ISIDNSTests;
+			productReference = 97273268759C377A57051FC9 /* ISIDNSTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		B62B8A21A3587C0266C12E4B /* ISIDNS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = BCA1C4EFC2C04C416F8B6D9A /* Build configuration list for PBXNativeTarget "ISIDNS" */;
+			buildPhases = (
+				842950D872E52E5890DF0D3B /* Sources */,
+				FF38FB049632AE9DBBEE2CBD /* Resources */,
+				523482A6EDEF88762C12C5E8 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				3F436096AE867E9878FF93B7 /* PBXTargetDependency */,
+			);
+			name = ISIDNS;
+			packageProductDependencies = (
+			);
+			productName = ISIDNS;
+			productReference = B0D4C984534305682523DE75 /* ISIDNS.app */;
+			productType = "com.apple.product-type.application";
+		};
+		B8123144F2DB0D79E1730703 /* ISIDNSShare */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 10C276AEED7870CDA4A54423 /* Build configuration list for PBXNativeTarget "ISIDNSShare" */;
+			buildPhases = (
+				80BE8FE5926EF754E9992C72 /* Sources */,
+				7AA52F6A23BF4DC609A0E781 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ISIDNSShare;
+			packageProductDependencies = (
+			);
+			productName = ISIDNSShare;
+			productReference = ADB920877553506BE8B9CCD1 /* ISIDNSShare.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		F52C8030C010B48C899366E0 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					02A419C5702D47AD5267BCF8 = {
+						DevelopmentTeam = VYBUGG5A9M;
+						ProvisioningStyle = Automatic;
+					};
+					B62B8A21A3587C0266C12E4B = {
+						DevelopmentTeam = VYBUGG5A9M;
+						ProvisioningStyle = Automatic;
+					};
+					B8123144F2DB0D79E1730703 = {
+						DevelopmentTeam = VYBUGG5A9M;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 59F63F2449735EFF5555B7B3 /* Build configuration list for PBXProject "ISIDNS" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+				es,
+				fr,
+			);
+			mainGroup = 506E670832F4EA7D881E4F46;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = BEB444C15133CF9D37A20ABF /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				B62B8A21A3587C0266C12E4B /* ISIDNS */,
+				B8123144F2DB0D79E1730703 /* ISIDNSShare */,
+				02A419C5702D47AD5267BCF8 /* ISIDNSTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		7AA52F6A23BF4DC609A0E781 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				73403076CDCF5AA7C1929457 /* Localizable.strings in Resources */,
+				46BC1380ACD8CF209053BFEA /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FF38FB049632AE9DBBEE2CBD /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5FC087214E64D3D6519ACF17 /* Assets.xcassets in Resources */,
+				BA491728DA32FBEF2D34FEAF /* Localizable.strings in Resources */,
+				60C2E977E0CE003497674CB3 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		80BE8FE5926EF754E9992C72 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B9EECC43531D901925BBBE17 /* AppGroup.swift in Sources */,
+				D9227470C3CB615FBB27A9E8 /* DNSMessage.swift in Sources */,
+				27CE5226F81555476510CD32 /* DoHClient.swift in Sources */,
+				6852FD9D1D8AC6E815A16255 /* DomainParser.swift in Sources */,
+				55C9CE4C4CC46E21A97A958F /* ResolverCatalog.swift in Sources */,
+				C5645CC53DEFA41A35374344 /* ShareViewController.swift in Sources */,
+				AB763F6ADCE0C4C581DE6724 /* SystemResolver.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		842950D872E52E5890DF0D3B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F287F9F4927115D0B7F41142 /* AppGroup.swift in Sources */,
+				E2A1A96F97B79AAFD93EB0AD /* ContentView.swift in Sources */,
+				4B2C04C7C7E3CDE17DBDD933 /* DNSMessage.swift in Sources */,
+				E591C5FF0A5E02FFBCBCA536 /* DNSSettingsController.swift in Sources */,
+				6268E826ED799FF33EAC9BB2 /* DoHClient.swift in Sources */,
+				273C6245BE840BBC0411C8D5 /* DomainParser.swift in Sources */,
+				7C4AC466BEC0E6D838603005 /* ISIDNSApp.swift in Sources */,
+				6FE03AFC08B2E899E7577BE3 /* ResolverCatalog.swift in Sources */,
+				DB83F58C66D58723F5DBB997 /* SystemResolver.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A5545D2446E48E7FB9A9BC07 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5195319C077DAB9C5289A61F /* DNSMessageTests.swift in Sources */,
+				2457D5CDF5D71B4503C023DD /* DomainParserTests.swift in Sources */,
+				61433249E474781841C57BB1 /* ResolverCatalogTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		3F436096AE867E9878FF93B7 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = B8123144F2DB0D79E1730703 /* ISIDNSShare */;
+			targetProxy = 2B9F9477D6DEB68E82E0D87E /* PBXContainerItemProxy */;
+		};
+		B1999CCF5B35D66D1E457878 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = B62B8A21A3587C0266C12E4B /* ISIDNS */;
+			targetProxy = 9FF34A9625FDAF9DDDF8CA16 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin PBXVariantGroup section */
+		31F749F9FB3C219B89AF8D7F /* Localizable.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				A46A9790368FE6CF66278F3E /* en */,
+				1C076C07116717FCB56246C9 /* es */,
+				BE6BB3BDB09CAFFDE941601B /* fr */,
+			);
+			name = Localizable.strings;
+			sourceTree = "<group>";
+		};
+		FAA1335B7A8EBB5F3D495288 /* Localizable.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				DE289CA0B5173B2E8FF4B782 /* en */,
+				D678D6FD5A67B3A1D48D403A /* es */,
+				6F9F6B3FC5FA7837C0995EBE /* fr */,
+			);
+			name = Localizable.strings;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		1278E9C4C128DB1F2325C8B5 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = ISIDNSShare/ISIDNSShare.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = VYBUGG5A9M;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = ISIDNSShare/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.p3n4.isidns.share;
+				PRODUCT_MODULE_NAME = ISIDNSShare;
+				PRODUCT_NAME = ISIDNSShare;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		2041FA543798EEDC178F38F4 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.p3n4.isidns.tests;
+				PRODUCT_NAME = ISIDNSTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ISIDNS.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/ISIDNS";
+			};
+			name = Release;
+		};
+		2906D444B91DFC2AF0DC13E1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = ISIDNSShare/ISIDNSShare.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = VYBUGG5A9M;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = ISIDNSShare/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.p3n4.isidns.share;
+				PRODUCT_MODULE_NAME = ISIDNSShare;
+				PRODUCT_NAME = ISIDNSShare;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		3B79C3AB4133B4604E6BB90A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = ISIDNS/ISIDNS.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = VYBUGG5A9M;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = ISIDNS/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.p3n4.isidns;
+				PRODUCT_MODULE_NAME = ISIDNS;
+				PRODUCT_NAME = ISIDNS;
+				SDKROOT = iphoneos;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		45D6753C3648DF655C5273CA /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = ISIDNS/ISIDNS.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = VYBUGG5A9M;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = ISIDNS/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.p3n4.isidns;
+				PRODUCT_MODULE_NAME = ISIDNS;
+				PRODUCT_NAME = ISIDNS;
+				SDKROOT = iphoneos;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		9A705E77398A83B7EF2B4EC4 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = D536DF3AB4111194E9F55431 /* ISIDNS.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = VYBUGG5A9M;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		AE76C14579B70F087B723204 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = D536DF3AB4111194E9F55431 /* ISIDNS.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = VYBUGG5A9M;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		FA337D8D2FE87970512483AC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.p3n4.isidns.tests;
+				PRODUCT_NAME = ISIDNSTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ISIDNS.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/ISIDNS";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		10C276AEED7870CDA4A54423 /* Build configuration list for PBXNativeTarget "ISIDNSShare" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2906D444B91DFC2AF0DC13E1 /* Debug */,
+				1278E9C4C128DB1F2325C8B5 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		59F63F2449735EFF5555B7B3 /* Build configuration list for PBXProject "ISIDNS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9A705E77398A83B7EF2B4EC4 /* Debug */,
+				AE76C14579B70F087B723204 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		96D9A42F0997046EC25E4308 /* Build configuration list for PBXNativeTarget "ISIDNSTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FA337D8D2FE87970512483AC /* Debug */,
+				2041FA543798EEDC178F38F4 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		BCA1C4EFC2C04C416F8B6D9A /* Build configuration list for PBXNativeTarget "ISIDNS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				45D6753C3648DF655C5273CA /* Debug */,
+				3B79C3AB4133B4604E6BB90A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = F52C8030C010B48C899366E0 /* Project object */;
+}
