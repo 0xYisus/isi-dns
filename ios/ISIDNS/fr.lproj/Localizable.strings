@@ -48,6 +48,7 @@
 "menu_about" = "À propos de ISI DNS";
 "menu_creator" = "À propos du créateur";
 "menu_privacy" = "Confidentialité";
+"menu_privacy_detail" = "Aucune télémétrie";
 "menu_extension" = "Obtenir l'extension du navigateur";
 "menu_share" = "Partager ISI DNS";
 "menu_contact" = "Contact ou avis";

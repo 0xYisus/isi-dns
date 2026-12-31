@@ -31,14 +31,24 @@ struct ContentView: View {
         .sheet(isPresented: $controller.showCheck) {
             CheckSheetView(controller: controller)
         }
-        .sheet(isPresented: $controller.showMenu) {
+        .sheet(isPresented: $controller.showMenu, onDismiss: {
+            controller.runMenuFollowUp()
+        }) {
             MenuSheetView(controller: controller)
         }
         .sheet(isPresented: $controller.showLinkCheck) {
             LinkCheckView(controller: controller)
         }
+        .sheet(isPresented: Binding(get: { controller.safariURL != nil }, set: { if !$0 { controller.safariURL = nil } })) {
+            if let url = controller.safariURL {
+                SafariView(url: url)
+            }
+        }
+        .sheet(isPresented: $controller.showShare) {
+            ShareSheet(items: [AppLinks.site])
+        }
         .fullScreenCover(isPresented: $controller.showOnboarding) {
-            OnboardingView {
+            OnboardingView(startPage: controller.onboardingPage) {
                 controller.finishOnboarding()
             }
         }
@@ -108,10 +118,15 @@ struct ContentView: View {
             Button {
                 controller.showMenu = true
             } label: {
-                Text(String(localized: "menu_title"))
-                    .font(.system(size: 13, weight: .medium, design: .monospaced))
-                    .foregroundStyle(BrandTheme.cyan)
+                VStack(spacing: 4) {
+                    Rectangle().fill(BrandTheme.cyan).frame(width: 18, height: 1.5)
+                    Rectangle().fill(BrandTheme.cyan).frame(width: 18, height: 1.5)
+                    Rectangle().fill(BrandTheme.cyan).frame(width: 18, height: 1.5)
+                }
+                .frame(width: 32, height: 32)
+                .contentShape(Rectangle())
             }
+            .accessibilityLabel(String(localized: "menu_title"))
         }
         .padding(.top, 28)
     }

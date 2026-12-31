@@ -6,55 +6,82 @@ struct MenuSheetView: View {
     @ObservedObject var controller: DNSSettingsController
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.dismiss) private var dismiss
-    @State private var safariURL: URL?
-    @State private var shareItems: [Any] = []
-    @State private var showShare = false
 
     var body: some View {
-        NavigationStack {
-            List {
-                Button(String(localized: "menu_how")) {
-                    dismiss()
-                    controller.showOnboarding = true
-                }
-                Button(String(localized: "menu_check_link")) {
-                    dismiss()
-                    controller.showLinkCheck = true
-                }
-                Button(String(localized: "menu_about")) { safariURL = URL(string: "https://isidns.p3n4.com") }
-                Button(String(localized: "menu_creator")) { safariURL = URL(string: "https://jesus.p3n4.com") }
-                Button(String(localized: "menu_privacy")) { safariURL = URL(string: "https://isidns.p3n4.com/privacy/") }
-                Button(String(localized: "menu_extension")) { safariURL = URL(string: "https://isidns.p3n4.com") }
-                Button(String(localized: "menu_share")) {
-                    shareItems = [URL(string: "https://isidns.p3n4.com")!]
-                    showShare = true
-                }
-                Button(String(localized: "menu_contact")) {
-                    if let url = URL(string: "mailto:jesus@p3n4.com") {
-                        UIApplication.shared.open(url)
+        VStack(alignment: .leading, spacing: 0) {
+            HStack {
+                Text(String(localized: "menu_title"))
+                    .font(.system(size: 24, weight: .bold))
+                    .foregroundStyle(BrandTheme.text(colorScheme))
+                Spacer()
+                Button(String(localized: "action_close")) { dismiss() }
+                    .font(.system(size: 15, weight: .medium))
+                    .foregroundStyle(BrandTheme.cyan)
+            }
+            .padding(.top, 24)
+            .padding(.bottom, 18)
+
+            ScrollView {
+                VStack(alignment: .leading, spacing: 0) {
+                    menuRow(String(localized: "menu_how")) {
+                        controller.closeMenu(then: .onboarding)
                     }
+                    menuRow(String(localized: "menu_check_link")) {
+                        controller.closeMenu(then: .linkCheck)
+                    }
+                    menuRow(String(localized: "menu_about"), detail: "isidns.p3n4.com") {
+                        controller.closeMenu(then: .safari(AppLinks.site))
+                    }
+                    menuRow(String(localized: "menu_creator"), detail: AppLinks.creatorName) {
+                        controller.closeMenu(then: .safari(AppLinks.creator))
+                    }
+                    menuRow(String(localized: "menu_privacy"), detail: String(localized: "menu_privacy_detail")) {
+                        controller.closeMenu(then: .safari(AppLinks.privacy))
+                    }
+                    menuRow(String(localized: "menu_extension")) {
+                        controller.closeMenu(then: .safari(AppLinks.site))
+                    }
+                    menuRow(String(localized: "menu_share")) {
+                        controller.closeMenu(then: .share)
+                    }
+                    menuRow(String(localized: "menu_contact"), detail: "jesus@p3n4.com") {
+                        controller.closeMenu(then: .contact)
+                    }
+
+                    Text(versionText)
+                        .font(.system(size: 13, weight: .medium, design: .monospaced))
+                        .foregroundStyle(BrandTheme.muted(colorScheme))
+                        .padding(.top, 22)
+                        .padding(.bottom, 28)
                 }
-                Text(versionText)
-                    .foregroundStyle(BrandTheme.muted(colorScheme))
             }
-            .scrollContentBackground(.hidden)
-            .background(BrandTheme.background(colorScheme))
-            .navigationTitle(String(localized: "menu_title"))
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .confirmationAction) {
-                    Button(String(localized: "action_close")) { dismiss() }
+        }
+        .padding(.horizontal, 28)
+        .background(BrandTheme.background(colorScheme).ignoresSafeArea())
+    }
+
+    private func menuRow(_ title: String, detail: String? = nil, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            VStack(alignment: .leading, spacing: 4) {
+                Text(title)
+                    .font(.system(size: 17, weight: .bold))
+                    .foregroundStyle(BrandTheme.text(colorScheme))
+                if let detail {
+                    Text(detail)
+                        .font(.system(size: 13, weight: .medium, design: .monospaced))
+                        .foregroundStyle(BrandTheme.cyan)
                 }
             }
-        }
-        .sheet(isPresented: Binding(get: { safariURL != nil }, set: { if !$0 { safariURL = nil } })) {
-            if let safariURL {
-                SafariView(url: safariURL)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.vertical, 14)
+            .contentShape(Rectangle())
+            .overlay(alignment: .bottom) {
+                Rectangle()
+                    .fill(BrandTheme.line)
+                    .frame(height: 1)
             }
         }
-        .sheet(isPresented: $showShare) {
-            ShareSheet(items: shareItems)
-        }
+        .buttonStyle(.plain)
     }
 
     private var versionText: String {

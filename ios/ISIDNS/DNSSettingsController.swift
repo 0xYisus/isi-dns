@@ -13,6 +13,15 @@ enum AppScreen: Equatable {
     case install
 }
 
+enum MenuFollowUp: Equatable {
+    case none
+    case onboarding
+    case linkCheck
+    case safari(URL)
+    case share
+    case contact
+}
+
 @MainActor
 final class DNSSettingsController: ObservableObject {
     @Published var resolver: DNSResolver
@@ -25,7 +34,11 @@ final class DNSSettingsController: ObservableObject {
     @Published var showCheck = false
     @Published var showMenu = false
     @Published var showOnboarding = false
+    @Published var onboardingPage = 0
     @Published var showLinkCheck = false
+    @Published var safariURL: URL?
+    @Published var showShare = false
+    @Published var menuFollowUp: MenuFollowUp = .none
     @Published var check = CheckSummary.pending()
     @Published var statusMessageKey: String?
 
@@ -55,6 +68,7 @@ final class DNSSettingsController: ObservableObject {
     func presentOnboardingIfNeeded() {
         if screenshotLocksState { return }
         if !UserDefaults.standard.bool(forKey: "hasSeenOnboarding") {
+            onboardingPage = 0
             showOnboarding = true
         }
     }
@@ -62,6 +76,36 @@ final class DNSSettingsController: ObservableObject {
     func finishOnboarding() {
         UserDefaults.standard.set(true, forKey: "hasSeenOnboarding")
         showOnboarding = false
+        onboardingPage = 0
+    }
+
+    func reopenOnboarding() {
+        onboardingPage = 0
+        showOnboarding = true
+    }
+
+    func closeMenu(then followUp: MenuFollowUp) {
+        menuFollowUp = followUp
+        showMenu = false
+    }
+
+    func runMenuFollowUp() {
+        let followUp = menuFollowUp
+        menuFollowUp = .none
+        switch followUp {
+        case .none:
+            break
+        case .onboarding:
+            reopenOnboarding()
+        case .linkCheck:
+            showLinkCheck = true
+        case .safari(let url):
+            safariURL = url
+        case .share:
+            showShare = true
+        case .contact:
+            UIApplication.shared.open(AppLinks.contact)
+        }
     }
 
     func openProviders() {
@@ -280,6 +324,15 @@ final class DNSSettingsController: ObservableObject {
             showMenu = true
         case "onboarding":
             screen = .home
+            onboardingPage = 0
+            showOnboarding = true
+        case "onboarding2":
+            screen = .home
+            onboardingPage = 1
+            showOnboarding = true
+        case "onboarding3":
+            screen = .home
+            onboardingPage = 2
             showOnboarding = true
         case "check":
             screen = .home
