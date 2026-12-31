@@ -4,51 +4,73 @@ struct ContentView: View {
     @StateObject private var controller = DNSSettingsController()
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
-        VStack(spacing: 0) {
-            HStack(spacing: 8) {
-                BrandMark(tone: .off, size: 26)
-                Text("ISI DNS")
-                    .font(.system(size: 18, weight: .bold))
-                    .tracking(0.7)
-                    .foregroundStyle(BrandTheme.text(colorScheme))
+        Group {
+            switch controller.screen {
+            case .home:
+                home
+            case .providers:
+                ProviderPickerView(controller: controller)
+            case .install:
+                InstallGuideView(controller: controller)
             }
-            .padding(.top, 28)
+        }
+        .background(BrandTheme.background(colorScheme).ignoresSafeArea())
+        .task {
+            if !controller.screenshotLocksState {
+                await controller.refresh()
+            }
+        }
+        .onChange(of: scenePhase) { phase in
+            if phase == .active && !controller.screenshotLocksState && !controller.isChecking {
+                Task { await controller.refresh() }
+            }
+        }
+        .sheet(isPresented: $controller.showCheck) {
+            CheckSheetView(controller: controller)
+        }
+    }
 
+    private var home: some View {
+        VStack(spacing: 0) {
+            header
             Spacer()
-
-            BrandMark(tone: controller.protection == .protected ? .on : .off, size: 148)
-                .padding(.bottom, 22)
+            ZStack {
+                if controller.protection == .protected {
+                    ProtectionAura(reduceMotion: reduceMotion)
+                }
+                BrandMark(tone: controller.protection == .protected ? .on : .off, size: 148)
+            }
+            .frame(height: 220)
+            .padding(.bottom, 8)
 
             Text(statusText)
                 .font(.system(size: 34, weight: .bold))
                 .tracking(-0.6)
                 .foregroundStyle(statusColor)
                 .multilineTextAlignment(.center)
-                .minimumScaleFactor(0.7)
 
-            if let hint = hintText {
-                Text(hint)
-                    .font(.system(size: 13))
-                    .foregroundStyle(BrandTheme.muted(colorScheme))
-                    .multilineTextAlignment(.center)
-                    .padding(.top, 12)
-                    .padding(.horizontal, 8)
-            }
+            Text(messageText)
+                .font(.system(size: 15))
+                .foregroundStyle(BrandTheme.muted(colorScheme))
+                .multilineTextAlignment(.center)
+                .padding(.top, 12)
+                .padding(.horizontal, 8)
 
             Spacer()
 
-            BrandPrimaryButton(title: buttonTitle, enabled: !controller.isBusy) {
-                Task { await controller.performPrimaryAction() }
+            BrandPrimaryButton(title: buttonTitle, enabled: !controller.isBusy && !controller.isChecking) {
+                if controller.primaryActionIsCheck {
+                    controller.startCheck()
+                } else {
+                    controller.startProtection()
+                }
             }
 
-            Menu {
-                ForEach(ResolverCatalog.all) { resolver in
-                    Button(LocalizedStringKey(resolver.nameKey)) {
-                        Task { await controller.select(resolver) }
-                    }
-                }
+            Button {
+                controller.openProviders()
             } label: {
                 Text(LocalizedStringKey(controller.resolver.nameKey))
                     .font(.system(size: 13, weight: .medium, design: .monospaced))
@@ -57,51 +79,309 @@ struct ContentView: View {
             }
             .padding(.top, 18)
             .padding(.bottom, 32)
-            .disabled(controller.isBusy)
         }
         .padding(.horizontal, 28)
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(BrandTheme.background(colorScheme))
-        .task {
-            await controller.refresh()
+    }
+
+    private var header: some View {
+        HStack(spacing: 8) {
+            BrandMark(tone: controller.protection == .protected ? .on : .off, size: 26)
+            Text("ISI DNS")
+                .font(.system(size: 18, weight: .bold))
+                .tracking(0.7)
+                .foregroundStyle(BrandTheme.text(colorScheme))
         }
-        .onChange(of: scenePhase) { phase in
-            if phase == .active {
-                Task { await controller.refresh() }
-            }
-        }
+        .padding(.top, 28)
     }
 
     private var statusText: String {
-        switch controller.protection {
-        case .protected:
-            return String(localized: "status_protected")
-        case .notProtected:
-            return String(localized: "status_not_protected")
-        }
+        controller.protection == .protected
+            ? String(localized: "status_protected")
+            : String(localized: "status_not_protected")
     }
 
     private var statusColor: Color {
-        controller.protection == .protected ? BrandTheme.green : BrandTheme.text(colorScheme)
+        controller.protection == .protected ? BrandTheme.green : BrandTheme.coral
+    }
+
+    private var messageText: String {
+        if controller.protection == .protected {
+            return String(localized: "status_live")
+        }
+        if let key = controller.statusMessageKey {
+            return String(localized: String.LocalizationValue(key))
+        }
+        return String(localized: "risk_line")
     }
 
     private var buttonTitle: String {
+        if controller.isChecking {
+            return String(localized: "action_checking")
+        }
         if controller.primaryActionIsCheck {
             return String(localized: "action_check")
         }
-        return String(localized: "action_turn_on")
+        if controller.configurationSaved && !controller.isEnabled {
+            return String(localized: "action_finish_setup")
+        }
+        return String(localized: "action_protect")
+    }
+}
+
+struct ProtectionAura: View {
+    var reduceMotion: Bool
+    @State private var pulse = false
+    @State private var sweep = false
+
+    var body: some View {
+        ZStack {
+            Circle()
+                .stroke(BrandTheme.green.opacity(0.28), lineWidth: 2)
+                .frame(width: pulse ? 210 : 176, height: pulse ? 210 : 176)
+            Circle()
+                .stroke(BrandTheme.cyan.opacity(0.35), lineWidth: 1.5)
+                .frame(width: 188, height: 188)
+            if !reduceMotion {
+                Circle()
+                    .trim(from: 0, to: 0.18)
+                    .stroke(BrandTheme.cyan, style: StrokeStyle(lineWidth: 3, lineCap: .round))
+                    .frame(width: 188, height: 188)
+                    .rotationEffect(.degrees(sweep ? 360 : 0))
+            }
+        }
+        .onAppear {
+            guard !reduceMotion else { return }
+            withAnimation(.easeInOut(duration: 2.4).repeatForever(autoreverses: true)) {
+                pulse = true
+            }
+            withAnimation(.linear(duration: 6).repeatForever(autoreverses: false)) {
+                sweep = true
+            }
+        }
+        .accessibilityHidden(true)
+    }
+}
+
+struct ProviderPickerView: View {
+    @ObservedObject var controller: DNSSettingsController
+    @Environment(\.colorScheme) private var colorScheme
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Text(String(localized: "providers_title"))
+                .font(.system(size: 28, weight: .bold))
+                .foregroundStyle(BrandTheme.text(colorScheme))
+                .padding(.top, 28)
+                .padding(.bottom, 18)
+
+            ScrollView {
+                VStack(spacing: 10) {
+                    ForEach(ResolverCatalog.all) { resolver in
+                        Button {
+                            controller.choose(resolver)
+                        } label: {
+                            HStack(alignment: .top, spacing: 12) {
+                                VStack(alignment: .leading, spacing: 4) {
+                                    HStack(spacing: 8) {
+                                        Text(LocalizedStringKey(resolver.nameKey))
+                                            .font(.system(size: 17, weight: .bold))
+                                            .foregroundStyle(BrandTheme.text(colorScheme))
+                                        if resolver.id == ResolverCatalog.defaultID {
+                                            Text(String(localized: "providers_recommended"))
+                                                .font(.system(size: 11, weight: .bold, design: .monospaced))
+                                                .foregroundStyle(BrandTheme.cyanInk)
+                                                .padding(.horizontal, 6)
+                                                .padding(.vertical, 3)
+                                                .background(BrandTheme.cyan)
+                                        }
+                                    }
+                                    Text(LocalizedStringKey(resolver.benefitKey))
+                                        .font(.system(size: 14))
+                                        .foregroundStyle(BrandTheme.muted(colorScheme))
+                                        .multilineTextAlignment(.leading)
+                                }
+                                Spacer()
+                            }
+                            .padding(14)
+                            .overlay(
+                                Rectangle()
+                                    .stroke(resolver.id == controller.resolver.id ? BrandTheme.cyan : BrandTheme.line, lineWidth: 1)
+                            )
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
+            }
+
+            Button(String(localized: "action_back")) {
+                controller.screen = .home
+            }
+            .font(.system(size: 15, weight: .medium))
+            .foregroundStyle(BrandTheme.cyan)
+            .padding(.vertical, 18)
+        }
+        .padding(.horizontal, 28)
+    }
+}
+
+struct InstallGuideView: View {
+    @ObservedObject var controller: DNSSettingsController
+    @Environment(\.colorScheme) private var colorScheme
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Text(String(localized: "install_title"))
+                .font(.system(size: 28, weight: .bold))
+                .foregroundStyle(BrandTheme.text(colorScheme))
+                .padding(.top, 28)
+
+            Text(LocalizedStringKey(controller.resolver.nameKey))
+                .font(.system(size: 13, weight: .medium, design: .monospaced))
+                .foregroundStyle(BrandTheme.cyan)
+                .padding(.top, 8)
+                .padding(.bottom, 22)
+
+            step(number: "1", text: String(localized: "install_step_1"), done: controller.configurationSaved)
+            step(number: "2", text: String(localized: "install_step_2"), done: controller.isEnabled)
+            step(number: "3", text: String(localized: "install_step_3"), done: controller.isEnabled)
+
+            if let key = controller.statusMessageKey, !controller.isEnabled {
+                Text(String(localized: String.LocalizationValue(key)))
+                    .font(.system(size: 14))
+                    .foregroundStyle(BrandTheme.muted(colorScheme))
+                    .padding(.top, 16)
+            }
+
+            Spacer()
+
+            BrandPrimaryButton(
+                title: controller.isBusy ? String(localized: "status_installing") : String(localized: "action_install"),
+                enabled: !controller.isBusy
+            ) {
+                Task { await controller.install() }
+            }
+
+            Button(String(localized: "action_open_settings")) {
+                controller.openSettings()
+            }
+            .font(.system(size: 16, weight: .bold))
+            .foregroundStyle(BrandTheme.cyan)
+            .frame(maxWidth: .infinity)
+            .padding(.top, 14)
+
+            Button(String(localized: "action_back")) {
+                controller.screen = .home
+            }
+            .font(.system(size: 15, weight: .medium))
+            .foregroundStyle(BrandTheme.muted(colorScheme))
+            .padding(.top, 12)
+            .padding(.bottom, 28)
+        }
+        .padding(.horizontal, 28)
     }
 
-    private var hintText: String? {
-        switch controller.hint {
-        case .none:
-            return nil
-        case .enableInSettings:
-            return String(localized: "hint_enable_dns")
-        case .noConnection:
-            return String(localized: "hint_no_connection")
-        case .saveFailed:
-            return String(localized: "hint_save_failed")
+    private func step(number: String, text: String, done: Bool) -> some View {
+        HStack(alignment: .top, spacing: 12) {
+            Text(done ? "OK" : number)
+                .font(.system(size: 13, weight: .bold, design: .monospaced))
+                .foregroundStyle(done ? BrandTheme.green : BrandTheme.cyan)
+                .frame(width: 28, alignment: .leading)
+            Text(text)
+                .font(.system(size: 16))
+                .foregroundStyle(BrandTheme.text(colorScheme))
+        }
+        .padding(.bottom, 14)
+    }
+}
+
+struct CheckSheetView: View {
+    @ObservedObject var controller: DNSSettingsController
+    @Environment(\.colorScheme) private var colorScheme
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Text(String(localized: "check_title"))
+                .font(.system(size: 24, weight: .bold))
+                .foregroundStyle(BrandTheme.text(colorScheme))
+                .padding(.top, 24)
+                .padding(.bottom, 18)
+
+            ForEach(controller.check.rows) { row in
+                HStack(spacing: 12) {
+                    statusMark(row.state)
+                    Text(String(localized: String.LocalizationValue(row.id.titleKey)))
+                        .font(.system(size: 16))
+                        .foregroundStyle(BrandTheme.text(colorScheme))
+                    Spacer()
+                }
+                .padding(.vertical, 10)
+            }
+
+            if controller.check.finished {
+                Text(controller.check.allPassed ? String(localized: "check_overall_ok") : String(localized: String.LocalizationValue(controller.check.fixMessageKey ?? "status_check_failed")))
+                    .font(.system(size: 16, weight: .bold))
+                    .foregroundStyle(controller.check.allPassed ? BrandTheme.green : BrandTheme.coral)
+                    .padding(.top, 16)
+            } else {
+                Text(String(localized: "action_checking"))
+                    .font(.system(size: 15))
+                    .foregroundStyle(BrandTheme.muted(colorScheme))
+                    .padding(.top, 16)
+            }
+
+            Spacer()
+
+            if controller.check.finished && !controller.check.allPassed {
+                BrandPrimaryButton(title: fixTitle, enabled: true) {
+                    controller.applyFix()
+                }
+            }
+
+            Button(String(localized: "action_close")) {
+                controller.showCheck = false
+            }
+            .font(.system(size: 15, weight: .medium))
+            .foregroundStyle(BrandTheme.cyan)
+            .frame(maxWidth: .infinity)
+            .padding(.top, 12)
+            .padding(.bottom, 20)
+        }
+        .padding(.horizontal, 28)
+        .background(BrandTheme.background(colorScheme))
+    }
+
+    private var fixTitle: String {
+        switch controller.check.fix {
+        case .install:
+            return String(localized: "action_install")
+        case .openSettings:
+            return String(localized: "action_open_settings")
+        case .retry, .none:
+            return String(localized: "action_check")
+        }
+    }
+
+    @ViewBuilder
+    private func statusMark(_ state: CheckRowState) -> some View {
+        switch state {
+        case .pending:
+            Text("·")
+                .font(.system(size: 18, weight: .bold))
+                .foregroundStyle(BrandTheme.muted(colorScheme))
+                .frame(width: 28)
+        case .running:
+            ProgressView()
+                .frame(width: 28)
+        case .passed:
+            Text("OK")
+                .font(.system(size: 13, weight: .bold, design: .monospaced))
+                .foregroundStyle(BrandTheme.green)
+                .frame(width: 28)
+        case .failed:
+            Text("X")
+                .font(.system(size: 13, weight: .bold, design: .monospaced))
+                .foregroundStyle(BrandTheme.coral)
+                .frame(width: 28)
         }
     }
 }

@@ -1,68 +1,77 @@
 import Foundation
 import NetworkExtension
+import UIKit
 
 enum ProtectionState: Equatable {
     case notProtected
     case protected
 }
 
-enum StatusHint: Equatable {
-    case none
-    case enableInSettings
-    case noConnection
-    case saveFailed
+enum AppScreen: Equatable {
+    case home
+    case providers
+    case install
 }
 
 @MainActor
 final class DNSSettingsController: ObservableObject {
     @Published var resolver: DNSResolver
     @Published var protection: ProtectionState = .notProtected
-    @Published var hint: StatusHint = .none
     @Published var isBusy = false
+    @Published var isChecking = false
     @Published var configurationSaved = false
     @Published var isEnabled = false
+    @Published var screen: AppScreen = .home
+    @Published var showCheck = false
+    @Published var check = CheckSummary.pending()
+    @Published var statusMessageKey: String?
 
     private let manager = NEDNSSettingsManager.shared()
     private let doh = DoHClient()
+    private var checkTask: Task<Void, Never>?
 
     init() {
         resolver = ResolverCatalog.selected()
+        applyScreenshotScreen()
     }
 
     var primaryActionIsCheck: Bool {
-        isEnabled
+        isEnabled && protection == .protected
     }
 
     func refresh() async {
         await loadPreferences()
         if isEnabled {
-            await verify()
+            await runSilentStatusCheck()
         } else {
             protection = .notProtected
-            hint = configurationSaved ? .enableInSettings : .none
+            statusMessageKey = configurationSaved ? "hint_enable_dns" : "risk_line"
         }
     }
 
-    func performPrimaryAction() async {
-        if isEnabled {
-            await verify()
-        } else {
-            await install()
-        }
+    func openProviders() {
+        screen = .providers
     }
 
-    func select(_ next: DNSResolver) async {
+    func choose(_ next: DNSResolver) {
         resolver = next
         ResolverCatalog.saveSelection(next)
-        if configurationSaved {
-            await install()
+        screen = .install
+    }
+
+    func startProtection() {
+        if configurationSaved && !isEnabled {
+            screen = .install
+        } else if isEnabled {
+            startCheck()
         } else {
-            await refresh()
+            screen = .providers
         }
     }
 
     func install() async {
         isBusy = true
+        statusMessageKey = "status_installing"
         defer { isBusy = false }
         do {
             try await loadPreferencesThrowing()
@@ -75,55 +84,128 @@ final class DNSSettingsController: ObservableObject {
             configurationSaved = true
             await loadPreferences()
             if isEnabled {
-                await verify()
+                await runSilentStatusCheck()
+                screen = .home
             } else {
                 protection = .notProtected
-                hint = .enableInSettings
+                statusMessageKey = "hint_enable_dns"
             }
         } catch {
             protection = .notProtected
-            hint = .saveFailed
+            statusMessageKey = "hint_save_failed"
         }
     }
 
-    func verify() async {
+    func openSettings() {
+        guard let url = URL(string: UIApplication.openSettingsURLString) else { return }
+        UIApplication.shared.open(url)
+    }
+
+    func startCheck() {
+        showCheck = true
+        check = CheckSummary.pending()
+        isChecking = true
+        checkTask?.cancel()
+        checkTask = Task { await runVisibleCheck() }
+    }
+
+    func applyFix() {
+        switch check.fix {
+        case .install:
+            showCheck = false
+            screen = .install
+        case .openSettings:
+            openSettings()
+        case .retry, .none:
+            startCheck()
+        }
+    }
+
+    private func runVisibleCheck() async {
+        await loadPreferences()
+        for id in CheckRowID.allCases {
+            if Task.isCancelled { return }
+            setRow(id, .running)
+            let passed = await evaluate(id)
+            setRow(id, passed ? .passed : .failed)
+            try? await Task.sleep(nanoseconds: 280_000_000)
+        }
+        check.finished = true
+        isChecking = false
+        protection = check.allPassed ? .protected : .notProtected
+        statusMessageKey = check.allPassed ? nil : (check.fixMessageKey ?? "status_check_failed")
+        if check.allPassed {
+            screen = .home
+        }
+    }
+
+    private func runSilentStatusCheck() async {
         isBusy = true
         defer { isBusy = false }
-        await loadPreferences()
-        guard isEnabled else {
-            protection = .notProtected
-            hint = configurationSaved ? .enableInSettings : .none
-            return
+        var summary = CheckSummary.pending()
+        for id in CheckRowID.allCases {
+            let passed = await evaluate(id)
+            if let index = summary.rows.firstIndex(where: { $0.id == id }) {
+                summary.rows[index].state = passed ? .passed : .failed
+            }
+            if !passed { break }
         }
-
-        var canary: String?
-        for host in resolver.canaries {
-            let result = await doh.resolveWithConfirmation(dohURL: resolver.dohURL, hostname: host)
-            if result.error == nil && result.blocked {
-                canary = host
-                break
+        summary.finished = true
+        let remaining = CheckRowID.allCases.filter { id in
+            summary.rows.first { $0.id == id }?.state == .pending
+        }
+        for id in remaining {
+            if let index = summary.rows.firstIndex(where: { $0.id == id }) {
+                summary.rows[index].state = .failed
             }
         }
-        guard let canary else {
-            protection = .notProtected
-            hint = .none
-            return
+        protection = summary.rows.allSatisfy { $0.state == .passed } ? .protected : .notProtected
+        if protection == .protected {
+            statusMessageKey = nil
+        } else if !isEnabled {
+            statusMessageKey = "hint_enable_dns"
+        } else {
+            statusMessageKey = "status_check_failed"
         }
+    }
 
-        let blocked = await Task.detached(priority: .userInitiated) {
-            SystemResolver.isBlockedOnSystem(hostname: canary)
-        }.value
+    private func evaluate(_ id: CheckRowID) async -> Bool {
+        switch id {
+        case .profileInstalled:
+            await loadPreferences()
+            return configurationSaved
+        case .profileEnabled:
+            await loadPreferences()
+            return isEnabled
+        case .resolverReachable:
+            let result = await doh.resolve(dohURL: resolver.dohURL, hostname: SystemResolver.controlHost)
+            return result.error == nil && result.kind == .allow && !result.addresses.isEmpty
+        case .testDomainBlocked:
+            guard isEnabled else { return false }
+            var canary: String?
+            for host in resolver.canaries {
+                let result = await doh.resolveWithConfirmation(dohURL: resolver.dohURL, hostname: host)
+                if result.error == nil && result.blocked {
+                    canary = host
+                    break
+                }
+            }
+            guard let canary else { return false }
+            let safe = await SystemResolver.lookup(SystemResolver.controlHost)
+            guard case .addresses = safe else { return false }
+            let lookup = await SystemResolver.lookup(canary)
+            return ProtectionCheck.systemBlocks(lookup: lookup) == true
+        case .safeDomainResolves:
+            if case .addresses(let addresses) = await SystemResolver.lookup(SystemResolver.controlHost) {
+                return !addresses.isEmpty
+            }
+            return false
+        }
+    }
 
-        switch blocked {
-        case .some(true):
-            protection = .protected
-            hint = .none
-        case .some(false):
-            protection = .notProtected
-            hint = .none
-        case .none:
-            protection = .notProtected
-            hint = .noConnection
+    private func setRow(_ id: CheckRowID, _ state: CheckRowState) {
+        if let index = check.rows.firstIndex(where: { $0.id == id }) {
+            check.rows[index].state = state
         }
     }
 
@@ -160,5 +242,34 @@ final class DNSSettingsController: ObservableObject {
                 }
             }
         }
+    }
+
+    private func applyScreenshotScreen() {
+        let args = ProcessInfo.processInfo.arguments
+        guard let index = args.firstIndex(of: "-ScreenshotScreen"), args.indices.contains(index + 1) else {
+            return
+        }
+        switch args[index + 1] {
+        case "protected":
+            protection = .protected
+            isEnabled = true
+            configurationSaved = true
+            statusMessageKey = nil
+            screen = .home
+        case "providers":
+            screen = .providers
+        case "install":
+            configurationSaved = true
+            screen = .install
+            statusMessageKey = "hint_enable_dns"
+        default:
+            protection = .notProtected
+            statusMessageKey = "risk_line"
+            screen = .home
+        }
+    }
+
+    var screenshotLocksState: Bool {
+        ProcessInfo.processInfo.arguments.contains("-ScreenshotScreen")
     }
 }

@@ -1,10 +1,16 @@
 import Foundation
 import Darwin
 
+enum SystemLookup: Equatable {
+    case addresses([String])
+    case missing
+    case timedOut
+}
+
 enum SystemResolver {
     static let controlHost = "example.com"
 
-    static func addresses(for hostname: String) -> [String]? {
+    static func lookup(_ hostname: String) -> (status: Int32, addresses: [String]) {
         var hints = addrinfo(
             ai_flags: AI_ADDRCONFIG,
             ai_family: AF_INET,
@@ -23,7 +29,7 @@ enum SystemResolver {
             }
         }
         guard status == 0, let first = result else {
-            return nil
+            return (status, [])
         }
 
         var addresses: [String] = []
@@ -37,7 +43,39 @@ enum SystemResolver {
             }
             pointer = current.pointee.ai_next
         }
-        return addresses
+        return (status, addresses)
+    }
+
+    static func lookup(_ hostname: String, timeout: TimeInterval = 4) async -> SystemLookup {
+        await withCheckedContinuation { continuation in
+            let lock = NSLock()
+            var finished = false
+            DispatchQueue.global(qos: .userInitiated).async {
+                let result = lookup(hostname)
+                lock.lock()
+                defer { lock.unlock() }
+                guard !finished else { return }
+                finished = true
+                if result.status == 0, !result.addresses.isEmpty {
+                    continuation.resume(returning: .addresses(result.addresses))
+                } else {
+                    continuation.resume(returning: .missing)
+                }
+            }
+            DispatchQueue.global().asyncAfter(deadline: .now() + timeout) {
+                lock.lock()
+                defer { lock.unlock() }
+                guard !finished else { return }
+                finished = true
+                continuation.resume(returning: .timedOut)
+            }
+        }
+    }
+
+    static func addresses(for hostname: String) -> [String]? {
+        let result = lookup(hostname)
+        guard result.status == 0, !result.addresses.isEmpty else { return nil }
+        return result.addresses
     }
 
     static func isBlockedOnSystem(hostname: String) -> Bool? {
