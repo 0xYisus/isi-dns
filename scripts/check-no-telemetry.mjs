@@ -34,6 +34,7 @@ const DOCUMENTED = {
   "isidns.p3n4.com": "privacy policy link",
   "jesus.p3n4.com": "author site, opened only when the user clicks the name on the homepage. The extension does not contact it.",
   "github.com": "source code link",
+  "www.instagram.com": "public website Instagram link, opened only when the visitor clicks",
 };
 
 const FORBIDDEN = [

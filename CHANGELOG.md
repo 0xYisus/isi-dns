@@ -6,6 +6,7 @@ All notable changes to ISI DNS are listed here. Format based on [Keep a Changelo
 
 ### Changed
 - CI and `npm run check` stay offline. Live resolver probes run only when `LIVE_CANARIES=1`.
+- Public site: Instagram videos link, and a localized App Store coming soon banner.
 
 ## [1.6.2] 2026-12-27
 
