@@ -31,6 +31,20 @@ struct ContentView: View {
         .sheet(isPresented: $controller.showCheck) {
             CheckSheetView(controller: controller)
         }
+        .sheet(isPresented: $controller.showMenu) {
+            MenuSheetView(controller: controller)
+        }
+        .sheet(isPresented: $controller.showLinkCheck) {
+            LinkCheckView(controller: controller)
+        }
+        .fullScreenCover(isPresented: $controller.showOnboarding) {
+            OnboardingView {
+                controller.finishOnboarding()
+            }
+        }
+        .onAppear {
+            controller.presentOnboardingIfNeeded()
+        }
     }
 
     private var home: some View {
@@ -90,6 +104,14 @@ struct ContentView: View {
                 .font(.system(size: 18, weight: .bold))
                 .tracking(0.7)
                 .foregroundStyle(BrandTheme.text(colorScheme))
+            Spacer()
+            Button {
+                controller.showMenu = true
+            } label: {
+                Text(String(localized: "menu_title"))
+                    .font(.system(size: 13, weight: .medium, design: .monospaced))
+                    .foregroundStyle(BrandTheme.cyan)
+            }
         }
         .padding(.top, 28)
     }
@@ -175,40 +197,40 @@ struct ProviderPickerView: View {
                 .padding(.bottom, 18)
 
             ScrollView {
-                VStack(spacing: 10) {
-                    ForEach(ResolverCatalog.all) { resolver in
-                        Button {
-                            controller.choose(resolver)
-                        } label: {
-                            HStack(alignment: .top, spacing: 12) {
+                VStack(alignment: .leading, spacing: 16) {
+                    ForEach(ResolverCatalog.grouped(), id: \.0) { group, resolvers in
+                        Text(String(localized: String.LocalizationValue(group.titleKey)))
+                            .font(.system(size: 12, weight: .bold, design: .monospaced))
+                            .tracking(1.1)
+                            .foregroundStyle(BrandTheme.cyan)
+                        ForEach(resolvers) { resolver in
+                            Button {
+                                controller.choose(resolver)
+                            } label: {
                                 VStack(alignment: .leading, spacing: 4) {
-                                    HStack(spacing: 8) {
-                                        Text(LocalizedStringKey(resolver.nameKey))
-                                            .font(.system(size: 17, weight: .bold))
-                                            .foregroundStyle(BrandTheme.text(colorScheme))
-                                        if resolver.id == ResolverCatalog.defaultID {
-                                            Text(String(localized: "providers_recommended"))
-                                                .font(.system(size: 11, weight: .bold, design: .monospaced))
-                                                .foregroundStyle(BrandTheme.cyanInk)
-                                                .padding(.horizontal, 6)
-                                                .padding(.vertical, 3)
-                                                .background(BrandTheme.cyan)
-                                        }
-                                    }
+                                    Text(LocalizedStringKey(resolver.nameKey))
+                                        .font(.system(size: 17, weight: .bold))
+                                        .foregroundStyle(BrandTheme.text(colorScheme))
                                     Text(LocalizedStringKey(resolver.benefitKey))
                                         .font(.system(size: 14))
                                         .foregroundStyle(BrandTheme.muted(colorScheme))
                                         .multilineTextAlignment(.leading)
+                                    if let warning = resolver.warningKey {
+                                        Text(LocalizedStringKey(warning))
+                                            .font(.system(size: 13))
+                                            .foregroundStyle(BrandTheme.coral)
+                                            .multilineTextAlignment(.leading)
+                                    }
                                 }
-                                Spacer()
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .padding(14)
+                                .overlay(
+                                    Rectangle()
+                                        .stroke(resolver.id == controller.resolver.id ? BrandTheme.cyan : BrandTheme.line, lineWidth: 1)
+                                )
                             }
-                            .padding(14)
-                            .overlay(
-                                Rectangle()
-                                    .stroke(resolver.id == controller.resolver.id ? BrandTheme.cyan : BrandTheme.line, lineWidth: 1)
-                            )
+                            .buttonStyle(.plain)
                         }
-                        .buttonStyle(.plain)
                     }
                 }
             }
@@ -244,6 +266,13 @@ struct InstallGuideView: View {
             step(number: "1", text: String(localized: "install_step_1"), done: controller.configurationSaved)
             step(number: "2", text: String(localized: "install_step_2"), done: controller.isEnabled)
             step(number: "3", text: String(localized: "install_step_3"), done: controller.isEnabled)
+
+            if let warning = controller.resolver.warningKey {
+                Text(LocalizedStringKey(warning))
+                    .font(.system(size: 14))
+                    .foregroundStyle(BrandTheme.coral)
+                    .padding(.top, 8)
+            }
 
             if let key = controller.statusMessageKey, !controller.isEnabled {
                 Text(String(localized: String.LocalizationValue(key)))
@@ -309,7 +338,7 @@ struct CheckSheetView: View {
             ForEach(controller.check.rows) { row in
                 HStack(spacing: 12) {
                     statusMark(row.state)
-                    Text(String(localized: String.LocalizationValue(row.id.titleKey)))
+                    Text(rowTitle(row))
                         .font(.system(size: 16))
                         .foregroundStyle(BrandTheme.text(colorScheme))
                     Spacer()
@@ -382,6 +411,18 @@ struct CheckSheetView: View {
                 .font(.system(size: 13, weight: .bold, design: .monospaced))
                 .foregroundStyle(BrandTheme.coral)
                 .frame(width: 28)
+        case .notApplicable:
+            Text("NA")
+                .font(.system(size: 11, weight: .bold, design: .monospaced))
+                .foregroundStyle(BrandTheme.muted(colorScheme))
+                .frame(width: 28)
         }
+    }
+
+    private func rowTitle(_ row: CheckRow) -> String {
+        if row.id == .testDomainBlocked && !controller.resolver.filtering {
+            return String(localized: "check_row_no_filter")
+        }
+        return String(localized: String.LocalizationValue(row.id.titleKey))
     }
 }

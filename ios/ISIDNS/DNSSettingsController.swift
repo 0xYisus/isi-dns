@@ -23,6 +23,9 @@ final class DNSSettingsController: ObservableObject {
     @Published var isEnabled = false
     @Published var screen: AppScreen = .home
     @Published var showCheck = false
+    @Published var showMenu = false
+    @Published var showOnboarding = false
+    @Published var showLinkCheck = false
     @Published var check = CheckSummary.pending()
     @Published var statusMessageKey: String?
 
@@ -47,6 +50,18 @@ final class DNSSettingsController: ObservableObject {
             protection = .notProtected
             statusMessageKey = configurationSaved ? "hint_enable_dns" : "risk_line"
         }
+    }
+
+    func presentOnboardingIfNeeded() {
+        if screenshotLocksState { return }
+        if !UserDefaults.standard.bool(forKey: "hasSeenOnboarding") {
+            showOnboarding = true
+        }
+    }
+
+    func finishOnboarding() {
+        UserDefaults.standard.set(true, forKey: "hasSeenOnboarding")
+        showOnboarding = false
     }
 
     func openProviders() {
@@ -126,8 +141,8 @@ final class DNSSettingsController: ObservableObject {
         for id in CheckRowID.allCases {
             if Task.isCancelled { return }
             setRow(id, .running)
-            let passed = await evaluate(id)
-            setRow(id, passed ? .passed : .failed)
+            let state = await evaluate(id)
+            setRow(id, state)
             try? await Task.sleep(nanoseconds: 280_000_000)
         }
         check.finished = true
@@ -144,11 +159,11 @@ final class DNSSettingsController: ObservableObject {
         defer { isBusy = false }
         var summary = CheckSummary.pending()
         for id in CheckRowID.allCases {
-            let passed = await evaluate(id)
+            let state = await evaluate(id)
             if let index = summary.rows.firstIndex(where: { $0.id == id }) {
-                summary.rows[index].state = passed ? .passed : .failed
+                summary.rows[index].state = state
             }
-            if !passed { break }
+            if state == .failed { break }
         }
         summary.finished = true
         let remaining = CheckRowID.allCases.filter { id in
@@ -159,7 +174,7 @@ final class DNSSettingsController: ObservableObject {
                 summary.rows[index].state = .failed
             }
         }
-        protection = summary.rows.allSatisfy { $0.state == .passed } ? .protected : .notProtected
+        protection = summary.rows.allSatisfy { $0.state == .passed || $0.state == .notApplicable } ? .protected : .notProtected
         if protection == .protected {
             statusMessageKey = nil
         } else if !isEnabled {
@@ -169,19 +184,21 @@ final class DNSSettingsController: ObservableObject {
         }
     }
 
-    private func evaluate(_ id: CheckRowID) async -> Bool {
+    private func evaluate(_ id: CheckRowID) async -> CheckRowState {
         switch id {
         case .profileInstalled:
             await loadPreferences()
-            return configurationSaved
+            return configurationSaved ? .passed : .failed
         case .profileEnabled:
             await loadPreferences()
-            return isEnabled
+            return isEnabled ? .passed : .failed
         case .resolverReachable:
             let result = await doh.resolve(dohURL: resolver.dohURL, hostname: SystemResolver.controlHost)
-            return result.error == nil && result.kind == .allow && !result.addresses.isEmpty
+            let ok = result.error == nil && result.kind == .allow && !result.addresses.isEmpty
+            return ok ? .passed : .failed
         case .testDomainBlocked:
-            guard isEnabled else { return false }
+            guard resolver.filtering else { return .notApplicable }
+            guard isEnabled else { return .failed }
             var canary: String?
             for host in resolver.canaries {
                 let result = await doh.resolveWithConfirmation(dohURL: resolver.dohURL, hostname: host)
@@ -190,16 +207,16 @@ final class DNSSettingsController: ObservableObject {
                     break
                 }
             }
-            guard let canary else { return false }
+            guard let canary else { return .failed }
             let safe = await SystemResolver.lookup(SystemResolver.controlHost)
-            guard case .addresses = safe else { return false }
+            guard case .addresses = safe else { return .failed }
             let lookup = await SystemResolver.lookup(canary)
-            return ProtectionCheck.systemBlocks(lookup: lookup) == true
+            return ProtectionCheck.systemBlocks(lookup: lookup) == true ? .passed : .failed
         case .safeDomainResolves:
             if case .addresses(let addresses) = await SystemResolver.lookup(SystemResolver.controlHost) {
-                return !addresses.isEmpty
+                return addresses.isEmpty ? .failed : .passed
             }
-            return false
+            return .failed
         }
     }
 
@@ -258,6 +275,15 @@ final class DNSSettingsController: ObservableObject {
             screen = .home
         case "providers":
             screen = .providers
+        case "menu":
+            screen = .home
+            showMenu = true
+        case "onboarding":
+            screen = .home
+            showOnboarding = true
+        case "check":
+            screen = .home
+            startCheck()
         case "install":
             configurationSaved = true
             screen = .install

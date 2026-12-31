@@ -13,7 +13,7 @@ enum SystemResolver {
     static func lookup(_ hostname: String) -> (status: Int32, addresses: [String]) {
         var hints = addrinfo(
             ai_flags: AI_ADDRCONFIG,
-            ai_family: AF_INET,
+            ai_family: AF_UNSPEC,
             ai_socktype: SOCK_STREAM,
             ai_protocol: IPPROTO_TCP,
             ai_addrlen: 0,
@@ -35,11 +35,18 @@ enum SystemResolver {
         var addresses: [String] = []
         var pointer: UnsafeMutablePointer<addrinfo>? = first
         while let current = pointer {
-            if current.pointee.ai_family == AF_INET, let addr = current.pointee.ai_addr {
-                var sockaddr = addr.withMemoryRebound(to: sockaddr_in.self, capacity: 1) { $0.pointee }
-                var buffer = [CChar](repeating: 0, count: Int(INET_ADDRSTRLEN))
-                inet_ntop(AF_INET, &sockaddr.sin_addr, &buffer, socklen_t(INET_ADDRSTRLEN))
-                addresses.append(String(cString: buffer))
+            if let addr = current.pointee.ai_addr {
+                if current.pointee.ai_family == AF_INET {
+                    var sockaddr = addr.withMemoryRebound(to: sockaddr_in.self, capacity: 1) { $0.pointee }
+                    var buffer = [CChar](repeating: 0, count: Int(INET_ADDRSTRLEN))
+                    inet_ntop(AF_INET, &sockaddr.sin_addr, &buffer, socklen_t(INET_ADDRSTRLEN))
+                    addresses.append(String(cString: buffer))
+                } else if current.pointee.ai_family == AF_INET6 {
+                    var sockaddr = addr.withMemoryRebound(to: sockaddr_in6.self, capacity: 1) { $0.pointee }
+                    var buffer = [CChar](repeating: 0, count: Int(INET6_ADDRSTRLEN))
+                    inet_ntop(AF_INET6, &sockaddr.sin6_addr, &buffer, socklen_t(INET6_ADDRSTRLEN))
+                    addresses.append(String(cString: buffer))
+                }
             }
             pointer = current.pointee.ai_next
         }

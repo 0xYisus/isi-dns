@@ -25,6 +25,7 @@ enum CheckRowState: Equatable {
     case running
     case passed
     case failed
+    case notApplicable
 }
 
 struct CheckRow: Equatable, Identifiable {
@@ -43,7 +44,7 @@ struct CheckSummary: Equatable {
     var finished: Bool
 
     var allPassed: Bool {
-        finished && rows.allSatisfy { $0.state == .passed }
+        finished && rows.allSatisfy { $0.state == .passed || $0.state == .notApplicable }
     }
 
     var firstFailure: CheckRowID? {
@@ -95,7 +96,9 @@ enum ProtectionCheck {
             return true
         case .addresses(let addresses):
             if addresses.isEmpty { return true }
-            return addresses.allSatisfy { DNSMessage.isSinkhole($0) }
+            let usable = addresses.filter { !$0.hasPrefix("::ffff:") }
+            let sample = usable.isEmpty ? addresses : usable
+            return sample.allSatisfy { DNSMessage.isSinkhole($0) }
         }
     }
 }

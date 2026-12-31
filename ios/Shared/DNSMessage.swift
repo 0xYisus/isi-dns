@@ -37,6 +37,9 @@ enum DNSMessage {
         "51.15.69.11",
         "75.2.110.227",
         "99.83.178.7",
+        // CIRA Canadian Shield block landing addresses observed December 2026.
+        "75.2.78.236",
+        "99.83.179.4",
     ]
 
     static func buildQuery(hostname: String, id: UInt16 = 0x1a1d) throws -> Data {

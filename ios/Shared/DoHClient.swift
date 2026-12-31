@@ -21,7 +21,7 @@ final class DoHClient {
         self.session = session
     }
 
-    func resolve(dohURL: URL, hostname: String, timeout: TimeInterval = 3.5) async -> DoHResult {
+    func resolve(dohURL: URL, hostname: String, timeout: TimeInterval = 8) async -> DoHResult {
         do {
             let query = try DNSMessage.buildQuery(hostname: hostname)
             var response = try await post(dohURL: dohURL, query: query, timeout: timeout)
@@ -45,7 +45,7 @@ final class DoHClient {
     }
 
     /// NXDOMAIN alone is not treated as a block. Confirm against an unfiltered resolver.
-    func resolveWithConfirmation(dohURL: URL, hostname: String, timeout: TimeInterval = 3.5) async -> DoHResult {
+    func resolveWithConfirmation(dohURL: URL, hostname: String, timeout: TimeInterval = 8) async -> DoHResult {
         let primary = await resolve(dohURL: dohURL, hostname: hostname, timeout: timeout)
         if primary.error != nil { return primary }
         if primary.kind == .sinkhole {
@@ -58,11 +58,23 @@ final class DoHClient {
             return primary
         }
 
-        let reference = await resolve(dohURL: ResolverCatalog.referenceDoH, hostname: hostname, timeout: timeout)
-        if reference.error != nil || reference.kind == .nxdomain || reference.kind == .error {
+        guard let reference = await firstWorkingReference(hostname: hostname, timeout: timeout) else {
+            return DoHResult(blocked: false, kind: .error, error: "reference", addresses: [])
+        }
+        if reference.kind != .allow {
             return DoHResult(blocked: false, kind: .nxdomain, error: nil, addresses: [])
         }
         return DoHResult(blocked: true, kind: .nxdomain, error: nil, addresses: primary.addresses)
+    }
+
+    private func firstWorkingReference(hostname: String, timeout: TimeInterval) async -> DoHResult? {
+        for url in ResolverCatalog.referenceDoHs {
+            let reference = await resolve(dohURL: url, hostname: hostname, timeout: timeout)
+            if reference.error == nil && reference.kind != .error {
+                return reference
+            }
+        }
+        return nil
     }
 
     func checkLink(hostname: String, resolver: DNSResolver) async -> LinkVerdict {
