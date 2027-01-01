@@ -1,0 +1,14 @@
+ISI DNS uses NEDNSSettingsManager to install an encrypted DNS configuration (DNS over HTTPS). It does not create a VPN tunnel.
+
+No login is required. There is no demo account.
+
+To review:
+1. Open ISI DNS. The default provider is Quad9. Tap Install, or choose another provider first.
+2. Open Settings, General, VPN and Device Management, DNS, and select ISI DNS. iOS requires this one manual step. The app cannot select the profile for you.
+3. Return to ISI DNS and tap Verify my protection. The check lists the profile, the resolver, a known blocked test name, and a safe name.
+4. After that first selection, the Home Screen widget can turn protection off and on. The toggle runs in the app and updates the same DNS profile. It does not remove the profile.
+5. Allow iCloud Private Relay is in the menu and is off by default. When it is on, lookups for mask.icloud.com and mask-h2.icloud.com stay outside the filter so Private Relay can start. Safari lookups then go through Apple.
+
+Check a link sends only the hostname to the chosen resolver over DNS over HTTPS. If that resolver returns that the name does not exist, the app asks DNS.SB, then Google DNS, to tell a block from a missing name.
+
+Contact: jesus@p3n4.com

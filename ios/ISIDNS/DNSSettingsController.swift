@@ -56,7 +56,9 @@ final class DNSSettingsController: ObservableObject {
 
     init() {
         resolver = ResolverCatalog.selected()
+        #if DEBUG
         applyScreenshotScreen()
+        #endif
     }
 
     var controls: ProtectionControls {
@@ -469,6 +471,7 @@ final class DNSSettingsController: ObservableObject {
         }
     }
 
+    #if DEBUG
     private func applyScreenshotScreen() {
         let args = ProcessInfo.processInfo.arguments
         guard let index = args.firstIndex(of: "-ScreenshotScreen"), args.indices.contains(index + 1) else {
@@ -504,6 +507,20 @@ final class DNSSettingsController: ObservableObject {
         case "check":
             screen = .home
             startCheck()
+        case "checkPassed":
+            protection = .protected
+            isEnabled = true
+            settingsEnabled = true
+            configurationSaved = true
+            statusMessageKey = nil
+            screen = .home
+            var summary = CheckSummary.pending()
+            for index in summary.rows.indices {
+                summary.rows[index].state = .passed
+            }
+            summary.finished = true
+            check = summary
+            showCheck = true
         case "install":
             configurationSaved = true
             screen = .install
@@ -521,9 +538,17 @@ final class DNSSettingsController: ObservableObject {
             statusMessageKey = "risk_line"
             screen = .home
         }
+        if protection == .protected {
+            publishWidgetStatus()
+        }
     }
+    #endif
 
     var screenshotLocksState: Bool {
+        #if DEBUG
         ProcessInfo.processInfo.arguments.contains("-ScreenshotScreen")
+        #else
+        false
+        #endif
     }
 }

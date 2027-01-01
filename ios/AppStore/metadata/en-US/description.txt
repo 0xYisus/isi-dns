@@ -1,0 +1,27 @@
+I built ISI DNS.
+
+I spent years in security work, including at Spain's CNI. I wanted a private DNS app for iPhone that stays simple: no account, no telemetry, and a check that tells you whether protection is actually on.
+
+ISI DNS installs an encrypted DNS configuration on your iPhone. After you turn it on, Safari, Mail, Messages, and other apps use the resolver you chose, on Wi-Fi and on cellular.
+
+What you get
+Free. No account. No ads. No analytics.
+21 encrypted DNS providers, grouped for security, family filtering, ads, and privacy.
+Quad9 is the default, because it blocks malware and phishing.
+Verify my protection tests the profile, the resolver, a known blocked name, and a safe name.
+Check a link, on the main screen, shows whether your chosen resolver blocks a hostname.
+The Share sheet can run the same check on a link you receive.
+Home Screen and Lock Screen widgets show the status, with a toggle.
+A Live Activity guide walks through the one Settings step iOS requires.
+Allow iCloud Private Relay is optional and off by default.
+
+How it works
+iOS asks you once to select ISI DNS in Settings, General, VPN and Device Management, DNS. After that, changing provider or turning protection off and on updates the same profile.
+
+Your DNS lookups go to the provider you chose. That provider's privacy policy applies to those lookups. ISI DNS does not receive them.
+
+Limits
+A VPN can replace DNS while it is connected. Apps that use hardcoded addresses skip DNS. DNS filtering blocks whole names. It is not an antivirus and not a parental lock.
+
+Support: https://isidns.p3n4.com
+Privacy: https://isidns.p3n4.com/privacy/

@@ -1,8 +1,8 @@
 # ISI DNS for iOS: privacy
 
-Last updated: 30 December 2026
+Last updated: 1 January 2027
 
-ISI DNS for iPhone is a standalone app. It installs an encrypted DNS configuration on the device and can check a link you share with it. This note covers the iOS app only.
+ISI DNS for iPhone installs an encrypted DNS configuration on the device. It can also check a link you paste or share. This note covers the iOS app, the Share Extension, and the widget.
 
 ## What we do not do
 
@@ -11,21 +11,19 @@ ISI DNS for iPhone is a standalone app. It installs an encrypted DNS configurati
 - No data sold or shared with the developer
 - No collection of browsing history by the developer
 
-The App Privacy manifest (`PrivacyInfo.xcprivacy`) declares no collected data types and no tracking.
+The privacy manifests declare no collected data types and no tracking.
 
 ## What stays on the device
 
-The selected resolver is stored in an App Group so the Share Extension can use the same choice. That value stays on the phone.
+The App Group `group.com.p3n4.isidns` stores the selected resolver, the widget snapshot, and the Private Relay setting. The first launch flag stays in the app defaults. None of this is uploaded.
 
 ## Network requests
 
-The app talks only to DNS resolvers, and only for these jobs:
+The developer does not receive these requests.
 
-1. **Turn on.** iOS sends later DNS lookups to the resolver you chose, over DNS over HTTPS. The resolver sees the domain names the phone looks up, under that resolver's own privacy policy.
-2. **Check.** The app asks the chosen resolver, and if needed the unfiltered resolver DNS.SB, about fixed test names such as `malware.wicar.org` and `example.com`. Those names are not about you.
-3. **Share a link.** The Share Extension sends the hostname of the link you shared to the chosen filtering resolver and, when needed, to DNS.SB to tell a missing name from a block.
-
-The developer does not receive those queries.
+1. **Protection.** After you select ISI DNS in Settings, iOS sends DNS lookups to the resolver you chose, over DNS over HTTPS. That resolver sees the domain names and the phone IP address, under its own privacy policy.
+2. **Verify.** The app asks the chosen resolver about `example.com` and that provider's fixed test names. If the resolver says a test name does not exist, the app asks DNS.SB, then Google DNS, to tell a block from a missing name. It then asks the system resolver for the same names.
+3. **Check a link and Share.** The app extracts the hostname on the device and does not open the page. It asks the chosen resolver about that hostname. If the answer is that the name does not exist, it asks DNS.SB, then Google DNS, whether the name exists.
 
 ## Children
 

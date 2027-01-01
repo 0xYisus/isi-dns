@@ -13,7 +13,7 @@ These values are already set in the project:
 - Team ID: `VYBUGG5A9M` (individual team Jesus Pena Garcia)
 - Signing: Automatic
 - Version: `1.0`
-- Build: `11`
+- Build: `12`
 - App bundle ID: `com.p3n4.isidns` (Network Extensions, App Groups)
 - Share Extension bundle ID: `com.p3n4.isidns.share` (App Groups)
 - Widget Extension bundle ID: `com.p3n4.isidns.widget` (App Groups, DNS Settings)
@@ -72,7 +72,7 @@ xcodebuild -project ios/ISIDNS.xcodeproj -scheme ISIDNS \
   test
 ```
 
-Suggested App Store subtitle: DNS Changer, Private DNS & Phishing Blocker
+App Store drafts, including the subtitle, description, review notes, and iPhone 6.9 inch screenshots, are in `ios/AppStore/`. The app is iPhone only.
 
 ## Archive and upload with Xcode
 
