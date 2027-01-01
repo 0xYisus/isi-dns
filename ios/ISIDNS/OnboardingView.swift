@@ -14,6 +14,10 @@ struct OnboardingView: View {
                 Button(String(localized: "onboarding_skip")) { onDone() }
                     .font(.system(size: 15, weight: .medium))
                     .foregroundStyle(BrandTheme.cyan)
+                    .padding(.horizontal, 8)
+                    .padding(.vertical, 8)
+                    .contentShape(Rectangle())
+                    .buttonStyle(BrandPressStyle())
             }
             .padding(.horizontal, 28)
             .padding(.top, 20)

@@ -7,6 +7,7 @@
 "action_protect" = "Protect this iPhone";
 "action_finish_setup" = "Finish setup";
 "action_check" = "Check";
+"action_verify" = "Verify my protection";
 "action_checking" = "Checking";
 "action_install" = "Install";
 "action_open_settings" = "Open Settings";

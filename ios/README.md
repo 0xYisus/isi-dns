@@ -13,7 +13,7 @@ These values are already set in the project:
 - Team ID: `VYBUGG5A9M` (individual team Jesus Pena Garcia)
 - Signing: Automatic
 - Version: `1.0`
-- Build: `5`
+- Build: `6`
 - App bundle ID: `com.p3n4.isidns` (Network Extensions, App Groups)
 - Share Extension bundle ID: `com.p3n4.isidns.share` (App Groups)
 - App Group: `group.com.p3n4.isidns`

@@ -17,6 +17,10 @@ struct MenuSheetView: View {
                 Button(String(localized: "action_close")) { dismiss() }
                     .font(.system(size: 15, weight: .medium))
                     .foregroundStyle(BrandTheme.cyan)
+                    .padding(.horizontal, 8)
+                    .padding(.vertical, 8)
+                    .contentShape(Rectangle())
+                    .buttonStyle(BrandPressStyle())
             }
             .padding(.top, 24)
             .padding(.bottom, 18)
@@ -81,7 +85,7 @@ struct MenuSheetView: View {
                     .frame(height: 1)
             }
         }
-        .buttonStyle(.plain)
+        .buttonStyle(BrandPressStyle())
     }
 
     private var versionText: String {

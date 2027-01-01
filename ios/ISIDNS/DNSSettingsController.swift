@@ -52,7 +52,12 @@ final class DNSSettingsController: ObservableObject {
     }
 
     var primaryActionIsCheck: Bool {
-        isEnabled && protection == .protected
+        isEnabled
+    }
+
+    var installedProfileMatchesSelection: Bool {
+        guard let settings = manager.dnsSettings as? NEDNSOverHTTPSSettings else { return false }
+        return settings.serverURL == resolver.dohURL
     }
 
     func refresh() async {
@@ -115,6 +120,7 @@ final class DNSSettingsController: ObservableObject {
     func choose(_ next: DNSResolver) {
         resolver = next
         ResolverCatalog.saveSelection(next)
+        protection = .notProtected
         screen = .install
     }
 
@@ -134,6 +140,11 @@ final class DNSSettingsController: ObservableObject {
         defer { isBusy = false }
         do {
             try await loadPreferencesThrowing()
+            if manager.dnsSettings != nil && !installedProfileMatchesSelection {
+                manager.dnsSettings = nil
+                try await savePreferences()
+                try await loadPreferencesThrowing()
+            }
             let settings = NEDNSOverHTTPSSettings(servers: resolver.servers)
             settings.serverURL = resolver.dohURL
             manager.localizedDescription = "ISI DNS"
@@ -141,6 +152,8 @@ final class DNSSettingsController: ObservableObject {
             manager.onDemandRules = []
             try await savePreferences()
             configurationSaved = true
+            await loadPreferences()
+            try? await Task.sleep(nanoseconds: 400_000_000)
             await loadPreferences()
             if isEnabled {
                 await runSilentStatusCheck()
@@ -232,7 +245,7 @@ final class DNSSettingsController: ObservableObject {
         switch id {
         case .profileInstalled:
             await loadPreferences()
-            return configurationSaved ? .passed : .failed
+            return configurationSaved && installedProfileMatchesSelection ? .passed : .failed
         case .profileEnabled:
             await loadPreferences()
             return isEnabled ? .passed : .failed
@@ -254,8 +267,16 @@ final class DNSSettingsController: ObservableObject {
             guard let canary else { return .failed }
             let safe = await SystemResolver.lookup(SystemResolver.controlHost)
             guard case .addresses = safe else { return .failed }
-            let lookup = await SystemResolver.lookup(canary)
-            return ProtectionCheck.systemBlocks(lookup: lookup) == true ? .passed : .failed
+            for attempt in 0..<4 {
+                let lookup = await SystemResolver.lookup(canary)
+                if ProtectionCheck.systemBlocks(lookup: lookup) == true {
+                    return .passed
+                }
+                if attempt < 3 {
+                    try? await Task.sleep(nanoseconds: 450_000_000)
+                }
+            }
+            return .failed
         case .safeDomainResolves:
             if case .addresses(let addresses) = await SystemResolver.lookup(SystemResolver.controlHost) {
                 return addresses.isEmpty ? .failed : .passed

@@ -100,7 +100,11 @@ struct ContentView: View {
                     .font(.system(size: 13, weight: .medium, design: .monospaced))
                     .tracking(1.2)
                     .foregroundStyle(BrandTheme.cyan)
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 8)
+                    .contentShape(Rectangle())
             }
+            .buttonStyle(BrandPressStyle())
             .padding(.top, 18)
             .padding(.bottom, 32)
         }
@@ -123,9 +127,10 @@ struct ContentView: View {
                     Rectangle().fill(BrandTheme.cyan).frame(width: 18, height: 1.5)
                     Rectangle().fill(BrandTheme.cyan).frame(width: 18, height: 1.5)
                 }
-                .frame(width: 32, height: 32)
+                .frame(width: 44, height: 44)
                 .contentShape(Rectangle())
             }
+            .buttonStyle(BrandPressStyle())
             .accessibilityLabel(String(localized: "menu_title"))
         }
         .padding(.top, 28)
@@ -156,7 +161,7 @@ struct ContentView: View {
             return String(localized: "action_checking")
         }
         if controller.primaryActionIsCheck {
-            return String(localized: "action_check")
+            return String(localized: "action_verify")
         }
         if controller.configurationSaved && !controller.isEnabled {
             return String(localized: "action_finish_setup")
@@ -239,12 +244,13 @@ struct ProviderPickerView: View {
                                 }
                                 .frame(maxWidth: .infinity, alignment: .leading)
                                 .padding(14)
+                                .contentShape(Rectangle())
                                 .overlay(
                                     Rectangle()
                                         .stroke(resolver.id == controller.resolver.id ? BrandTheme.cyan : BrandTheme.line, lineWidth: 1)
                                 )
                             }
-                            .buttonStyle(.plain)
+                            .buttonStyle(BrandPressStyle())
                         }
                     }
                 }
@@ -256,6 +262,9 @@ struct ProviderPickerView: View {
             .font(.system(size: 15, weight: .medium))
             .foregroundStyle(BrandTheme.cyan)
             .padding(.vertical, 18)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .contentShape(Rectangle())
+            .buttonStyle(BrandPressStyle())
         }
         .padding(.horizontal, 28)
     }
@@ -312,6 +321,8 @@ struct InstallGuideView: View {
             .foregroundStyle(BrandTheme.cyan)
             .frame(maxWidth: .infinity)
             .padding(.top, 14)
+            .contentShape(Rectangle())
+            .buttonStyle(BrandPressStyle())
 
             Button(String(localized: "action_back")) {
                 controller.screen = .home
@@ -320,6 +331,9 @@ struct InstallGuideView: View {
             .foregroundStyle(BrandTheme.muted(colorScheme))
             .padding(.top, 12)
             .padding(.bottom, 28)
+            .frame(maxWidth: .infinity)
+            .contentShape(Rectangle())
+            .buttonStyle(BrandPressStyle())
         }
         .padding(.horizontal, 28)
     }
@@ -389,6 +403,8 @@ struct CheckSheetView: View {
             .frame(maxWidth: .infinity)
             .padding(.top, 12)
             .padding(.bottom, 20)
+            .contentShape(Rectangle())
+            .buttonStyle(BrandPressStyle())
         }
         .padding(.horizontal, 28)
         .background(BrandTheme.background(colorScheme))

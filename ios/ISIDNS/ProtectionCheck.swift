@@ -96,9 +96,7 @@ enum ProtectionCheck {
             return true
         case .addresses(let addresses):
             if addresses.isEmpty { return true }
-            let usable = addresses.filter { !$0.hasPrefix("::ffff:") }
-            let sample = usable.isEmpty ? addresses : usable
-            return sample.allSatisfy { DNSMessage.isSinkhole($0) }
+            return addresses.allSatisfy { DNSMessage.isSinkhole($0) }
         }
     }
 }

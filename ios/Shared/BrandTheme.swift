@@ -55,6 +55,13 @@ struct BrandMark: View {
     }
 }
 
+struct BrandPressStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .opacity(configuration.isPressed ? 0.62 : 1)
+    }
+}
+
 struct BrandPrimaryButton: View {
     var title: String
     var enabled: Bool
@@ -68,8 +75,9 @@ struct BrandPrimaryButton: View {
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 14)
                 .background(BrandTheme.cyan)
+                .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(BrandPressStyle())
         .disabled(!enabled)
         .opacity(enabled ? 1 : 0.55)
     }

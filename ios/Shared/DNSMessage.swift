@@ -1,4 +1,5 @@
 import Foundation
+import Darwin
 
 struct DNSAnswer: Equatable {
     var ok: Bool
@@ -18,6 +19,8 @@ enum DNSMessage {
     static let sinkholes: Set<String> = [
         "0.0.0.0",
         "127.0.0.1",
+        "::",
+        "::1",
         "146.112.61.104",
         "146.112.61.105",
         "146.112.61.106",
@@ -35,6 +38,8 @@ enum DNSMessage {
         "94.140.15.35",
         "94.140.15.36",
         "51.15.69.11",
+        // DNS4EU protective block page, IPv6, observed January 2027.
+        "2001:bc8:1640:3ffd:dc00:ff:fe4a:3ec9",
         "75.2.110.227",
         "99.83.178.7",
         // CIRA Canadian Shield block landing addresses observed December 2026.
@@ -92,6 +97,8 @@ enum DNSMessage {
             offset += 10
             if type == 1 && rdlength == 4 && offset + 4 <= bytes.count {
                 addresses.append("\(bytes[offset]).\(bytes[offset + 1]).\(bytes[offset + 2]).\(bytes[offset + 3])")
+            } else if type == 28 && rdlength == 16 && offset + 16 <= bytes.count {
+                addresses.append(formatIPv6(Array(bytes[offset..<(offset + 16)])))
             }
             offset += rdlength
         }
@@ -101,7 +108,7 @@ enum DNSMessage {
 
     static func classify(_ parsed: DNSAnswer) -> DNSKind {
         guard parsed.ok else { return .error }
-        if !parsed.addresses.isEmpty && parsed.addresses.allSatisfy({ sinkholes.contains($0) }) {
+        if !parsed.addresses.isEmpty && parsed.addresses.allSatisfy({ isSinkhole($0) }) {
             return .sinkhole
         }
         if parsed.rcode == 3 || parsed.addresses.isEmpty {
@@ -111,7 +118,42 @@ enum DNSMessage {
     }
 
     static func isSinkhole(_ ip: String) -> Bool {
-        sinkholes.contains(ip)
+        let normalized = normalize(ip)
+        if sinkholes.contains(normalized) {
+            return true
+        }
+        if normalized.hasPrefix("::ffff:") {
+            return isSinkhole(String(normalized.dropFirst(7)))
+        }
+        return false
+    }
+
+    static func normalize(_ ip: String) -> String {
+        var addr4 = in_addr()
+        if ip.withCString({ inet_pton(AF_INET, $0, &addr4) }) == 1 {
+            var buffer = [CChar](repeating: 0, count: Int(INET_ADDRSTRLEN))
+            inet_ntop(AF_INET, &addr4, &buffer, socklen_t(INET_ADDRSTRLEN))
+            return String(cString: buffer)
+        }
+        var addr6 = in6_addr()
+        if ip.withCString({ inet_pton(AF_INET6, $0, &addr6) }) == 1 {
+            var buffer = [CChar](repeating: 0, count: Int(INET6_ADDRSTRLEN))
+            inet_ntop(AF_INET6, &addr6, &buffer, socklen_t(INET6_ADDRSTRLEN))
+            return String(cString: buffer)
+        }
+        return ip.lowercased()
+    }
+
+    private static func formatIPv6(_ bytes: [UInt8]) -> String {
+        var addr = in6_addr()
+        withUnsafeMutableBytes(of: &addr) { dest in
+            for (index, byte) in bytes.enumerated() {
+                dest[index] = byte
+            }
+        }
+        var buffer = [CChar](repeating: 0, count: Int(INET6_ADDRSTRLEN))
+        inet_ntop(AF_INET6, &addr, &buffer, socklen_t(INET6_ADDRSTRLEN))
+        return String(cString: buffer)
     }
 
     private static func skipName(_ bytes: [UInt8], offset: inout Int) -> Bool {

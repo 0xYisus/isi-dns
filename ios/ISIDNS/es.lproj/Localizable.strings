@@ -7,6 +7,7 @@
 "action_protect" = "Proteger este iPhone";
 "action_finish_setup" = "Terminar la configuración";
 "action_check" = "Comprobar";
+"action_verify" = "Verificar mi protección";
 "action_checking" = "Comprobando";
 "action_install" = "Instalar";
 "action_open_settings" = "Abrir Ajustes";

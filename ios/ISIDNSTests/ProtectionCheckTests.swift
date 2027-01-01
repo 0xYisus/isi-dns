@@ -5,7 +5,11 @@ final class ProtectionCheckTests: XCTestCase {
     func testSystemBlocksTreatsMissingAndSinkholeAsBlocked() {
         XCTAssertEqual(ProtectionCheck.systemBlocks(lookup: .missing), true)
         XCTAssertEqual(ProtectionCheck.systemBlocks(lookup: .addresses(["0.0.0.0"])), true)
+        XCTAssertEqual(ProtectionCheck.systemBlocks(lookup: .addresses(["0.0.0.0", "::"])), true)
+        XCTAssertEqual(ProtectionCheck.systemBlocks(lookup: .addresses(["::ffff:146.112.61.108"])), true)
+        XCTAssertEqual(ProtectionCheck.systemBlocks(lookup: .addresses(["2001:bc8:1640:3ffd:dc00:ff:fe4a:3ec9"])), true)
         XCTAssertEqual(ProtectionCheck.systemBlocks(lookup: .addresses(["1.2.3.4"])), false)
+        XCTAssertEqual(ProtectionCheck.systemBlocks(lookup: .addresses(["0.0.0.0", "1.2.3.4"])), false)
         XCTAssertNil(ProtectionCheck.systemBlocks(lookup: .timedOut))
     }
 
