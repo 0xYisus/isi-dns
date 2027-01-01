@@ -13,9 +13,10 @@ These values are already set in the project:
 - Team ID: `VYBUGG5A9M` (individual team Jesus Pena Garcia)
 - Signing: Automatic
 - Version: `1.0`
-- Build: `6`
+- Build: `7`
 - App bundle ID: `com.p3n4.isidns` (Network Extensions, App Groups)
 - Share Extension bundle ID: `com.p3n4.isidns.share` (App Groups)
+- Widget Extension bundle ID: `com.p3n4.isidns.widget` (App Groups, DNS Settings)
 - App Group: `group.com.p3n4.isidns`
 - App Store Connect name: ISI DNS
 - Apple ID: `6854370829`
@@ -74,10 +75,11 @@ Suggested App Store subtitle: DNS Changer, Private DNS & Phishing Blocker
 1. Open `ios/ISIDNS.xcodeproj`.
 2. Select the ISIDNS target, Signing & Capabilities, and confirm team `VYBUGG5A9M`, App Group `group.com.p3n4.isidns`, and DNS Settings.
 3. Select the ISIDNSShare target and confirm the same team and App Group.
-4. Choose Any iOS Device (arm64).
-5. Product > Archive.
-6. In the Organizer, select the archive, Distribute App, App Store Connect, Upload.
-7. In App Store Connect, wait for processing, then add the build to TestFlight for ISI DNS (Apple ID 6854370829).
+4. Select the ISIDNSWidget target and confirm team `VYBUGG5A9M`, App Group `group.com.p3n4.isidns`, and DNS Settings. Automatic signing with `-allowProvisioningUpdates` should create `com.p3n4.isidns.widget`. If Xcode cannot add DNS Settings to that widget App ID, enable Network Extensions and App Groups for it in the developer portal.
+5. Choose Any iOS Device (arm64).
+6. Product > Archive.
+7. In the Organizer, select the archive, Distribute App, App Store Connect, Upload.
+8. In App Store Connect, wait for processing, then add the build to TestFlight for ISI DNS (Apple ID 6854370829).
 
 ## Archive and upload with xcodebuild and an API key
 

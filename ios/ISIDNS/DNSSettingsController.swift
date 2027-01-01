@@ -1,6 +1,7 @@
 import Foundation
 import NetworkExtension
 import UIKit
+import WidgetKit
 
 enum ProtectionState: Equatable {
     case notProtected
@@ -20,6 +21,7 @@ enum MenuFollowUp: Equatable {
     case safari(URL)
     case share
     case contact
+    case widgetGuide
 }
 
 @MainActor
@@ -38,6 +40,8 @@ final class DNSSettingsController: ObservableObject {
     @Published var showLinkCheck = false
     @Published var safariURL: URL?
     @Published var showShare = false
+    @Published var showWidgetGuide = false
+    @Published var widgetInstalled = false
     @Published var menuFollowUp: MenuFollowUp = .none
     @Published var check = CheckSummary.pending()
     @Published var statusMessageKey: String?
@@ -68,6 +72,9 @@ final class DNSSettingsController: ObservableObject {
             protection = .notProtected
             statusMessageKey = configurationSaved ? "hint_enable_dns" : "risk_line"
         }
+        publishWidgetStatus()
+        await refreshWidgetInstallState()
+        await handlePendingWidgetAction()
     }
 
     func presentOnboardingIfNeeded() {
@@ -110,7 +117,19 @@ final class DNSSettingsController: ObservableObject {
             showShare = true
         case .contact:
             UIApplication.shared.open(AppLinks.contact)
+        case .widgetGuide:
+            showWidgetGuide = true
         }
+    }
+
+    func handleIncomingURL(_ url: URL) {
+        guard url.scheme == "isidns" else { return }
+        Task { await handlePendingWidgetAction(forceGuide: url.host == "widget") }
+    }
+
+    func dismissWidgetGuide() {
+        showWidgetGuide = false
+        AppGroup.defaults.set(true, forKey: ProtectionStore.guideDismissedKey)
     }
 
     func openProviders() {
@@ -169,8 +188,68 @@ final class DNSSettingsController: ObservableObject {
     }
 
     func openSettings() {
+        // Public API. It opens this app's page in Settings, not VPN and DNS.
         guard let url = URL(string: UIApplication.openSettingsURLString) else { return }
         UIApplication.shared.open(url)
+    }
+
+    func publishWidgetStatus() {
+        ProtectionStore.save(
+            ProtectionSnapshot(
+                isEnabled: isEnabled,
+                configurationSaved: configurationSaved,
+                checkPassed: protection == .protected && isEnabled,
+                resolverNameKey: resolver.nameKey,
+                updatedAt: Date()
+            )
+        )
+        WidgetReloader.reload()
+    }
+
+    func refreshWidgetInstallState() async {
+        let installed = await withCheckedContinuation { (continuation: CheckedContinuation<Bool, Never>) in
+            WidgetCenter.shared.getCurrentConfigurations { result in
+                switch result {
+                case .success(let widgets):
+                    continuation.resume(returning: widgets.contains { $0.kind == ProtectionStore.widgetKind })
+                case .failure:
+                    continuation.resume(returning: false)
+                }
+            }
+        }
+        widgetInstalled = installed
+    }
+
+    func handlePendingWidgetAction(forceGuide: Bool = false) async {
+        let action = ProtectionStore.pendingAction()
+        if action == .none && !forceGuide { return }
+        ProtectionStore.clearPending()
+        switch action {
+        case .disable:
+            do {
+                try await DNSProfileActions.removeProfile()
+                await loadPreferences()
+                protection = .notProtected
+                statusMessageKey = "risk_line"
+                screen = .home
+            } catch {
+                statusMessageKey = "hint_save_failed"
+            }
+        case .enable:
+            await install()
+            if !isEnabled {
+                screen = .install
+            }
+        case .showGuide, .none:
+            await loadPreferences()
+            if isEnabled {
+                screen = .home
+            } else {
+                screen = .install
+                statusMessageKey = "hint_enable_dns"
+            }
+        }
+        publishWidgetStatus()
     }
 
     func startCheck() {
@@ -209,6 +288,7 @@ final class DNSSettingsController: ObservableObject {
         if check.allPassed {
             screen = .home
         }
+        publishWidgetStatus()
     }
 
     private func runSilentStatusCheck() async {
@@ -239,6 +319,7 @@ final class DNSSettingsController: ObservableObject {
         } else {
             statusMessageKey = "status_check_failed"
         }
+        publishWidgetStatus()
     }
 
     private func evaluate(_ id: CheckRowID) async -> CheckRowState {
@@ -362,6 +443,9 @@ final class DNSSettingsController: ObservableObject {
             configurationSaved = true
             screen = .install
             statusMessageKey = "hint_enable_dns"
+        case "widgetGuide":
+            screen = .home
+            showWidgetGuide = true
         default:
             protection = .notProtected
             statusMessageKey = "risk_line"

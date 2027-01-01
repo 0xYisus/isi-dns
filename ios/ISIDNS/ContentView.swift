@@ -55,6 +55,14 @@ struct ContentView: View {
         .onAppear {
             controller.presentOnboardingIfNeeded()
         }
+        .onOpenURL { url in
+            controller.handleIncomingURL(url)
+        }
+        .sheet(isPresented: $controller.showWidgetGuide) {
+            WidgetGuideView {
+                controller.dismissWidgetGuide()
+            }
+        }
     }
 
     private var home: some View {
@@ -84,6 +92,28 @@ struct ContentView: View {
                 .padding(.horizontal, 8)
 
             Spacer()
+
+            if !controller.widgetInstalled && !AppGroup.defaults.bool(forKey: ProtectionStore.guideDismissedKey) {
+                Button {
+                    controller.showWidgetGuide = true
+                } label: {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(String(localized: "widget_card_title"))
+                            .font(.system(size: 14, weight: .bold))
+                            .foregroundStyle(BrandTheme.text(colorScheme))
+                        Text(String(localized: "widget_card_body"))
+                            .font(.system(size: 13))
+                            .foregroundStyle(BrandTheme.muted(colorScheme))
+                            .multilineTextAlignment(.leading)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(12)
+                    .contentShape(Rectangle())
+                    .overlay(Rectangle().stroke(BrandTheme.line, lineWidth: 1))
+                }
+                .buttonStyle(BrandPressStyle())
+                .padding(.bottom, 14)
+            }
 
             BrandPrimaryButton(title: buttonTitle, enabled: !controller.isBusy && !controller.isChecking) {
                 if controller.primaryActionIsCheck {
@@ -291,6 +321,15 @@ struct InstallGuideView: View {
             step(number: "2", text: String(localized: "install_step_2"), done: controller.isEnabled)
             step(number: "3", text: String(localized: "install_step_3"), done: controller.isEnabled)
 
+            SettingsPathGuide()
+                .padding(.top, 4)
+                .padding(.bottom, 8)
+
+            Text(String(localized: "settings_open_note"))
+                .font(.system(size: 14))
+                .foregroundStyle(BrandTheme.muted(colorScheme))
+                .padding(.bottom, 8)
+
             if let warning = controller.resolver.warningKey {
                 Text(LocalizedStringKey(warning))
                     .font(.system(size: 14))
@@ -455,5 +494,96 @@ struct CheckSheetView: View {
             return String(localized: "check_row_no_filter")
         }
         return String(localized: String.LocalizationValue(row.id.titleKey))
+    }
+}
+
+struct SettingsPathGuide: View {
+    @Environment(\.colorScheme) private var colorScheme
+
+    private var steps: [String] {
+        [
+            String(localized: "settings_path_1"),
+            String(localized: "settings_path_2"),
+            String(localized: "settings_path_3"),
+            String(localized: "settings_path_4"),
+            String(localized: "settings_path_5"),
+        ]
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text(String(localized: "settings_path_title"))
+                .font(.system(size: 12, weight: .bold, design: .monospaced))
+                .tracking(1.1)
+                .foregroundStyle(BrandTheme.cyan)
+            ForEach(Array(steps.enumerated()), id: \.offset) { index, step in
+                HStack(spacing: 10) {
+                    Text("\(index + 1)")
+                        .font(.system(size: 12, weight: .bold, design: .monospaced))
+                        .foregroundStyle(BrandTheme.cyan)
+                        .frame(width: 18, alignment: .leading)
+                    Text(step)
+                        .font(.system(size: 15, weight: index == steps.count - 1 ? .bold : .regular))
+                        .foregroundStyle(BrandTheme.text(colorScheme))
+                }
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(12)
+        .overlay(Rectangle().stroke(BrandTheme.line, lineWidth: 1))
+    }
+}
+
+struct WidgetGuideView: View {
+    var onDone: () -> Void
+    @Environment(\.colorScheme) private var colorScheme
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Text(String(localized: "widget_guide_title"))
+                .font(.system(size: 24, weight: .bold))
+                .foregroundStyle(BrandTheme.text(colorScheme))
+                .padding(.top, 24)
+                .padding(.bottom, 10)
+
+            Text(String(localized: "widget_guide_limit"))
+                .font(.system(size: 14))
+                .foregroundStyle(BrandTheme.muted(colorScheme))
+                .padding(.bottom, 16)
+
+            guideStep("1", String(localized: "widget_guide_1"))
+            guideStep("2", String(localized: "widget_guide_2"))
+            guideStep("3", String(localized: "widget_guide_3"))
+            guideStep("4", String(localized: "widget_guide_4"))
+
+            Text(String(localized: "widget_guide_lock"))
+                .font(.system(size: 14))
+                .foregroundStyle(BrandTheme.text(colorScheme))
+                .padding(.top, 8)
+            Text(String(localized: "widget_guide_control"))
+                .font(.system(size: 14))
+                .foregroundStyle(BrandTheme.muted(colorScheme))
+                .padding(.top, 8)
+
+            Spacer()
+
+            BrandPrimaryButton(title: String(localized: "widget_guide_done"), enabled: true, action: onDone)
+                .padding(.bottom, 24)
+        }
+        .padding(.horizontal, 28)
+        .background(BrandTheme.background(colorScheme))
+    }
+
+    private func guideStep(_ number: String, _ text: String) -> some View {
+        HStack(alignment: .top, spacing: 12) {
+            Text(number)
+                .font(.system(size: 13, weight: .bold, design: .monospaced))
+                .foregroundStyle(BrandTheme.cyan)
+                .frame(width: 22, alignment: .leading)
+            Text(text)
+                .font(.system(size: 16))
+                .foregroundStyle(BrandTheme.text(colorScheme))
+        }
+        .padding(.bottom, 12)
     }
 }

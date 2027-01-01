@@ -30,6 +30,9 @@ struct MenuSheetView: View {
                     menuRow(String(localized: "menu_how")) {
                         controller.closeMenu(then: .onboarding)
                     }
+                    menuRow(String(localized: "menu_widget")) {
+                        controller.closeMenu(then: .widgetGuide)
+                    }
                     menuRow(String(localized: "menu_check_link")) {
                         controller.closeMenu(then: .linkCheck)
                     }

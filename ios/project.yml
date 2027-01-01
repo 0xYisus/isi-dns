@@ -17,7 +17,7 @@ settings:
     CODE_SIGN_STYLE: Automatic
     CODE_SIGN_IDENTITY: Apple Development
     DEVELOPMENT_TEAM: VYBUGG5A9M
-    CURRENT_PROJECT_VERSION: 6
+    CURRENT_PROJECT_VERSION: 7
     MARKETING_VERSION: "1.0"
 configFiles:
   Debug: Config/ISIDNS.xcconfig
@@ -35,6 +35,9 @@ targets:
       - target: ISIDNSShare
         embed: true
         codeSign: true
+      - target: ISIDNSWidget
+        embed: true
+        codeSign: true
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.p3n4.isidns
@@ -48,7 +51,7 @@ targets:
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
         GENERATE_INFOPLIST_FILE: NO
-        CURRENT_PROJECT_VERSION: 6
+        CURRENT_PROJECT_VERSION: 7
         MARKETING_VERSION: "1.0"
         SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD: NO
         TARGETED_DEVICE_FAMILY: "1"
@@ -63,6 +66,11 @@ targets:
         excludes:
           - "**/.DS_Store"
       - path: Shared
+        excludes:
+          - DNSProfileActions.swift
+          - ProtectionIntents.swift
+          - ProtectionSnapshot.swift
+          - WidgetReloader.swift
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.p3n4.isidns.share
@@ -74,7 +82,32 @@ targets:
         CODE_SIGN_STYLE: Automatic
         DEVELOPMENT_TEAM: VYBUGG5A9M
         GENERATE_INFOPLIST_FILE: NO
-        CURRENT_PROJECT_VERSION: 6
+        CURRENT_PROJECT_VERSION: 7
+        MARKETING_VERSION: "1.0"
+        TARGETED_DEVICE_FAMILY: "1"
+        LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks"
+        SKIP_INSTALL: YES
+        APPLICATION_EXTENSION_API_ONLY: YES
+  ISIDNSWidget:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: ISIDNSWidget
+        excludes:
+          - "**/.DS_Store"
+      - path: Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.p3n4.isidns.widget
+        PRODUCT_NAME: ISIDNSWidget
+        PRODUCT_MODULE_NAME: ISIDNSWidget
+        INFOPLIST_FILE: ISIDNSWidget/Info.plist
+        CODE_SIGN_ENTITLEMENTS: ISIDNSWidget/ISIDNSWidget.entitlements
+        CODE_SIGN_IDENTITY: Apple Development
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: VYBUGG5A9M
+        GENERATE_INFOPLIST_FILE: NO
+        CURRENT_PROJECT_VERSION: 7
         MARKETING_VERSION: "1.0"
         TARGETED_DEVICE_FAMILY: "1"
         LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks"
