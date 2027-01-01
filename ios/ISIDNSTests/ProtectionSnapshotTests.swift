@@ -82,10 +82,9 @@ final class ProtectionSnapshotTests: XCTestCase {
         XCTAssertFalse(DNSProfileActions.isPaused(manager))
     }
 
-    func testSettingsCandidatesStayInOnePlace() {
-        XCTAssertEqual(SettingsOpener.candidates.first, "App-prefs:root=General&path=ManagedConfigurationList")
-        XCTAssertTrue(SettingsOpener.candidates.contains("App-prefs:General&path=ManagedConfigurationList"))
-        XCTAssertTrue(SettingsOpener.candidates.contains("prefs:root=General&path=ManagedConfigurationList"))
-        XCTAssertFalse(SettingsOpener.candidates.contains(UIApplication.openSettingsURLString))
+    func testSetupGuideExpiresAfterTenMinutes() {
+        let start = Date(timeIntervalSince1970: 1_800_000_000)
+        XCTAssertFalse(SetupGuideActivity.isExpired(startedAt: start, now: start.addingTimeInterval(9 * 60)))
+        XCTAssertTrue(SetupGuideActivity.isExpired(startedAt: start, now: start.addingTimeInterval(10 * 60)))
     }
 }

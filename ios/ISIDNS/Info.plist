@@ -37,13 +37,8 @@
 			</array>
 		</dict>
 	</array>
-	<key>LSApplicationQueriesSchemes</key>
-	<array>
-		<string>App-prefs</string>
-		<string>prefs</string>
-		<string>App-Prefs</string>
-		<string>settings-navigation</string>
-	</array>
+	<key>NSSupportsLiveActivities</key>
+	<true/>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>LSRequiresIPhoneOS</key>

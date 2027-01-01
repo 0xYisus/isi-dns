@@ -84,6 +84,7 @@ final class DNSSettingsController: ObservableObject {
             }
         }
         publishWidgetStatus()
+        await SetupGuideActivity.reconcile(dnsEnabled: settingsEnabled)
         await refreshWidgetInstallState()
         await handlePendingWidgetAction()
     }
@@ -218,7 +219,8 @@ final class DNSSettingsController: ObservableObject {
     }
 
     func openSettings() {
-        SettingsOpener.openDNSSettings()
+        SetupGuideActivity.startIfNeeded(dnsEnabled: settingsEnabled)
+        SettingsOpener.openAppSettings()
     }
 
     func publishWidgetStatus() {
@@ -473,6 +475,11 @@ final class DNSSettingsController: ObservableObject {
         case "widgetGuide":
             screen = .home
             showWidgetGuide = true
+        case "liveActivity":
+            configurationSaved = true
+            screen = .install
+            statusMessageKey = "hint_enable_dns"
+            SetupGuideActivity.startIfNeeded(dnsEnabled: false)
         default:
             protection = .notProtected
             statusMessageKey = "risk_line"

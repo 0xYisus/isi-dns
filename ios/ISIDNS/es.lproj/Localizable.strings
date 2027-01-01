@@ -15,7 +15,7 @@
 "action_back" = "Atrás";
 "action_close" = "Cerrar";
 "hint_enable_dns" = "Actívalo en Ajustes > General > VPN y gestión de dispositivos > DNS.";
-"settings_open_note" = "Abrir Ajustes intenta mostrar VPN y gestión de dispositivos. Si iOS abre otra página, sigue la ruta de arriba.";
+"settings_open_note" = "Abrir Ajustes abre la página de esta app. Sigue la guía en vivo en la pantalla bloqueada.";
 "settings_path_title" = "Ruta exacta";
 "settings_path_1" = "Ajustes";
 "settings_path_2" = "General";
@@ -44,7 +44,7 @@
 "group_privacy" = "Privacidad, sin filtro";
 "install_title" = "Activar la protección";
 "install_step_1" = "Pulsa Instalar.";
-"install_step_2" = "Abre Ajustes > General > VPN y gestión de dispositivos > DNS.";
+"install_step_2" = "Abre Ajustes. La guía en vivo se queda en pantalla.";
 "install_step_3" = "Selecciona ISI DNS.";
 "check_title" = "Comprobación de protección";
 "check_row_installed" = "Perfil DNS instalado";
@@ -67,7 +67,7 @@
 "menu_how" = "Cómo instalar";
 "howto_title" = "Cómo instalar";
 "howto_step_1" = "Elige un proveedor y pulsa Instalar.";
-"howto_step_2" = "Abre Ajustes, luego General, luego VPN y gestión de dispositivos, luego DNS.";
+"howto_step_2" = "Abre Ajustes. La guía en vivo se queda en pantalla. Luego abre General, VPN y gestión de dispositivos, y DNS.";
 "howto_step_3" = "Selecciona ISI DNS.";
 "howto_once" = "Hazlo una vez. Después, cambiar de proveedor o apagar y encender ISI DNS actualiza el mismo perfil.";
 "howto_art_provider" = "Quad9";

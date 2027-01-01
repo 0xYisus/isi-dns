@@ -13,7 +13,7 @@ These values are already set in the project:
 - Team ID: `VYBUGG5A9M` (individual team Jesus Pena Garcia)
 - Signing: Automatic
 - Version: `1.0`
-- Build: `8`
+- Build: `9`
 - App bundle ID: `com.p3n4.isidns` (Network Extensions, App Groups)
 - Share Extension bundle ID: `com.p3n4.isidns.share` (App Groups)
 - Widget Extension bundle ID: `com.p3n4.isidns.widget` (App Groups, DNS Settings)
@@ -28,7 +28,7 @@ Keep the `.p8` file outside the repo. Never commit it.
 
 ## What the app does
 
-1. **Turn on** saves a DNS settings configuration with `NEDNSSettingsManager`. iOS then requires one manual step: Settings > General > VPN & Device Management > DNS, and select ISI DNS.
+1. **Turn on** saves a DNS settings configuration with `NEDNSSettingsManager`. iOS then requires one manual step: Settings > General > VPN & Device Management > DNS, and select ISI DNS. Open Settings starts a Live Activity with that path.
 2. After that first selection, changing provider or turning ISI DNS off and on updates the same configuration. Off keeps the profile installed and applies an on demand disconnect rule.
 3. The main screen reads `isEnabled` and the on demand rules, then shows **Protected** or **Not protected**.
 4. **Check** asks the chosen resolver which harmless test name it blocks, confirms the phone is online, then asks the system resolver for that name.
@@ -37,7 +37,7 @@ Keep the `.p8` file outside the repo. Never commit it.
 ## Limits
 
 - The first enable still needs the user to select ISI DNS in Settings. After that, the app and the widget toggle protection with on demand rules and leave the profile installed.
-- The Settings button tries private Settings URLs kept in `SettingsOpener.swift`, then falls back to the app Settings page if iOS refuses to open them.
+- The Settings button opens this app's Settings page with `UIApplication.openSettingsURLString`. A Live Activity then shows General, VPN and Device Management, DNS, and ISI DNS on the Lock Screen and Dynamic Island.
 - A VPN can replace DNS while it is connected.
 - iCloud Private Relay can change how some Safari traffic is resolved.
 - Apps that hardcode IP addresses skip DNS.

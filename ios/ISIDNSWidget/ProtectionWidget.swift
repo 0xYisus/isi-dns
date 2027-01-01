@@ -21,7 +21,8 @@ struct ProtectionProvider: TimelineProvider {
     func getTimeline(in context: Context, completion: @escaping (Timeline<ProtectionEntry>) -> Void) {
         Task {
             let snapshot = await currentSnapshot()
-            let next = Date().addingTimeInterval(15 * 60)
+            let refresh: TimeInterval = SetupGuideActivity.isActive ? 60 : 15 * 60
+            let next = Date().addingTimeInterval(refresh)
             completion(Timeline(entries: [ProtectionEntry(date: Date(), snapshot: snapshot)], policy: .after(next)))
         }
     }
@@ -41,6 +42,11 @@ struct ProtectionProvider: TimelineProvider {
         }
         if !snapshot.isEnabled {
             snapshot.checkPassed = false
+        }
+        if status.loaded {
+            await SetupGuideActivity.reconcile(dnsEnabled: status.settingsEnabled)
+        } else {
+            await SetupGuideActivity.reconcile(dnsEnabled: false)
         }
         return snapshot
     }

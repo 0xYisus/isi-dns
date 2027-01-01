@@ -7,6 +7,12 @@
 "widget_check_needed" = "Activo, falta comprobar";
 "status_protected" = "Protegido";
 "status_not_protected" = "No protegido";
+"live_guide_title" = "Sigue esta ruta";
+"live_guide_short" = "DNS";
+"live_guide_general" = "General";
+"live_guide_vpn" = "VPN y gestión de dispositivos";
+"live_guide_dns" = "DNS";
+"live_guide_select" = "Selecciona ISI DNS";
 "resolver_quad9" = "Quad9";
 "resolver_dns4eu" = "DNS4EU";
 "resolver_cleanbrowsing" = "CleanBrowsing";
