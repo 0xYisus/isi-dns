@@ -36,6 +36,7 @@ struct MenuSheetView: View {
                     menuRow(String(localized: "menu_check_link")) {
                         controller.closeMenu(then: .linkCheck)
                     }
+                    privateRelayRow
                     menuRow(String(localized: "menu_about"), detail: "isidns.p3n4.com") {
                         controller.closeMenu(then: .safari(AppLinks.site))
                     }
@@ -65,6 +66,30 @@ struct MenuSheetView: View {
         }
         .padding(.horizontal, 28)
         .background(BrandTheme.background(colorScheme).ignoresSafeArea())
+    }
+
+    private var privateRelayRow: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Toggle(isOn: Binding(
+                get: { controller.allowPrivateRelay },
+                set: { controller.setAllowPrivateRelay($0) }
+            )) {
+                Text(String(localized: "menu_private_relay"))
+                    .font(.system(size: 17, weight: .bold))
+                    .foregroundStyle(BrandTheme.text(colorScheme))
+            }
+            .tint(BrandTheme.cyan)
+            Text(String(localized: "menu_private_relay_detail"))
+                .font(.system(size: 13))
+                .foregroundStyle(BrandTheme.muted(colorScheme))
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .padding(.vertical, 14)
+        .overlay(alignment: .bottom) {
+            Rectangle()
+                .fill(BrandTheme.line)
+                .frame(height: 1)
+        }
     }
 
     private func menuRow(_ title: String, detail: String? = nil, action: @escaping () -> Void) -> some View {

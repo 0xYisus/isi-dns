@@ -78,6 +78,8 @@
 "hint_toggle_failed" = "Could not change DNS. Open the app and try again.";
 "action_paste" = "Paste";
 "menu_check_link" = "Check a link";
+"menu_private_relay" = "Allow iCloud Private Relay";
+"menu_private_relay_detail" = "Keeps Private Relay working. While it is on, Safari lookups go through Apple and skip the ISI DNS filter.";
 "menu_about" = "About ISI DNS";
 "menu_creator" = "About the creator";
 "menu_privacy" = "Privacy";

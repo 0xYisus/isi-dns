@@ -7,6 +7,7 @@ final class ProtectionSnapshotTests: XCTestCase {
     override func tearDown() {
         ProtectionStore.save(.empty)
         ProtectionStore.clearPending()
+        PrivateRelaySettings.setAllowed(false)
         super.tearDown()
     }
 
@@ -64,6 +65,49 @@ final class ProtectionSnapshotTests: XCTestCase {
     func testWidgetActionURL() {
         XCTAssertEqual(AppLinks.widgetAction.scheme, "isidns")
         XCTAssertEqual(AppLinks.widgetAction.host, "widget")
+    }
+
+    func testPrivateRelayDefaultsOffAndPersistsInTheAppGroup() {
+        PrivateRelaySettings.setAllowed(false)
+        XCTAssertFalse(PrivateRelaySettings.isAllowed())
+        PrivateRelaySettings.setAllowed(true)
+        XCTAssertTrue(PrivateRelaySettings.isAllowed())
+        XCTAssertTrue(AppGroup.defaults.bool(forKey: PrivateRelaySettings.key))
+    }
+
+    func testPrivateRelayOffUsesOnlyTheConnectRuleWhenActive() {
+        let rules = DNSOnDemandRules.make(active: true, allowPrivateRelay: false)
+        XCTAssertEqual(rules.count, 1)
+        XCTAssertTrue(rules[0] is NEOnDemandRuleConnect)
+        XCTAssertEqual(rules[0].interfaceTypeMatch, .any)
+        XCTAssertFalse(rules.contains { $0 is NEOnDemandRuleEvaluateConnection })
+    }
+
+    func testPrivateRelayOnPutsNeverConnectBeforeTheConnectRule() {
+        let rules = DNSOnDemandRules.make(active: true, allowPrivateRelay: true)
+        XCTAssertEqual(rules.count, 2)
+        let evaluate = rules[0] as? NEOnDemandRuleEvaluateConnection
+        XCTAssertNotNil(evaluate)
+        XCTAssertEqual(evaluate?.connectionRules?.count, 1)
+        XCTAssertEqual(evaluate?.connectionRules?.first?.matchDomains, PrivateRelaySettings.matchDomains)
+        XCTAssertEqual(evaluate?.connectionRules?.first?.action, .neverConnect)
+        XCTAssertTrue(rules[1] is NEOnDemandRuleConnect)
+        XCTAssertEqual(rules[1].interfaceTypeMatch, .any)
+    }
+
+    func testPausedRulesStayDisconnectedWhenPrivateRelayIsOnOrOff() {
+        for allow in [false, true] {
+            let rules = DNSOnDemandRules.make(active: false, allowPrivateRelay: allow)
+            XCTAssertEqual(rules.count, 1)
+            XCTAssertTrue(rules[0] is NEOnDemandRuleDisconnect)
+            XCTAssertEqual(rules[0].interfaceTypeMatch, .any)
+            XCTAssertFalse(rules.contains { $0 is NEOnDemandRuleConnect })
+            XCTAssertFalse(rules.contains { $0 is NEOnDemandRuleEvaluateConnection })
+
+            let manager = NEDNSSettingsManager.shared()
+            manager.onDemandRules = rules
+            XCTAssertTrue(DNSProfileActions.isPaused(manager))
+        }
     }
 
     func testDisconnectRulePausesProtectionWithoutClearingTheProfile() {

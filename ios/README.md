@@ -13,7 +13,7 @@ These values are already set in the project:
 - Team ID: `VYBUGG5A9M` (individual team Jesus Pena Garcia)
 - Signing: Automatic
 - Version: `1.0`
-- Build: `10`
+- Build: `11`
 - App bundle ID: `com.p3n4.isidns` (Network Extensions, App Groups)
 - Share Extension bundle ID: `com.p3n4.isidns.share` (App Groups)
 - Widget Extension bundle ID: `com.p3n4.isidns.widget` (App Groups, DNS Settings)
@@ -34,6 +34,7 @@ Keep the `.p8` file outside the repo. Never commit it.
 4. **Check** asks the chosen resolver which harmless test name it blocks, confirms the phone is online, then asks the system resolver for that name.
 5. The Share Extension compares the shared hostname on the filtering resolver with an unfiltered answer.
 6. The main screen has a Check a link card. Paste a URL to see whether the chosen resolver blocks it. The same check stays in the menu.
+7. Allow iCloud Private Relay is off by default. When it is on, ISI DNS leaves `mask.icloud.com` and `mask-h2.icloud.com` outside the filter so Private Relay can start. Safari lookups then go through Apple.
 
 ## Limits
 

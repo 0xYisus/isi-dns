@@ -17,7 +17,7 @@ settings:
     CODE_SIGN_STYLE: Automatic
     CODE_SIGN_IDENTITY: Apple Development
     DEVELOPMENT_TEAM: VYBUGG5A9M
-    CURRENT_PROJECT_VERSION: 10
+    CURRENT_PROJECT_VERSION: 11
     MARKETING_VERSION: "1.0"
 configFiles:
   Debug: Config/ISIDNS.xcconfig
@@ -51,7 +51,7 @@ targets:
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
         GENERATE_INFOPLIST_FILE: NO
-        CURRENT_PROJECT_VERSION: 10
+        CURRENT_PROJECT_VERSION: 11
         MARKETING_VERSION: "1.0"
         SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD: NO
         TARGETED_DEVICE_FAMILY: "1"
@@ -68,6 +68,7 @@ targets:
       - path: Shared
         excludes:
           - DNSProfileActions.swift
+          - PrivateRelaySettings.swift
           - ProtectionIntents.swift
           - ProtectionSnapshot.swift
           - WidgetReloader.swift
@@ -84,7 +85,7 @@ targets:
         CODE_SIGN_STYLE: Automatic
         DEVELOPMENT_TEAM: VYBUGG5A9M
         GENERATE_INFOPLIST_FILE: NO
-        CURRENT_PROJECT_VERSION: 10
+        CURRENT_PROJECT_VERSION: 11
         MARKETING_VERSION: "1.0"
         TARGETED_DEVICE_FAMILY: "1"
         LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks"
@@ -109,7 +110,7 @@ targets:
         CODE_SIGN_STYLE: Automatic
         DEVELOPMENT_TEAM: VYBUGG5A9M
         GENERATE_INFOPLIST_FILE: NO
-        CURRENT_PROJECT_VERSION: 10
+        CURRENT_PROJECT_VERSION: 11
         MARKETING_VERSION: "1.0"
         TARGETED_DEVICE_FAMILY: "1"
         LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks"

@@ -41,7 +41,10 @@ enum DNSProfileActions {
         settings.serverURL = resolver.dohURL
         manager.localizedDescription = "ISI DNS"
         manager.dnsSettings = settings
-        manager.onDemandRules = active ? connectRules() : disconnectRules()
+        manager.onDemandRules = DNSOnDemandRules.make(
+            active: active,
+            allowPrivateRelay: PrivateRelaySettings.isAllowed()
+        )
         try await saveThrowing(manager)
         try await loadThrowing(manager)
     }
@@ -57,7 +60,24 @@ enum DNSProfileActions {
             try await saveSelectedProfile(active: active)
             return
         }
-        manager.onDemandRules = active ? connectRules() : disconnectRules()
+        manager.onDemandRules = DNSOnDemandRules.make(
+            active: active,
+            allowPrivateRelay: PrivateRelaySettings.isAllowed()
+        )
+        try await saveThrowing(manager)
+        try await loadThrowing(manager)
+    }
+
+    /// Rewrites on demand rules in place so Private Relay can be turned on or off
+    /// without removing the profile or asking the user to select ISI DNS again.
+    static func applyPrivateRelaySetting() async throws {
+        let manager = NEDNSSettingsManager.shared()
+        try await loadThrowing(manager)
+        guard manager.dnsSettings != nil else { return }
+        manager.onDemandRules = DNSOnDemandRules.make(
+            active: !isPaused(manager),
+            allowPrivateRelay: PrivateRelaySettings.isAllowed()
+        )
         try await saveThrowing(manager)
         try await loadThrowing(manager)
     }
@@ -82,18 +102,6 @@ enum DNSProfileActions {
         return rules.contains { rule in
             rule is NEOnDemandRuleDisconnect && rule.interfaceTypeMatch == .any
         }
-    }
-
-    private static func disconnectRules() -> [NEOnDemandRule] {
-        let rule = NEOnDemandRuleDisconnect()
-        rule.interfaceTypeMatch = .any
-        return [rule]
-    }
-
-    private static func connectRules() -> [NEOnDemandRule] {
-        let rule = NEOnDemandRuleConnect()
-        rule.interfaceTypeMatch = .any
-        return [rule]
     }
 
     private static func installedProfileMatchesSelection(_ manager: NEDNSSettingsManager) -> Bool {

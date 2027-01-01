@@ -34,6 +34,7 @@ final class DNSSettingsController: ObservableObject {
     @Published var isEnabled = false
     @Published var settingsEnabled = false
     @Published var protectionPaused = false
+    @Published var allowPrivateRelay = PrivateRelaySettings.isAllowed()
     @Published var screen: AppScreen = .home
     @Published var showCheck = false
     @Published var showMenu = false
@@ -207,6 +208,18 @@ final class DNSSettingsController: ObservableObject {
         } catch {
             protection = .notProtected
             statusMessageKey = "hint_save_failed"
+        }
+    }
+
+    func setAllowPrivateRelay(_ allowed: Bool) {
+        allowPrivateRelay = allowed
+        PrivateRelaySettings.setAllowed(allowed)
+        Task {
+            do {
+                try await DNSProfileActions.applyPrivateRelaySetting()
+            } catch {
+                statusMessageKey = "hint_save_failed"
+            }
         }
     }
 
