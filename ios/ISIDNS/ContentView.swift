@@ -52,6 +52,11 @@ struct ContentView: View {
                 controller.finishOnboarding()
             }
         }
+        .sheet(isPresented: $controller.showHowToInstall) {
+            HowToInstallView {
+                controller.showHowToInstall = false
+            }
+        }
         .onAppear {
             controller.presentOnboardingIfNeeded()
         }
@@ -124,6 +129,19 @@ struct ContentView: View {
             }
 
             Button {
+                controller.showHowToInstall = true
+            } label: {
+                Text(String(localized: "menu_how"))
+                    .font(.system(size: 13, weight: .medium))
+                    .foregroundStyle(BrandTheme.cyan)
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 6)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(BrandPressStyle())
+            .padding(.top, 10)
+
+            Button {
                 controller.openProviders()
             } label: {
                 Text(LocalizedStringKey(controller.resolver.nameKey))
@@ -193,7 +211,10 @@ struct ContentView: View {
         if controller.primaryActionIsCheck {
             return String(localized: "action_verify")
         }
-        if controller.configurationSaved && !controller.isEnabled {
+        if controller.protectionPaused && controller.settingsEnabled {
+            return String(localized: "widget_turn_on_app")
+        }
+        if controller.configurationSaved && !controller.settingsEnabled {
             return String(localized: "action_finish_setup")
         }
         return String(localized: "action_protect")
@@ -329,6 +350,16 @@ struct InstallGuideView: View {
                 .font(.system(size: 14))
                 .foregroundStyle(BrandTheme.muted(colorScheme))
                 .padding(.bottom, 8)
+
+            Button(String(localized: "menu_how")) {
+                controller.showHowToInstall = true
+            }
+            .font(.system(size: 15, weight: .medium))
+            .foregroundStyle(BrandTheme.cyan)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.bottom, 8)
+            .contentShape(Rectangle())
+            .buttonStyle(BrandPressStyle())
 
             if let warning = controller.resolver.warningKey {
                 Text(LocalizedStringKey(warning))

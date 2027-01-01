@@ -12,14 +12,14 @@ struct ProtectionControlProvider: ControlValueProvider {
             return ProtectionStore.load().isEnabled
         }
         var snapshot = ProtectionStore.load()
-        snapshot.isEnabled = status.enabled
+        snapshot.isEnabled = status.protectionActive
         snapshot.configurationSaved = status.saved
-        if !status.enabled {
+        if !status.protectionActive {
             snapshot.checkPassed = false
         }
         snapshot.updatedAt = Date()
         ProtectionStore.save(snapshot)
-        return status.enabled
+        return status.protectionActive
     }
 }
 

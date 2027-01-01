@@ -1,51 +1,63 @@
 import Foundation
 import NetworkExtension
 
+struct DNSProfileStatus {
+    var loaded: Bool
+    var saved: Bool
+    var settingsEnabled: Bool
+    var paused: Bool
+    var matchesSelection: Bool
+
+    var protectionActive: Bool {
+        settingsEnabled && !paused
+    }
+}
+
 enum DNSProfileActions {
-    static func readStatus() async -> (loaded: Bool, saved: Bool, enabled: Bool, matchesSelection: Bool) {
+    static func readStatus() async -> DNSProfileStatus {
         let manager = NEDNSSettingsManager.shared()
         do {
             try await loadThrowing(manager)
-            let saved = manager.dnsSettings != nil
-            let enabled = manager.isEnabled
-            let matches = installedProfileMatchesSelection(manager)
-            return (true, saved, enabled, matches)
+            return DNSProfileStatus(
+                loaded: true,
+                saved: manager.dnsSettings != nil,
+                settingsEnabled: manager.isEnabled,
+                paused: isPaused(manager),
+                matchesSelection: installedProfileMatchesSelection(manager)
+            )
         } catch {
-            return (false, false, false, false)
+            return DNSProfileStatus(loaded: false, saved: false, settingsEnabled: false, paused: false, matchesSelection: false)
         }
     }
 
-    static func saveSelectedProfile() async throws {
+    /// Updates the existing DNS configuration in place. Never clears dnsSettings,
+    /// so iOS does not ask the user to select ISI DNS again.
+    static func saveSelectedProfile(active: Bool) async throws {
         let manager = NEDNSSettingsManager.shared()
         let resolver = ResolverCatalog.selected()
         try await loadThrowing(manager)
-        if manager.dnsSettings != nil && !installedProfileMatchesSelection(manager) {
-            manager.dnsSettings = nil
-            try await saveThrowing(manager)
-            try await loadThrowing(manager)
-        }
         let settings = NEDNSOverHTTPSSettings(servers: resolver.servers)
         settings.serverURL = resolver.dohURL
         manager.localizedDescription = "ISI DNS"
         manager.dnsSettings = settings
-        manager.onDemandRules = []
+        manager.onDemandRules = active ? connectRules() : disconnectRules()
         try await saveThrowing(manager)
         try await loadThrowing(manager)
     }
 
-    static func removeProfile() async throws {
+    static func setProtectionActive(_ active: Bool) async throws {
         let manager = NEDNSSettingsManager.shared()
         try await loadThrowing(manager)
-        guard manager.dnsSettings != nil else { return }
-        try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, Error>) in
-            manager.removeFromPreferences { error in
-                if let error {
-                    continuation.resume(throwing: error)
-                } else {
-                    continuation.resume()
-                }
-            }
+        if manager.dnsSettings == nil {
+            try await saveSelectedProfile(active: active)
+            return
         }
+        if !installedProfileMatchesSelection(manager) {
+            try await saveSelectedProfile(active: active)
+            return
+        }
+        manager.onDemandRules = active ? connectRules() : disconnectRules()
+        try await saveThrowing(manager)
         try await loadThrowing(manager)
     }
 
@@ -55,13 +67,32 @@ enum DNSProfileActions {
         let resolver = ResolverCatalog.selected()
         ProtectionStore.save(
             ProtectionSnapshot(
-                isEnabled: status.enabled,
+                isEnabled: status.protectionActive,
                 configurationSaved: status.saved,
-                checkPassed: checkPassed && status.enabled,
+                checkPassed: checkPassed && status.protectionActive,
                 resolverNameKey: resolver.nameKey,
                 updatedAt: Date()
             )
         )
+    }
+
+    static func isPaused(_ manager: NEDNSSettingsManager) -> Bool {
+        guard let rules = manager.onDemandRules else { return false }
+        return rules.contains { rule in
+            rule is NEOnDemandRuleDisconnect && rule.interfaceTypeMatch == .any
+        }
+    }
+
+    private static func disconnectRules() -> [NEOnDemandRule] {
+        let rule = NEOnDemandRuleDisconnect()
+        rule.interfaceTypeMatch = .any
+        return [rule]
+    }
+
+    private static func connectRules() -> [NEOnDemandRule] {
+        let rule = NEOnDemandRuleConnect()
+        rule.interfaceTypeMatch = .any
+        return [rule]
     }
 
     private static func installedProfileMatchesSelection(_ manager: NEDNSSettingsManager) -> Bool {

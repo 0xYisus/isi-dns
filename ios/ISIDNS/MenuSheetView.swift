@@ -28,7 +28,7 @@ struct MenuSheetView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
                     menuRow(String(localized: "menu_how")) {
-                        controller.closeMenu(then: .onboarding)
+                        controller.closeMenu(then: .howToInstall)
                     }
                     menuRow(String(localized: "menu_widget")) {
                         controller.closeMenu(then: .widgetGuide)

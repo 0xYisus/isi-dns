@@ -29,10 +29,10 @@ struct ProtectionProvider: TimelineProvider {
     private func currentSnapshot() async -> ProtectionSnapshot {
         var snapshot = ProtectionStore.load()
         let status = await DNSProfileActions.readStatus()
-        if status.loaded && (status.enabled != snapshot.isEnabled || status.saved != snapshot.configurationSaved) {
-            snapshot.isEnabled = status.enabled
+        if status.loaded && (status.protectionActive != snapshot.isEnabled || status.saved != snapshot.configurationSaved) {
+            snapshot.isEnabled = status.protectionActive
             snapshot.configurationSaved = status.saved
-            if !status.enabled {
+            if !status.protectionActive {
                 snapshot.checkPassed = false
             }
             snapshot.resolverNameKey = ResolverCatalog.selected().nameKey

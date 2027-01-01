@@ -1,3 +1,5 @@
+import NetworkExtension
+import UIKit
 import XCTest
 @testable import ISIDNS
 
@@ -62,5 +64,28 @@ final class ProtectionSnapshotTests: XCTestCase {
     func testWidgetActionURL() {
         XCTAssertEqual(AppLinks.widgetAction.scheme, "isidns")
         XCTAssertEqual(AppLinks.widgetAction.host, "widget")
+    }
+
+    func testDisconnectRulePausesProtectionWithoutClearingTheProfile() {
+        let manager = NEDNSSettingsManager.shared()
+        let disconnect = NEOnDemandRuleDisconnect()
+        disconnect.interfaceTypeMatch = .any
+        manager.onDemandRules = [disconnect]
+        XCTAssertTrue(DNSProfileActions.isPaused(manager))
+
+        let connect = NEOnDemandRuleConnect()
+        connect.interfaceTypeMatch = .any
+        manager.onDemandRules = [connect]
+        XCTAssertFalse(DNSProfileActions.isPaused(manager))
+
+        manager.onDemandRules = []
+        XCTAssertFalse(DNSProfileActions.isPaused(manager))
+    }
+
+    func testSettingsCandidatesStayInOnePlace() {
+        XCTAssertEqual(SettingsOpener.candidates.first, "App-prefs:root=General&path=ManagedConfigurationList")
+        XCTAssertTrue(SettingsOpener.candidates.contains("App-prefs:General&path=ManagedConfigurationList"))
+        XCTAssertTrue(SettingsOpener.candidates.contains("prefs:root=General&path=ManagedConfigurationList"))
+        XCTAssertFalse(SettingsOpener.candidates.contains(UIApplication.openSettingsURLString))
     }
 }

@@ -16,7 +16,7 @@ enum AppScreen: Equatable {
 
 enum MenuFollowUp: Equatable {
     case none
-    case onboarding
+    case howToInstall
     case linkCheck
     case safari(URL)
     case share
@@ -32,10 +32,13 @@ final class DNSSettingsController: ObservableObject {
     @Published var isChecking = false
     @Published var configurationSaved = false
     @Published var isEnabled = false
+    @Published var settingsEnabled = false
+    @Published var protectionPaused = false
     @Published var screen: AppScreen = .home
     @Published var showCheck = false
     @Published var showMenu = false
     @Published var showOnboarding = false
+    @Published var showHowToInstall = false
     @Published var onboardingPage = 0
     @Published var showLinkCheck = false
     @Published var safariURL: URL?
@@ -59,6 +62,10 @@ final class DNSSettingsController: ObservableObject {
         isEnabled
     }
 
+    var protectionActive: Bool {
+        settingsEnabled && !protectionPaused
+    }
+
     var installedProfileMatchesSelection: Bool {
         guard let settings = manager.dnsSettings as? NEDNSOverHTTPSSettings else { return false }
         return settings.serverURL == resolver.dohURL
@@ -66,11 +73,15 @@ final class DNSSettingsController: ObservableObject {
 
     func refresh() async {
         await loadPreferences()
-        if isEnabled {
+        if protectionActive {
             await runSilentStatusCheck()
         } else {
             protection = .notProtected
-            statusMessageKey = configurationSaved ? "hint_enable_dns" : "risk_line"
+            if protectionPaused {
+                statusMessageKey = "hint_paused"
+            } else {
+                statusMessageKey = configurationSaved ? "hint_enable_dns" : "risk_line"
+            }
         }
         publishWidgetStatus()
         await refreshWidgetInstallState()
@@ -107,8 +118,8 @@ final class DNSSettingsController: ObservableObject {
         switch followUp {
         case .none:
             break
-        case .onboarding:
-            reopenOnboarding()
+        case .howToInstall:
+            showHowToInstall = true
         case .linkCheck:
             showLinkCheck = true
         case .safari(let url):
@@ -140,13 +151,19 @@ final class DNSSettingsController: ObservableObject {
         resolver = next
         ResolverCatalog.saveSelection(next)
         protection = .notProtected
-        screen = .install
+        if configurationSaved {
+            Task { await install() }
+        } else {
+            screen = .install
+        }
     }
 
     func startProtection() {
-        if configurationSaved && !isEnabled {
+        if protectionPaused && settingsEnabled {
+            Task { await setProtectionActive(true) }
+        } else if configurationSaved && !settingsEnabled {
             screen = .install
-        } else if isEnabled {
+        } else if protectionActive {
             startCheck()
         } else {
             screen = .providers
@@ -158,39 +175,50 @@ final class DNSSettingsController: ObservableObject {
         statusMessageKey = "status_installing"
         defer { isBusy = false }
         do {
-            try await loadPreferencesThrowing()
-            if manager.dnsSettings != nil && !installedProfileMatchesSelection {
-                manager.dnsSettings = nil
-                try await savePreferences()
-                try await loadPreferencesThrowing()
-            }
-            let settings = NEDNSOverHTTPSSettings(servers: resolver.servers)
-            settings.serverURL = resolver.dohURL
-            manager.localizedDescription = "ISI DNS"
-            manager.dnsSettings = settings
-            manager.onDemandRules = []
-            try await savePreferences()
-            configurationSaved = true
+            let keepActive = !protectionPaused
+            try await DNSProfileActions.saveSelectedProfile(active: keepActive || !configurationSaved)
             await loadPreferences()
             try? await Task.sleep(nanoseconds: 400_000_000)
             await loadPreferences()
-            if isEnabled {
+            if protectionActive {
                 await runSilentStatusCheck()
+                screen = .home
+            } else if settingsEnabled && protectionPaused {
+                protection = .notProtected
+                statusMessageKey = "hint_paused"
                 screen = .home
             } else {
                 protection = .notProtected
                 statusMessageKey = "hint_enable_dns"
+                screen = .install
             }
+            publishWidgetStatus()
         } catch {
             protection = .notProtected
             statusMessageKey = "hint_save_failed"
         }
     }
 
+    func setProtectionActive(_ active: Bool) async {
+        isBusy = true
+        defer { isBusy = false }
+        do {
+            try await DNSProfileActions.setProtectionActive(active)
+            await loadPreferences()
+            if protectionActive {
+                await runSilentStatusCheck()
+            } else {
+                protection = .notProtected
+                statusMessageKey = protectionPaused ? "hint_paused" : "hint_enable_dns"
+            }
+            publishWidgetStatus()
+        } catch {
+            statusMessageKey = "hint_save_failed"
+        }
+    }
+
     func openSettings() {
-        // Public API. It opens this app's page in Settings, not VPN and DNS.
-        guard let url = URL(string: UIApplication.openSettingsURLString) else { return }
-        UIApplication.shared.open(url)
+        SettingsOpener.openDNSSettings()
     }
 
     func publishWidgetStatus() {
@@ -226,18 +254,10 @@ final class DNSSettingsController: ObservableObject {
         ProtectionStore.clearPending()
         switch action {
         case .disable:
-            do {
-                try await DNSProfileActions.removeProfile()
-                await loadPreferences()
-                protection = .notProtected
-                statusMessageKey = "risk_line"
-                screen = .home
-            } catch {
-                statusMessageKey = "hint_save_failed"
-            }
+            await setProtectionActive(false)
         case .enable:
-            await install()
-            if !isEnabled {
+            await setProtectionActive(true)
+            if !settingsEnabled {
                 screen = .install
             }
         case .showGuide, .none:
@@ -329,14 +349,14 @@ final class DNSSettingsController: ObservableObject {
             return configurationSaved && installedProfileMatchesSelection ? .passed : .failed
         case .profileEnabled:
             await loadPreferences()
-            return isEnabled ? .passed : .failed
+            return protectionActive ? .passed : .failed
         case .resolverReachable:
             let result = await doh.resolve(dohURL: resolver.dohURL, hostname: SystemResolver.controlHost)
             let ok = result.error == nil && result.kind == .allow && !result.addresses.isEmpty
             return ok ? .passed : .failed
         case .testDomainBlocked:
             guard resolver.filtering else { return .notApplicable }
-            guard isEnabled else { return .failed }
+            guard protectionActive else { return .failed }
             var canary: String?
             for host in resolver.canaries {
                 let result = await doh.resolveWithConfirmation(dohURL: resolver.dohURL, hostname: host)
@@ -376,10 +396,14 @@ final class DNSSettingsController: ObservableObject {
         do {
             try await loadPreferencesThrowing()
             configurationSaved = manager.dnsSettings != nil
-            isEnabled = manager.isEnabled
+            settingsEnabled = manager.isEnabled
+            protectionPaused = DNSProfileActions.isPaused(manager)
+            isEnabled = settingsEnabled && !protectionPaused
         } catch {
             configurationSaved = manager.dnsSettings != nil
-            isEnabled = manager.isEnabled
+            settingsEnabled = manager.isEnabled
+            protectionPaused = DNSProfileActions.isPaused(manager)
+            isEnabled = settingsEnabled && !protectionPaused
         }
     }
 
@@ -428,6 +452,9 @@ final class DNSSettingsController: ObservableObject {
             screen = .home
             onboardingPage = 0
             showOnboarding = true
+        case "howToInstall":
+            screen = .home
+            showHowToInstall = true
         case "onboarding2":
             screen = .home
             onboardingPage = 1
