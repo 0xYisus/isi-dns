@@ -13,7 +13,7 @@ These values are already set in the project:
 - Team ID: `VYBUGG5A9M` (individual team Jesus Pena Garcia)
 - Signing: Automatic
 - Version: `1.0`
-- Build: `9`
+- Build: `10`
 - App bundle ID: `com.p3n4.isidns` (Network Extensions, App Groups)
 - Share Extension bundle ID: `com.p3n4.isidns.share` (App Groups)
 - Widget Extension bundle ID: `com.p3n4.isidns.widget` (App Groups, DNS Settings)
@@ -33,6 +33,7 @@ Keep the `.p8` file outside the repo. Never commit it.
 3. The main screen reads `isEnabled` and the on demand rules, then shows **Protected** or **Not protected**.
 4. **Check** asks the chosen resolver which harmless test name it blocks, confirms the phone is online, then asks the system resolver for that name.
 5. The Share Extension compares the shared hostname on the filtering resolver with an unfiltered answer.
+6. The main screen has a Check a link card. Paste a URL to see whether the chosen resolver blocks it. The same check stays in the menu.
 
 ## Limits
 

@@ -26,6 +26,7 @@ enum DNSProfileActions {
                 matchesSelection: installedProfileMatchesSelection(manager)
             )
         } catch {
+            DNSLog.logger.error("Load DNS settings failed: \(error.localizedDescription, privacy: .public)")
             return DNSProfileStatus(loaded: false, saved: false, settingsEnabled: false, paused: false, matchesSelection: false)
         }
     }
@@ -116,8 +117,10 @@ enum DNSProfileActions {
         try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, Error>) in
             manager.saveToPreferences { error in
                 if let error {
+                    DNSLog.logger.error("Save DNS settings failed: \(error.localizedDescription, privacy: .public)")
                     continuation.resume(throwing: error)
                 } else {
+                    DNSLog.logger.info("Save DNS settings succeeded")
                     continuation.resume()
                 }
             }

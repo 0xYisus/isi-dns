@@ -5,6 +5,9 @@
 "widget_on" = "Actif";
 "widget_off" = "Inactif";
 "widget_check_needed" = "Actif, contrôle requis";
+"widget_toggle_failed" = "Changement impossible";
+"widget_last_check" = "Dernier contrôle";
+"widget_not_checked" = "Pas encore contrôlé";
 "status_protected" = "Protégé";
 "status_not_protected" = "Non protégé";
 "live_guide_title" = "Suivez ce chemin";

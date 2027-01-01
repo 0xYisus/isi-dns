@@ -39,4 +39,13 @@ final class ProtectionCheckTests: XCTestCase {
             XCTAssertFalse(resolver.benefitKey.isEmpty)
         }
     }
+
+    func testPausedSummaryFailsOnlyTheEnabledRowAndAsksToTurnOn() {
+        let summary = CheckSummary.paused()
+        XCTAssertTrue(summary.finished)
+        XCTAssertFalse(summary.allPassed)
+        XCTAssertEqual(summary.firstFailure, .profileEnabled)
+        XCTAssertEqual(summary.rows.first { $0.id == .profileEnabled }?.state, .failed)
+        XCTAssertTrue(summary.rows.filter { $0.id != .profileEnabled }.allSatisfy { $0.state == .notApplicable })
+    }
 }

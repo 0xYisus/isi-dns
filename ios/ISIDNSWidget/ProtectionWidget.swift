@@ -5,26 +5,31 @@ import WidgetKit
 struct ProtectionEntry: TimelineEntry {
     let date: Date
     let snapshot: ProtectionSnapshot
+    let toggleFailed: Bool
 }
 
 struct ProtectionProvider: TimelineProvider {
     func placeholder(in context: Context) -> ProtectionEntry {
-        ProtectionEntry(date: Date(), snapshot: .empty)
+        ProtectionEntry(date: Date(), snapshot: .empty, toggleFailed: false)
     }
 
     func getSnapshot(in context: Context, completion: @escaping (ProtectionEntry) -> Void) {
         Task {
-            completion(ProtectionEntry(date: Date(), snapshot: await currentSnapshot()))
+            completion(await currentEntry())
         }
     }
 
     func getTimeline(in context: Context, completion: @escaping (Timeline<ProtectionEntry>) -> Void) {
         Task {
-            let snapshot = await currentSnapshot()
+            let entry = await currentEntry()
             let refresh: TimeInterval = SetupGuideActivity.isActive ? 60 : 15 * 60
             let next = Date().addingTimeInterval(refresh)
-            completion(Timeline(entries: [ProtectionEntry(date: Date(), snapshot: snapshot)], policy: .after(next)))
+            completion(Timeline(entries: [entry], policy: .after(next)))
         }
+    }
+
+    private func currentEntry() async -> ProtectionEntry {
+        ProtectionEntry(date: Date(), snapshot: await currentSnapshot(), toggleFailed: ProtectionStore.toggleFailed())
     }
 
     private func currentSnapshot() async -> ProtectionSnapshot {
@@ -46,6 +51,7 @@ struct ProtectionProvider: TimelineProvider {
         if status.loaded {
             await SetupGuideActivity.reconcile(dnsEnabled: status.settingsEnabled)
         } else {
+            DNSLog.logger.error("Widget could not read DNS settings")
             await SetupGuideActivity.reconcile(dnsEnabled: false)
         }
         return snapshot
@@ -59,7 +65,14 @@ struct ProtectionWidget: Widget {
         }
         .configurationDisplayName(Text("widget_name"))
         .description(Text("widget_description"))
-        .supportedFamilies([.systemSmall, .accessoryCircular, .accessoryRectangular])
+        .supportedFamilies([
+            .systemSmall,
+            .systemMedium,
+            .systemLarge,
+            .accessoryCircular,
+            .accessoryRectangular,
+            .accessoryInline,
+        ])
     }
 }
 
@@ -75,15 +88,43 @@ struct ProtectionWidgetView: View {
                 circular
             case .accessoryRectangular:
                 rectangular
+            case .accessoryInline:
+                inline
+            case .systemMedium, .systemLarge:
+                wide
             default:
-                small
+                minimal
             }
         }
         .widgetURL(AppLinks.widgetAction)
     }
 
-    private var small: some View {
-        VStack(alignment: .leading, spacing: 8) {
+    private var minimal: some View {
+        VStack(spacing: 10) {
+            ZStack {
+                Circle()
+                    .stroke(statusColor, lineWidth: 3)
+                    .frame(width: 54, height: 54)
+                Image(systemName: entry.snapshot.showsProtected ? "checkmark.shield.fill" : "shield")
+                    .font(.system(size: 22, weight: .semibold))
+                    .foregroundStyle(statusColor)
+            }
+            if entry.toggleFailed {
+                Text(String(localized: "widget_toggle_failed"))
+                    .font(.system(size: 11, weight: .medium))
+                    .foregroundStyle(BrandTheme.coral)
+                    .multilineTextAlignment(.center)
+            }
+            if #available(iOS 17.0, *) {
+                toggleButton
+            }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .widgetBackground(BrandTheme.background(colorScheme))
+    }
+
+    private var wide: some View {
+        VStack(alignment: .leading, spacing: family == .systemLarge ? 14 : 8) {
             HStack {
                 Text("ISI DNS")
                     .font(.system(size: 13, weight: .bold))
@@ -93,15 +134,16 @@ struct ProtectionWidgetView: View {
                     .fill(statusColor)
                     .frame(width: 10, height: 10)
             }
-            Spacer(minLength: 0)
             Text(statusText)
-                .font(.system(size: 20, weight: .bold))
+                .font(.system(size: family == .systemLarge ? 28 : 22, weight: .bold))
                 .foregroundStyle(statusColor)
-                .minimumScaleFactor(0.7)
             Text(providerName)
-                .font(.system(size: 13, weight: .medium))
+                .font(.system(size: 14, weight: .medium))
                 .foregroundStyle(BrandTheme.text(colorScheme))
-                .lineLimit(1)
+            Text(lastCheckText)
+                .font(.system(size: 13))
+                .foregroundStyle(BrandTheme.muted(colorScheme))
+            Spacer(minLength: 0)
             if #available(iOS 17.0, *) {
                 toggleButton
             }
@@ -136,20 +178,39 @@ struct ProtectionWidgetView: View {
         .frame(maxWidth: .infinity, alignment: .leading)
     }
 
+    private var inline: some View {
+        Text("ISI DNS \(shortStatus)")
+    }
+
     @available(iOS 17.0, *)
     private var toggleButton: some View {
-        Button(intent: SetProtectionIntent(value: !entry.snapshot.isEnabled)) {
-            Text(entry.snapshot.isEnabled ? String(localized: "widget_turn_off") : String(localized: "widget_turn_on"))
-                .font(.system(size: 13, weight: .bold))
-                .foregroundStyle(BrandTheme.cyanInk)
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 6)
-                .background(entry.snapshot.isEnabled ? BrandTheme.coral : BrandTheme.cyan)
+        Group {
+            if entry.snapshot.isEnabled {
+                Button(intent: TurnProtectionOffIntent()) {
+                    toggleLabel(on: true)
+                }
+            } else {
+                Button(intent: TurnProtectionOnIntent()) {
+                    toggleLabel(on: false)
+                }
+            }
         }
         .buttonStyle(.plain)
     }
 
+    private func toggleLabel(on: Bool) -> some View {
+        Text(on ? String(localized: "widget_turn_off") : String(localized: "widget_turn_on"))
+            .font(.system(size: 13, weight: .bold))
+            .foregroundStyle(BrandTheme.cyanInk)
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 6)
+            .background(on ? BrandTheme.coral : BrandTheme.cyan)
+    }
+
     private var statusText: String {
+        if entry.toggleFailed {
+            return String(localized: "widget_toggle_failed")
+        }
         if entry.snapshot.showsProtected {
             return String(localized: "status_protected")
         }
@@ -169,6 +230,16 @@ struct ProtectionWidgetView: View {
 
     private var providerName: String {
         String(localized: String.LocalizationValue(entry.snapshot.resolverNameKey))
+    }
+
+    private var lastCheckText: String {
+        if entry.snapshot.updatedAt.timeIntervalSince1970 <= 0 {
+            return String(localized: "widget_not_checked")
+        }
+        let formatter = DateFormatter()
+        formatter.timeStyle = .short
+        formatter.dateStyle = .none
+        return String(localized: "widget_last_check") + " " + formatter.string(from: entry.snapshot.updatedAt)
     }
 }
 

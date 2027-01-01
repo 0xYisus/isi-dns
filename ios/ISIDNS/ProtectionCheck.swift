@@ -37,6 +37,7 @@ enum CheckFix: Equatable {
     case install
     case openSettings
     case retry
+    case turnOn
 }
 
 struct CheckSummary: Equatable {
@@ -83,6 +84,15 @@ struct CheckSummary: Equatable {
         CheckSummary(
             rows: CheckRowID.allCases.map { CheckRow(id: $0, state: .pending) },
             finished: false
+        )
+    }
+
+    static func paused() -> CheckSummary {
+        CheckSummary(
+            rows: CheckRowID.allCases.map { id in
+                CheckRow(id: id, state: id == .profileEnabled ? .failed : .notApplicable)
+            },
+            finished: true
         )
     }
 }

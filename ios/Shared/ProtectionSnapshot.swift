@@ -37,6 +37,7 @@ enum ProtectionStore {
     static let updatedKey = "widgetUpdatedAt"
     static let pendingKey = "widgetPendingAction"
     static let guideDismissedKey = "widgetGuideDismissed"
+    static let toggleFailedKey = "widgetToggleFailed"
 
     static func load() -> ProtectionSnapshot {
         let defaults = AppGroup.defaults
@@ -70,5 +71,13 @@ enum ProtectionStore {
 
     static func clearPending() {
         setPending(.none)
+    }
+
+    static func toggleFailed() -> Bool {
+        AppGroup.defaults.bool(forKey: toggleFailedKey)
+    }
+
+    static func setToggleFailed(_ failed: Bool) {
+        AppGroup.defaults.set(failed, forKey: toggleFailedKey)
     }
 }

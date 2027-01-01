@@ -82,6 +82,35 @@ final class ProtectionSnapshotTests: XCTestCase {
         XCTAssertFalse(DNSProfileActions.isPaused(manager))
     }
 
+    func testPausedStateStillAllowsProviderChoiceAndVerify() {
+        let controls = ProtectionControls(
+            configurationSaved: true,
+            settingsEnabled: true,
+            paused: true,
+            saveFailed: false
+        )
+        XCTAssertFalse(controls.protectionActive)
+        XCTAssertTrue(controls.canChooseProvider)
+        XCTAssertTrue(controls.canVerify)
+        XCTAssertTrue(controls.choosingProviderTurnsProtectionOn)
+        XCTAssertTrue(controls.verifyExplainsPause)
+        XCTAssertTrue(controls.primaryTurnsProtectionOn)
+    }
+
+    func testOnAndMissingStatesStillAllowProviderChoiceAndVerify() {
+        let on = ProtectionControls(configurationSaved: true, settingsEnabled: true, paused: false, saveFailed: false)
+        XCTAssertTrue(on.protectionActive)
+        XCTAssertTrue(on.canChooseProvider)
+        XCTAssertTrue(on.canVerify)
+        XCTAssertFalse(on.verifyExplainsPause)
+
+        let missing = ProtectionControls(configurationSaved: false, settingsEnabled: false, paused: false, saveFailed: true)
+        XCTAssertFalse(missing.protectionActive)
+        XCTAssertTrue(missing.canChooseProvider)
+        XCTAssertTrue(missing.canVerify)
+        XCTAssertFalse(missing.choosingProviderTurnsProtectionOn)
+    }
+
     func testSetupGuideExpiresAfterTenMinutes() {
         let start = Date(timeIntervalSince1970: 1_800_000_000)
         XCTAssertFalse(SetupGuideActivity.isExpired(startedAt: start, now: start.addingTimeInterval(9 * 60)))

@@ -5,6 +5,9 @@
 "widget_on" = "Activo";
 "widget_off" = "Inactivo";
 "widget_check_needed" = "Activo, falta comprobar";
+"widget_toggle_failed" = "No se pudo cambiar";
+"widget_last_check" = "Última comprobación";
+"widget_not_checked" = "Sin comprobar";
 "status_protected" = "Protegido";
 "status_not_protected" = "No protegido";
 "live_guide_title" = "Sigue esta ruta";

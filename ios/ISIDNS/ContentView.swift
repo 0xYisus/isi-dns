@@ -71,9 +71,10 @@ struct ContentView: View {
     }
 
     private var home: some View {
+        ScrollView {
         VStack(spacing: 0) {
             header
-            Spacer()
+            Spacer(minLength: 18)
             ZStack {
                 if controller.protection == .protected {
                     ProtectionAura(reduceMotion: reduceMotion)
@@ -121,12 +122,32 @@ struct ContentView: View {
             }
 
             BrandPrimaryButton(title: buttonTitle, enabled: !controller.isBusy && !controller.isChecking) {
-                if controller.primaryActionIsCheck {
+                if controller.protectionPaused && controller.settingsEnabled {
+                    Task { await controller.setProtectionActive(true) }
+                } else if controller.isEnabled {
                     controller.startCheck()
                 } else {
                     controller.startProtection()
                 }
             }
+
+            if !controller.isEnabled {
+                Button {
+                    controller.startCheck()
+                } label: {
+                    Text(String(localized: "action_verify"))
+                        .font(.system(size: 15, weight: .medium))
+                        .foregroundStyle(BrandTheme.cyan)
+                        .padding(.horizontal, 12)
+                        .padding(.vertical, 8)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(BrandPressStyle())
+                .padding(.top, 8)
+            }
+
+            LinkCheckCard(controller: controller)
+                .padding(.top, 16)
 
             Button {
                 controller.showHowToInstall = true
@@ -157,6 +178,7 @@ struct ContentView: View {
             .padding(.bottom, 32)
         }
         .padding(.horizontal, 28)
+        }
     }
 
     private var header: some View {
@@ -208,11 +230,11 @@ struct ContentView: View {
         if controller.isChecking {
             return String(localized: "action_checking")
         }
-        if controller.primaryActionIsCheck {
-            return String(localized: "action_verify")
-        }
         if controller.protectionPaused && controller.settingsEnabled {
             return String(localized: "widget_turn_on_app")
+        }
+        if controller.isEnabled {
+            return String(localized: "action_verify")
         }
         if controller.configurationSaved && !controller.settingsEnabled {
             return String(localized: "action_finish_setup")
@@ -446,7 +468,7 @@ struct CheckSheetView: View {
             }
 
             if controller.check.finished {
-                Text(controller.check.allPassed ? String(localized: "check_overall_ok") : String(localized: String.LocalizationValue(controller.check.fixMessageKey ?? "status_check_failed")))
+                Text(controller.controls.verifyExplainsPause ? String(localized: "hint_paused") : (controller.check.allPassed ? String(localized: "check_overall_ok") : String(localized: String.LocalizationValue(controller.check.fixMessageKey ?? "status_check_failed"))))
                     .font(.system(size: 16, weight: .bold))
                     .foregroundStyle(controller.check.allPassed ? BrandTheme.green : BrandTheme.coral)
                     .padding(.top, 16)
@@ -459,7 +481,11 @@ struct CheckSheetView: View {
 
             Spacer()
 
-            if controller.check.finished && !controller.check.allPassed {
+            if controller.check.finished && controller.controls.verifyExplainsPause {
+                BrandPrimaryButton(title: String(localized: "widget_turn_on_app"), enabled: true) {
+                    controller.turnOnFromCheck()
+                }
+            } else if controller.check.finished && !controller.check.allPassed {
                 BrandPrimaryButton(title: fixTitle, enabled: true) {
                     controller.applyFix()
                 }
@@ -488,6 +514,8 @@ struct CheckSheetView: View {
             return String(localized: "action_open_settings")
         case .retry, .none:
             return String(localized: "action_check")
+        case .turnOn:
+            return String(localized: "widget_turn_on_app")
         }
     }
 

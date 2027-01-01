@@ -30,7 +30,7 @@
 "widget_guide_1" = "Allez sur l'écran d'accueil et maintenez une zone vide.";
 "widget_guide_2" = "Touchez Modifier, puis Ajouter un widget. Sur un iOS plus ancien, touchez +.";
 "widget_guide_3" = "Recherchez ISI DNS.";
-"widget_guide_4" = "Choisissez le petit widget, puis touchez Ajouter le widget.";
+"widget_guide_4" = "Choisissez une taille, puis touchez Ajouter le widget.";
 "widget_guide_lock" = "Pour l'écran verrouillé, maintenez-le, touchez Personnaliser, puis ajoutez ISI DNS.";
 "widget_guide_control" = "Sur iOS 18 ou plus récent, vous pouvez aussi ajouter le contrôle ISI DNS dans le Centre de contrôle.";
 "widget_guide_done" = "OK";
@@ -75,6 +75,8 @@
 "howto_selected" = "Sélectionné";
 "howto_tap_dns" = "Touchez ISI DNS.";
 "hint_paused" = "ISI DNS est désactivé. Le profil reste installé.";
+"hint_toggle_failed" = "Impossible de changer le DNS. Ouvrez l'app et réessayez.";
+"action_paste" = "Coller";
 "menu_check_link" = "Vérifier un lien";
 "menu_about" = "À propos de ISI DNS";
 "menu_creator" = "À propos du créateur";

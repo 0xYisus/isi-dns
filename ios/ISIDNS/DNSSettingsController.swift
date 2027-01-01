@@ -58,8 +58,17 @@ final class DNSSettingsController: ObservableObject {
         applyScreenshotScreen()
     }
 
+    var controls: ProtectionControls {
+        ProtectionControls(
+            configurationSaved: configurationSaved,
+            settingsEnabled: settingsEnabled,
+            paused: protectionPaused,
+            saveFailed: ProtectionStore.toggleFailed()
+        )
+    }
+
     var primaryActionIsCheck: Bool {
-        isEnabled
+        controls.canVerify && (configurationSaved || protectionPaused || isEnabled)
     }
 
     var protectionActive: Bool {
@@ -77,7 +86,9 @@ final class DNSSettingsController: ObservableObject {
             await runSilentStatusCheck()
         } else {
             protection = .notProtected
-            if protectionPaused {
+            if ProtectionStore.toggleFailed() {
+                statusMessageKey = "hint_toggle_failed"
+            } else if protectionPaused {
                 statusMessageKey = "hint_paused"
             } else {
                 statusMessageKey = configurationSaved ? "hint_enable_dns" : "risk_line"
@@ -153,7 +164,7 @@ final class DNSSettingsController: ObservableObject {
         ResolverCatalog.saveSelection(next)
         protection = .notProtected
         if configurationSaved {
-            Task { await install() }
+            Task { await install(activate: true) }
         } else {
             screen = .install
         }
@@ -171,13 +182,12 @@ final class DNSSettingsController: ObservableObject {
         }
     }
 
-    func install() async {
+    func install(activate: Bool = true) async {
         isBusy = true
         statusMessageKey = "status_installing"
         defer { isBusy = false }
         do {
-            let keepActive = !protectionPaused
-            try await DNSProfileActions.saveSelectedProfile(active: keepActive || !configurationSaved)
+            try await DNSProfileActions.saveSelectedProfile(active: activate)
             await loadPreferences()
             try? await Task.sleep(nanoseconds: 400_000_000)
             await loadPreferences()
@@ -205,6 +215,7 @@ final class DNSSettingsController: ObservableObject {
         defer { isBusy = false }
         do {
             try await DNSProfileActions.setProtectionActive(active)
+            ProtectionStore.setToggleFailed(false)
             await loadPreferences()
             if protectionActive {
                 await runSilentStatusCheck()
@@ -264,7 +275,7 @@ final class DNSSettingsController: ObservableObject {
             }
         case .showGuide, .none:
             await loadPreferences()
-            if isEnabled {
+            if isEnabled || (settingsEnabled && protectionPaused) {
                 screen = .home
             } else {
                 screen = .install
@@ -282,6 +293,11 @@ final class DNSSettingsController: ObservableObject {
         checkTask = Task { await runVisibleCheck() }
     }
 
+    func turnOnFromCheck() {
+        showCheck = false
+        Task { await setProtectionActive(true) }
+    }
+
     func applyFix() {
         switch check.fix {
         case .install:
@@ -291,11 +307,20 @@ final class DNSSettingsController: ObservableObject {
             openSettings()
         case .retry, .none:
             startCheck()
+        case .turnOn:
+            turnOnFromCheck()
         }
     }
 
     private func runVisibleCheck() async {
         await loadPreferences()
+        if controls.verifyExplainsPause {
+            check = CheckSummary.paused()
+            isChecking = false
+            protection = .notProtected
+            statusMessageKey = "hint_paused"
+            return
+        }
         for id in CheckRowID.allCases {
             if Task.isCancelled { return }
             setRow(id, .running)
@@ -314,8 +339,6 @@ final class DNSSettingsController: ObservableObject {
     }
 
     private func runSilentStatusCheck() async {
-        isBusy = true
-        defer { isBusy = false }
         var summary = CheckSummary.pending()
         for id in CheckRowID.allCases {
             let state = await evaluate(id)

@@ -5,6 +5,9 @@
 "widget_on" = "On";
 "widget_off" = "Off";
 "widget_check_needed" = "On, check needed";
+"widget_toggle_failed" = "Could not change";
+"widget_last_check" = "Last check";
+"widget_not_checked" = "Not checked";
 "status_protected" = "Protected";
 "status_not_protected" = "Not protected";
 "live_guide_title" = "Follow this path";

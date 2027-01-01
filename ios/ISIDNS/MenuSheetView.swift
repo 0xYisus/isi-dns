@@ -114,6 +114,90 @@ struct ShareSheet: UIViewControllerRepresentable {
     func updateUIViewController(_ uiViewController: UIActivityViewController, context: Context) {}
 }
 
+struct LinkCheckCard: View {
+    @ObservedObject var controller: DNSSettingsController
+    @Environment(\.colorScheme) private var colorScheme
+    @State private var input = ""
+    @State private var resultKey: String?
+    @State private var checking = false
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text(String(localized: "menu_check_link"))
+                .font(.system(size: 13, weight: .bold))
+                .foregroundStyle(BrandTheme.text(colorScheme))
+            HStack(spacing: 8) {
+                TextField(String(localized: "link_placeholder"), text: $input)
+                    .textInputAutocapitalization(.never)
+                    .keyboardType(.URL)
+                    .submitLabel(.go)
+                    .font(.system(size: 14))
+                    .onSubmit {
+                        Task { await run() }
+                    }
+                Button(String(localized: "action_paste")) {
+                    pasteAndCheck()
+                }
+                .font(.system(size: 13, weight: .medium))
+                .foregroundStyle(BrandTheme.cyan)
+                .contentShape(Rectangle())
+                .buttonStyle(BrandPressStyle())
+                Button {
+                    Task { await run() }
+                } label: {
+                    Text(checking ? String(localized: "action_checking") : String(localized: "action_check"))
+                        .font(.system(size: 13, weight: .bold))
+                        .foregroundStyle(BrandTheme.cyan)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(BrandPressStyle())
+                .disabled(checking || input.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+            }
+            if let resultKey {
+                Text(String(localized: String.LocalizationValue(resultKey)))
+                    .font(.system(size: 15, weight: .bold))
+                    .foregroundStyle(resultColor)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(12)
+        .overlay(Rectangle().stroke(BrandTheme.line, lineWidth: 1))
+    }
+
+    private var resultColor: Color {
+        switch resultKey {
+        case "share_blocked":
+            return BrandTheme.green
+        case "share_not_blocked":
+            return BrandTheme.coral
+        default:
+            return BrandTheme.muted(colorScheme)
+        }
+    }
+
+    private func pasteAndCheck() {
+        if let pasted = UIPasteboard.general.string, !pasted.isEmpty {
+            input = pasted
+            Task { await run() }
+        }
+    }
+
+    private func run() async {
+        checking = true
+        defer { checking = false }
+        guard let host = DomainParser.hostname(from: input) else {
+            resultKey = "share_unknown"
+            return
+        }
+        let verdict = await DoHClient().checkLink(hostname: host, resolver: controller.resolver)
+        switch verdict {
+        case .blocked: resultKey = "share_blocked"
+        case .notBlocked: resultKey = "share_not_blocked"
+        case .nonexistent, .failed: resultKey = "share_unknown"
+        }
+    }
+}
+
 struct LinkCheckView: View {
     @ObservedObject var controller: DNSSettingsController
     @Environment(\.colorScheme) private var colorScheme
@@ -128,11 +212,27 @@ struct LinkCheckView: View {
                 .font(.system(size: 24, weight: .bold))
                 .foregroundStyle(BrandTheme.text(colorScheme))
                 .padding(.top, 24)
-            TextField(String(localized: "link_placeholder"), text: $input)
-                .textInputAutocapitalization(.never)
-                .keyboardType(.URL)
-                .padding(12)
-                .overlay(Rectangle().stroke(BrandTheme.line, lineWidth: 1))
+            HStack(spacing: 8) {
+                TextField(String(localized: "link_placeholder"), text: $input)
+                    .textInputAutocapitalization(.never)
+                    .keyboardType(.URL)
+                    .submitLabel(.go)
+                    .onSubmit {
+                        Task { await run() }
+                    }
+                Button(String(localized: "action_paste")) {
+                    if let pasted = UIPasteboard.general.string, !pasted.isEmpty {
+                        input = pasted
+                        Task { await run() }
+                    }
+                }
+                .font(.system(size: 15, weight: .medium))
+                .foregroundStyle(BrandTheme.cyan)
+                .contentShape(Rectangle())
+                .buttonStyle(BrandPressStyle())
+            }
+            .padding(12)
+            .overlay(Rectangle().stroke(BrandTheme.line, lineWidth: 1))
             if let resultKey {
                 Text(String(localized: String.LocalizationValue(resultKey)))
                     .font(.system(size: 22, weight: .bold))

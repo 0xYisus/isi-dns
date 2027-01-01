@@ -27,7 +27,7 @@ struct ProtectionControlProvider: ControlValueProvider {
 struct ProtectionControl: ControlWidget {
     var body: some ControlWidgetConfiguration {
         StaticControlConfiguration(kind: ProtectionStore.controlKind, provider: ProtectionControlProvider()) { isOn in
-            ControlWidgetToggle(isOn: isOn, action: SetProtectionIntent()) {
+            ControlWidgetToggle(isOn: isOn, action: ProtectionValueIntent()) {
                 Label("ISI DNS", systemImage: isOn ? "checkmark.shield.fill" : "shield")
             } valueLabel: { isOn in
                 Text(isOn ? String(localized: "widget_on") : String(localized: "widget_off"))
