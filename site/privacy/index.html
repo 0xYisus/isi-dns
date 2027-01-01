@@ -6,7 +6,7 @@
     <title>ISI DNS: Privacy policy</title>
     <meta
       name="description"
-      content="Privacy policy for the ISI DNS extension for Chrome and Microsoft Edge (Secure DNS setup assistant)."
+      content="Privacy policy for the ISI DNS browser extension and the ISI DNS iPhone app."
     />
     <link rel="canonical" href="https://isidns.p3n4.com/privacy/" />
     <style>
@@ -38,7 +38,19 @@
       .meta {
         color: var(--cyan);
         font-size: 0.85rem;
-        margin-bottom: 28px;
+        margin-bottom: 18px;
+      }
+      .lang {
+        margin: 0 0 28px;
+      }
+      .lang a {
+        color: var(--muted);
+        text-decoration: none;
+        font-size: 0.85rem;
+        margin-right: 12px;
+      }
+      .lang a.on {
+        color: var(--cyan);
       }
       h2 {
         font-size: 1.1rem;
@@ -59,113 +71,408 @@
         border-top: 1px solid var(--line);
         margin: 32px 0;
       }
+      [data-l] { display: none; }
+      [data-l].show { display: block; }
     </style>
   </head>
   <body>
     <main>
-      <h1>ISI DNS Privacy Policy</h1>
-      <p class="meta">Last updated: 20 December 2026 · Extension version 1.6.1 · Contact: <a href="mailto:jesus@p3n4.com">jesus@p3n4.com</a></p>
+      <div class="lang">
+        <a href="#en" data-set="en">EN</a>
+        <a href="#es" data-set="es">ES</a>
+        <a href="#fr" data-set="fr">FR</a>
+      </div>
 
-      <p>
-        ISI DNS (“the Extension”) is a browser extension for Google Chrome and
-        Microsoft Edge that helps you choose a public DNS provider, configure
-        Secure DNS, and optionally run a protection layer called Mask, using
-        DNS-over-HTTPS (DoH). This policy explains what data is involved.
-      </p>
+      <div data-l="en">
+        <h1>ISI DNS Privacy Policy</h1>
+        <p class="meta">Last updated: 1 January 2027 · Extension 1.6.1 · iPhone app 1.0 · Contact: <a href="mailto:jesus@p3n4.com">jesus@p3n4.com</a></p>
+        <p>
+          This policy covers the ISI DNS extension for Google Chrome and Microsoft Edge,
+          and the ISI DNS app for iPhone. Neither product creates an account, and neither
+          sends analytics, telemetry, or advertising data to the developer.
+        </p>
 
-      <h2>1. Data we do not collect</h2>
-      <ul>
-        <li>No analytics, telemetry, advertising or affiliate code of any kind. The source code is public and an automated check blocks any undocumented network host: <a href="https://github.com/0xYisus/isi-dns">github.com/0xYisus/isi-dns</a>.</li>
-        <li>We do not sell personal data.</li>
-        <li>We do not create user accounts.</li>
-      </ul>
+        <h2>1. Data we do not collect</h2>
+        <ul>
+          <li>No analytics, telemetry, advertising, or affiliate code. The source is public: <a href="https://github.com/0xYisus/isi-dns">github.com/0xYisus/isi-dns</a>.</li>
+          <li>We do not sell personal data.</li>
+          <li>We do not create user accounts.</li>
+          <li>The developer does not receive your DNS lookups, the links you check, or the widget state.</li>
+        </ul>
 
-      <h2>2. Data processed on your device</h2>
-      <p>The Extension stores locally in the browser:</p>
-      <ul>
-        <li><code>chrome.storage.local</code>: selected DNS id, Mask on/off, quiz answers, timestamps (including the time of the last successful verification), and whether the one-time rating prompt was already shown</li>
-        <li><code>chrome.storage.session</code>: short-lived host allow/block cache for Mask</li>
-      </ul>
-      <p>This data stays on your device unless you sync the browser with your account.</p>
+        <h2>2. Browser extension</h2>
+        <p>
+          The extension helps you choose a public DNS provider, configure Secure DNS, and
+          optionally run a protection layer called Mask, using DNS over HTTPS.
+        </p>
+        <p>It stores locally in the browser:</p>
+        <ul>
+          <li><code>chrome.storage.local</code>: selected DNS id, Mask on or off, quiz answers, timestamps, and whether the one time rating prompt was already shown</li>
+          <li><code>chrome.storage.session</code>: short lived host allow or block cache for Mask</li>
+        </ul>
+        <p>This data stays on your device unless you sync the browser with your account.</p>
+        <p>
+          When Mask is on, the extension reads the hostname of pages you navigate to and
+          sends DNS over HTTPS queries for that hostname to the resolver you selected.
+          That provider's privacy policy applies. If the selected resolver returns that a
+          name does not exist, the extension may ask Cloudflare DNS over HTTPS about the
+          same hostname, only to tell a filter block from a missing name. Cloudflare's
+          privacy policy applies to those confirmation queries.
+        </p>
+        <p>
+          Verify protection asks the selected provider, and Cloudflare when needed, about
+          fixed test names. It does not include information about you or your browsing.
+        </p>
+        <p>Extension permissions:</p>
+        <ul>
+          <li><strong>storage</strong>: save your selection, filter state, and session cache</li>
+          <li><strong>host permissions</strong>: contact the listed DNS over HTTPS providers, including Cloudflare for confirmations</li>
+          <li><strong>declarativeNetRequest</strong>: while Mask is on, block hosts your DNS flags. Rules are removed when Mask is turned off</li>
+          <li><strong>optional, only if you turn Mask on:</strong> <code>tabs</code> and <code>webNavigation</code>, plus access to websites so the block rules can apply</li>
+        </ul>
 
-      <h2>3. Navigation checks (Mask)</h2>
-      <p>
-        When the optional Mask is turned on, the Extension reads the
-        hostname of pages you navigate to (via <code>chrome.webNavigation</code>)
-        and sends DNS-over-HTTPS queries for that hostname. That hostname is
-        web browsing activity shared with third-party resolvers.
-      </p>
-      <p>
-        <strong>Primary resolver:</strong> queries go to the public DoH endpoint
-        you selected (for example Quad9, OpenDNS FamilyShield, AdGuard,
-        CleanBrowsing). Their privacy policies apply.
-      </p>
-      <p>
-        <strong>Confirmation resolver (Cloudflare):</strong> if the selected
-        resolver returns NXDOMAIN or an empty answer, the Extension may send the
-        <em>same hostname</em> to Cloudflare DoH
-        (<code>https://cloudflare-dns.com/dns-query</code>) only to distinguish a
-        real filter block from a typo / nonexistent domain. Cloudflare’s privacy
-        policy applies to those confirmation queries. If you do not want
-        hostnames sent to Cloudflare, leave Mask off and use only
-        Chrome or Edge Secure DNS with your chosen provider.
-      </p>
+        <h2>3. iPhone app</h2>
+        <p>
+          The iPhone app installs an encrypted DNS configuration on the device with the
+          system DNS Settings API. After you select ISI DNS in Settings, the phone sends
+          DNS lookups to the provider you chose. Those lookups go directly to that
+          provider. The provider sees the domain names and your IP address, under that
+          provider's own privacy policy. ISI DNS does not receive them.
+        </p>
+        <p>The app stores on the device, including in the App Group shared with the widget and the Share Extension:</p>
+        <ul>
+          <li>the selected resolver</li>
+          <li>whether protection is on, whether the last check passed, and the time of that check</li>
+          <li>whether Allow iCloud Private Relay is on</li>
+          <li>whether the first launch screens have been seen</li>
+        </ul>
+        <p>That data stays on the phone. It is not uploaded to the developer.</p>
+        <p>
+          <strong>Verify my protection</strong> reads the local DNS profile, asks the
+          chosen resolver about <code>example.com</code> and that provider's fixed test
+          names, then asks the system resolver for the same names. If the chosen resolver
+          says a test name does not exist, the app asks DNS.SB, and if that fails Google
+          DNS, to tell a block from a missing name.
+        </p>
+        <p>
+          <strong>Check a link</strong> and the Share Extension take the hostname from the
+          link on the device. They do not open the page. They send a DNS over HTTPS query
+          for that hostname to the resolver you chose. If that resolver answers that the
+          name does not exist, the app asks DNS.SB, then Google DNS, whether the name
+          exists. A name that exists on the reference resolver and is missing or sinkholed
+          on the chosen resolver is reported as blocked. The chosen provider, and when
+          needed DNS.SB or Google, see that hostname and the phone's IP address. Their
+          privacy policies apply. The developer does not receive the link.
+        </p>
+        <p>
+          The Home Screen widget, Lock Screen widget, and Live Activity read the App Group
+          snapshot on the device. Turning protection on or off from the widget updates the
+          DNS configuration already installed on the phone.
+        </p>
+        <p>
+          Allow iCloud Private Relay is off by default. When you turn it on, lookups for
+          <code>mask.icloud.com</code> and <code>mask-h2.icloud.com</code> stay outside the
+          ISI DNS filter so Private Relay can start. Safari lookups then go through Apple,
+          under Apple's privacy policy.
+        </p>
 
-      <h2>4. Verify protection</h2>
-      <p>
-        When you click <strong>Verify protection</strong>, the Extension:
-      </p>
-      <ul>
-        <li>asks your selected DNS provider (and, for confirmation, Cloudflare DoH) about fixed, harmless test domains chosen for that provider: <code>isitblocked.org</code> (Quad9's test name), <code>internetbadguys.com</code> (OpenDNS's demo site), <code>malware.wicar.org</code> (a malware-test host), <code>secure.eicar.org</code>, <code>www.eicar.org</code>, <code>doubleclick.net</code>, <code>pagead2.googlesyndication.com</code>, <code>googlesyndication.com</code>;</li>
-        <li>lets the browser request <code>https://www.wikipedia.org/favicon.ico</code> to check that you are online;</li>
-        <li>lets the browser request the test domain without cookies or credentials, to see whether your DNS blocks it.</li>
-        <li>prefers an HTTPS test name. Quad9's own name <code>isitblocked.org</code> has no working TLS, so it is only a fallback and is requested over plain HTTP (<code>http://isitblocked.org/</code>). Before a failed HTTP request is treated as protection, ISI DNS also requests <code>http://example.com/</code>. If plain HTTP does not work on the network, the check says it cannot tell.</li>
-      </ul>
-      <p>
-        No information about you or your browsing is included in these requests.
-        The sites involved see an ordinary request from your IP address, as with
-        any website visit. Links to providers' own test pages open only when you
-        click them.
-      </p>
+        <h2>4. Children</h2>
+        <p>
+          Family filters may be used on shared devices. ISI DNS is not directed at
+          children under 13. Parents should configure filters themselves.
+        </p>
 
-      <h2>5. Permissions</h2>
-      <ul>
-        <li><strong>storage</strong>: save your selection, filter state, and session cache</li>
-        <li><strong>host permissions (DoH)</strong>: contact the listed DoH providers, including Cloudflare for confirmations.</li>
-        <li><strong>declarativeNetRequest</strong>: requested at install, together with storage and the DoH hosts. While Mask is on, it adds rules that redirect or block hosts your DNS flags. The browser may describe this as blocking page content. It adds no rules until Mask is on, and every rule is removed when Mask is turned off.</li>
-        <li><strong>optional, only if you turn Mask on:</strong> <code>tabs</code> and <code>webNavigation</code> (see the hostname of pages you open) and access to websites so the block rules can apply. The browser asks for them when you turn Mask on. Leave Mask off and your browsing history is not read.</li>
-      </ul>
+        <h2>5. Changes</h2>
+        <p>
+          We may update this policy. The date above will change when we do.
+        </p>
 
-      <h2>6. Children’s privacy</h2>
-      <p>
-        Family / adult filters may be used on shared devices. The Extension is
-        not directed at children under 13. Parents should configure filters
-        themselves.
-      </p>
+        <h2>6. Contact</h2>
+        <p>
+          Questions:
+          <a href="mailto:jesus@p3n4.com">jesus@p3n4.com</a> ·
+          <a href="https://isidns.p3n4.com/">isidns.p3n4.com</a>
+        </p>
+        <p>
+          The public website links to
+          <a href="https://jesus.p3n4.com">jesus.p3n4.com</a>
+          when you click the author's name, and to
+          <a href="https://www.instagram.com/isi_dns/">Instagram</a>
+          when you click the videos link. Those pages open only if you choose them. The extension and the iPhone app do not contact those hosts.
+        </p>
+        <hr />
+        <p>Developer: Jesús Peña García · Product: ISI DNS</p>
+      </div>
 
-      <h2>7. Changes</h2>
-      <p>
-        We may update this policy. The “Last updated” date above will change when
-        we do. Each change is also recorded in the public changelog.
-      </p>
+      <div data-l="es">
+        <h1>Política de privacidad de ISI DNS</h1>
+        <p class="meta">Última actualización: 1 de enero de 2027 · Extensión 1.6.1 · App para iPhone 1.0 · Contacto: <a href="mailto:jesus@p3n4.com">jesus@p3n4.com</a></p>
+        <p>
+          Esta política cubre la extensión ISI DNS para Google Chrome y Microsoft Edge,
+          y la app ISI DNS para iPhone. Ninguno de los dos productos crea una cuenta, y
+          ninguno envía analítica, telemetría ni publicidad al desarrollador.
+        </p>
 
-      <h2>8. Contact</h2>
-      <p>
-        Questions:
-        <a href="mailto:jesus@p3n4.com">jesus@p3n4.com</a> ·
-        <a href="https://isidns.p3n4.com/">isidns.p3n4.com</a>
-      </p>
-      <p>
-        The public website links to
-        <a href="https://jesus.p3n4.com">jesus.p3n4.com</a>
-        when you click the author's name, and to
-        <a href="https://www.instagram.com/isi_dns/">Instagram</a>
-        when you click the videos link. Those pages open only if you choose them. The extension does not contact those hosts.
-      </p>
-      <hr />
-      <p>
-        Developer: Jesús Peña García · Product: ISI DNS (Secure DNS setup assistant)
-      </p>
+        <h2>1. Datos que no recogemos</h2>
+        <ul>
+          <li>No hay analítica, telemetría, publicidad ni código de afiliados. El código es público: <a href="https://github.com/0xYisus/isi-dns">github.com/0xYisus/isi-dns</a>.</li>
+          <li>No vendemos datos personales.</li>
+          <li>No creamos cuentas de usuario.</li>
+          <li>El desarrollador no recibe tus consultas DNS, los enlaces que compruebas ni el estado del widget.</li>
+        </ul>
+
+        <h2>2. Extensión del navegador</h2>
+        <p>
+          La extensión ayuda a elegir un DNS público, configurar el DNS seguro y, si lo
+          activas, usar una capa llamada Mask con DNS sobre HTTPS.
+        </p>
+        <p>Guarda en el navegador, en el dispositivo:</p>
+        <ul>
+          <li><code>chrome.storage.local</code>: el DNS elegido, Mask activado o no, respuestas del cuestionario, marcas de tiempo y si ya se mostró el aviso de valoración</li>
+          <li><code>chrome.storage.session</code>: una caché breve de nombres permitidos o bloqueados para Mask</li>
+        </ul>
+        <p>Estos datos se quedan en el dispositivo, salvo que sincronices el navegador con tu cuenta.</p>
+        <p>
+          Con Mask activado, la extensión lee el nombre de host de las páginas que abres
+          y envía consultas DNS sobre HTTPS de ese nombre al resolvedor que elegiste.
+          Se aplica la política de ese proveedor. Si el resolvedor responde que el nombre
+          no existe, la extensión puede preguntar lo mismo a Cloudflare, solo para
+          distinguir un bloqueo de un nombre inexistente. En esas confirmaciones se aplica
+          la política de Cloudflare.
+        </p>
+        <p>
+          Verificar protección pregunta al proveedor elegido, y a Cloudflare si hace falta,
+          por nombres de prueba fijos. No incluye datos sobre ti ni sobre tu navegación.
+        </p>
+        <p>Permisos de la extensión:</p>
+        <ul>
+          <li><strong>storage</strong>: guardar la selección, el filtro y la caché de sesión</li>
+          <li><strong>permisos de host</strong>: contactar los proveedores DNS sobre HTTPS de la lista, incluido Cloudflare para las confirmaciones</li>
+          <li><strong>declarativeNetRequest</strong>: con Mask activado, bloquea los hosts que marca tu DNS. Las reglas se quitan al apagar Mask</li>
+          <li><strong>opcionales, solo si activas Mask:</strong> <code>tabs</code> y <code>webNavigation</code>, y acceso a sitios para aplicar el bloqueo</li>
+        </ul>
+
+        <h2>3. App para iPhone</h2>
+        <p>
+          La app instala en el iPhone una configuración de DNS cifrado con la API de
+          ajustes DNS del sistema. Cuando seleccionas ISI DNS en Ajustes, el teléfono
+          envía las consultas DNS al proveedor que elegiste. Esas consultas van
+          directamente a ese proveedor. El proveedor ve los nombres de dominio y tu
+          dirección IP, según su propia política de privacidad. ISI DNS no las recibe.
+        </p>
+        <p>La app guarda en el dispositivo, también en el App Group que comparte con el widget y la extensión de compartir:</p>
+        <ul>
+          <li>el resolvedor elegido</li>
+          <li>si la protección está activa, si la última comprobación pasó y la hora de esa comprobación</li>
+          <li>si Permitir iCloud Private Relay está activado</li>
+          <li>si ya se vieron las pantallas de primer inicio</li>
+        </ul>
+        <p>Esos datos se quedan en el teléfono. No se suben al desarrollador.</p>
+        <p>
+          <strong>Verificar mi protección</strong> lee el perfil DNS local, pregunta al
+          resolvedor elegido por <code>example.com</code> y por los nombres de prueba fijos
+          de ese proveedor, y luego pregunta al resolvedor del sistema por los mismos
+          nombres. Si el resolvedor elegido dice que un nombre de prueba no existe, la app
+          pregunta a DNS.SB y, si falla, a Google DNS, para distinguir un bloqueo de un
+          nombre inexistente.
+        </p>
+        <p>
+          <strong>Comprobar un enlace</strong> y la extensión de compartir extraen el
+          nombre de host en el dispositivo. No abren la página. Envían una consulta DNS
+          sobre HTTPS de ese nombre al resolvedor elegido. Si ese resolvedor responde que
+          el nombre no existe, la app pregunta a DNS.SB y después a Google DNS si el
+          nombre existe. Un nombre que existe en el resolvedor de referencia y falta o
+          está desviado en el resolvedor elegido se muestra como bloqueado. El proveedor
+          elegido y, si hace falta, DNS.SB o Google ven ese nombre de host y la IP del
+          teléfono. Se aplican sus políticas. El desarrollador no recibe el enlace.
+        </p>
+        <p>
+          El widget de la pantalla de inicio, el de la pantalla de bloqueo y la Live
+          Activity leen el estado guardado en el App Group del dispositivo. Encender o
+          apagar la protección desde el widget actualiza la configuración DNS ya instalada
+          en el teléfono.
+        </p>
+        <p>
+          Permitir iCloud Private Relay viene desactivado. Si lo activas, las consultas de
+          <code>mask.icloud.com</code> y <code>mask-h2.icloud.com</code> quedan fuera del
+          filtro de ISI DNS para que Private Relay pueda arrancar. Las consultas de Safari
+          pasan entonces por Apple, según la política de Apple.
+        </p>
+
+        <h2>4. Menores</h2>
+        <p>
+          Los filtros familiares pueden usarse en dispositivos compartidos. ISI DNS no
+          está dirigido a menores de 13 años. Los padres deben configurar el filtro.
+        </p>
+
+        <h2>5. Cambios</h2>
+        <p>Podemos actualizar esta política. La fecha de arriba cambiará cuando lo hagamos.</p>
+
+        <h2>6. Contacto</h2>
+        <p>
+          Preguntas:
+          <a href="mailto:jesus@p3n4.com">jesus@p3n4.com</a> ·
+          <a href="https://isidns.p3n4.com/">isidns.p3n4.com</a>
+        </p>
+        <p>
+          La web pública enlaza a
+          <a href="https://jesus.p3n4.com">jesus.p3n4.com</a>
+          al pulsar el nombre del autor, y a
+          <a href="https://www.instagram.com/isi_dns/">Instagram</a>
+          al pulsar el enlace de los vídeos. Esas páginas solo se abren si las eliges. La extensión y la app para iPhone no contactan esos hosts.
+        </p>
+        <hr />
+        <p>Desarrollador: Jesús Peña García · Producto: ISI DNS</p>
+      </div>
+
+      <div data-l="fr">
+        <h1>Politique de confidentialité ISI DNS</h1>
+        <p class="meta">Dernière mise à jour: 1 janvier 2027 · Extension 1.6.1 · App iPhone 1.0 · Contact: <a href="mailto:jesus@p3n4.com">jesus@p3n4.com</a></p>
+        <p>
+          Cette politique couvre l'extension ISI DNS pour Google Chrome et Microsoft Edge,
+          et l'app ISI DNS pour iPhone. Aucun des deux produits ne crée de compte, et
+          aucun n'envoie d'analytique, de télémétrie ou de publicité au développeur.
+        </p>
+
+        <h2>1. Données que nous ne collectons pas</h2>
+        <ul>
+          <li>Pas d'analytique, de télémétrie, de publicité ni de code d'affiliation. Le code est public: <a href="https://github.com/0xYisus/isi-dns">github.com/0xYisus/isi-dns</a>.</li>
+          <li>Nous ne vendons pas de données personnelles.</li>
+          <li>Nous ne créons pas de comptes.</li>
+          <li>Le développeur ne reçoit ni vos requêtes DNS, ni les liens que vous vérifiez, ni l'état du widget.</li>
+        </ul>
+
+        <h2>2. Extension du navigateur</h2>
+        <p>
+          L'extension aide à choisir un DNS public, à configurer le DNS sécurisé et, si
+          vous l'activez, à utiliser une couche nommée Mask avec le DNS over HTTPS.
+        </p>
+        <p>Elle enregistre localement dans le navigateur:</p>
+        <ul>
+          <li><code>chrome.storage.local</code>: le DNS choisi, Mask activé ou non, les réponses du quiz, les horodatages, et si l'invite de note a déjà été montrée</li>
+          <li><code>chrome.storage.session</code>: un cache court des noms autorisés ou bloqués pour Mask</li>
+        </ul>
+        <p>Ces données restent sur l'appareil, sauf si vous synchronisez le navigateur avec votre compte.</p>
+        <p>
+          Quand Mask est actif, l'extension lit le nom d'hôte des pages ouvertes et envoie
+          des requêtes DNS over HTTPS pour ce nom au résolveur choisi. La politique de ce
+          fournisseur s'applique. Si le résolveur répond que le nom n'existe pas,
+          l'extension peut poser la même question à Cloudflare, uniquement pour distinguer
+          un blocage d'un nom inexistant. La politique de Cloudflare s'applique à ces
+          confirmations.
+        </p>
+        <p>
+          Vérifier la protection interroge le fournisseur choisi, et Cloudflare si besoin,
+          sur des noms de test fixes. Cela n'inclut aucune information sur vous ni sur
+          votre navigation.
+        </p>
+        <p>Permissions de l'extension:</p>
+        <ul>
+          <li><strong>storage</strong>: enregistrer la sélection, le filtre et le cache de session</li>
+          <li><strong>permissions d'hôte</strong>: contacter les fournisseurs DNS over HTTPS de la liste, y compris Cloudflare pour les confirmations</li>
+          <li><strong>declarativeNetRequest</strong>: quand Mask est actif, bloque les hôtes signalés par votre DNS. Les règles sont retirées quand Mask est coupé</li>
+          <li><strong>facultatif, seulement si vous activez Mask:</strong> <code>tabs</code> et <code>webNavigation</code>, plus l'accès aux sites pour appliquer le blocage</li>
+        </ul>
+
+        <h2>3. App iPhone</h2>
+        <p>
+          L'app installe sur l'iPhone une configuration DNS chiffrée avec l'API DNS
+          Settings du système. Après la sélection d'ISI DNS dans Réglages, le téléphone
+          envoie les requêtes DNS au fournisseur choisi. Ces requêtes vont directement à
+          ce fournisseur. Le fournisseur voit les noms de domaine et votre adresse IP,
+          selon sa propre politique de confidentialité. ISI DNS ne les reçoit pas.
+        </p>
+        <p>L'app enregistre sur l'appareil, y compris dans l'App Group partagé avec le widget et l'extension de partage:</p>
+        <ul>
+          <li>le résolveur choisi</li>
+          <li>si la protection est active, si le dernier contrôle a réussi, et l'heure de ce contrôle</li>
+          <li>si Autoriser iCloud Private Relay est activé</li>
+          <li>si les écrans de premier lancement ont déjà été vus</li>
+        </ul>
+        <p>Ces données restent sur le téléphone. Elles ne sont pas envoyées au développeur.</p>
+        <p>
+          <strong>Vérifier ma protection</strong> lit le profil DNS local, interroge le
+          résolveur choisi sur <code>example.com</code> et sur les noms de test fixes de
+          ce fournisseur, puis interroge le résolveur du système sur les mêmes noms. Si le
+          résolveur choisi répond qu'un nom de test n'existe pas, l'app interroge DNS.SB,
+          puis Google DNS en cas d'échec, pour distinguer un blocage d'un nom inexistant.
+        </p>
+        <p>
+          <strong>Vérifier un lien</strong> et l'extension de partage extraient le nom
+          d'hôte sur l'appareil. Elles n'ouvrent pas la page. Elles envoient une requête
+          DNS over HTTPS pour ce nom au résolveur choisi. Si ce résolveur répond que le
+          nom n'existe pas, l'app demande à DNS.SB, puis à Google DNS, si le nom existe.
+          Un nom présent sur le résolveur de référence et absent ou détourné sur le
+          résolveur choisi est indiqué comme bloqué. Le fournisseur choisi et, si besoin,
+          DNS.SB ou Google voient ce nom d'hôte et l'adresse IP du téléphone. Leurs
+          politiques s'appliquent. Le développeur ne reçoit pas le lien.
+        </p>
+        <p>
+          Le widget de l'écran d'accueil, celui de l'écran verrouillé et la Live Activity
+          lisent l'état enregistré dans l'App Group de l'appareil. Activer ou couper la
+          protection depuis le widget met à jour la configuration DNS déjà installée sur
+          le téléphone.
+        </p>
+        <p>
+          Autoriser iCloud Private Relay est désactivé par défaut. Si vous l'activez, les
+          requêtes pour <code>mask.icloud.com</code> et <code>mask-h2.icloud.com</code>
+          restent hors du filtre ISI DNS afin que Private Relay puisse démarrer. Les
+          requêtes de Safari passent alors par Apple, selon la politique d'Apple.
+        </p>
+
+        <h2>4. Enfants</h2>
+        <p>
+          Les filtres familiaux peuvent servir sur un appareil partagé. ISI DNS ne
+          s'adresse pas aux enfants de moins de 13 ans. Les parents doivent configurer
+          le filtre eux mêmes.
+        </p>
+
+        <h2>5. Modifications</h2>
+        <p>Nous pouvons mettre à jour cette politique. La date ci dessus changera alors.</p>
+
+        <h2>6. Contact</h2>
+        <p>
+          Questions:
+          <a href="mailto:jesus@p3n4.com">jesus@p3n4.com</a> ·
+          <a href="https://isidns.p3n4.com/">isidns.p3n4.com</a>
+        </p>
+        <p>
+          Le site public pointe vers
+          <a href="https://jesus.p3n4.com">jesus.p3n4.com</a>
+          quand vous cliquez le nom de l'auteur, et vers
+          <a href="https://www.instagram.com/isi_dns/">Instagram</a>
+          quand vous cliquez le lien des vidéos. Ces pages ne s'ouvrent que si vous les choisissez. L'extension et l'app iPhone ne contactent pas ces hôtes.
+        </p>
+        <hr />
+        <p>Développeur: Jesús Peña García · Produit: ISI DNS</p>
+      </div>
     </main>
+    <script>
+      (function () {
+        var langs = ["en", "es", "fr"];
+        function pick() {
+          var h = location.hash.slice(1);
+          if (langs.indexOf(h) >= 0) return h;
+          var n = (navigator.language || "en").slice(0, 2);
+          return langs.indexOf(n) >= 0 ? n : "en";
+        }
+        function show(l) {
+          document.documentElement.lang = l;
+          document.querySelectorAll("[data-l]").forEach(function (e) {
+            e.classList.toggle("show", e.getAttribute("data-l") === l);
+          });
+          document.querySelectorAll("[data-set]").forEach(function (a) {
+            a.classList.toggle("on", a.getAttribute("data-set") === l);
+          });
+        }
+        document.querySelectorAll("[data-set]").forEach(function (a) {
+          a.addEventListener("click", function () {
+            show(a.getAttribute("data-set"));
+          });
+        });
+        window.addEventListener("hashchange", function () { show(pick()); });
+        show(pick());
+      })();
+    </script>
   </body>
 </html>
