@@ -1,0 +1,1 @@
+dns,dns privado,doh,phishing,malware,quad9,adguard,cambiar dns,widget,dns familiar

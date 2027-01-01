@@ -1,0 +1,4 @@
+// Shared build settings for ISI DNS.
+// Individual Apple Developer team: Jesus Pena Garcia
+DEVELOPMENT_TEAM = VYBUGG5A9M
+CODE_SIGN_STYLE = Automatic

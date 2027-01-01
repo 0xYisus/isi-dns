@@ -1,0 +1,1 @@
+dns,dns prive,doh,hameconnage,malware,quad9,adguard,changer dns,widget,dns famille
